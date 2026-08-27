@@ -1,104 +1,968 @@
 {
   "city": "Delhi",
+  "state": "Delhi",
+  "country": "India",
+  "currency": "INR",
+
+  "destination_info": {
+    "best_time_to_visit": "October to March",
+    "ideal_duration_days": 5,
+    "minimum_duration_days": 2,
+    "maximum_recommended_days": 7,
+    "average_daily_budget": {
+      "budget": 1200,
+      "mid_range": 3000,
+      "luxury": 8000
+    },
+    "general_tips": [
+      "Start sightseeing early to avoid heat and crowds.",
+      "Use Metro for major cross-city travel.",
+      "Keep water with you during outdoor sightseeing.",
+      "Carry comfortable walking shoes.",
+      "Keep valuables secure in crowded areas."
+    ]
+  },
+
+  "transport": {
+    "options": [
+      {
+        "type": "metro",
+        "name": "Delhi Metro",
+        "average_cost_per_trip": 40,
+        "cost_range": {
+          "min": 20,
+          "max": 100
+        },
+        "average_speed_kmph": 35,
+        "best_for": [
+          "long_distance",
+          "avoiding_traffic",
+          "budget_travel"
+        ]
+      },
+      {
+        "type": "auto",
+        "name": "Auto Rickshaw",
+        "average_cost_per_trip": 120,
+        "cost_range": {
+          "min": 50,
+          "max": 250
+        },
+        "best_for": [
+          "short_distance",
+          "last_mile"
+        ]
+      },
+      {
+        "type": "cab",
+        "name": "App Cab",
+        "average_cost_per_trip": 250,
+        "cost_range": {
+          "min": 120,
+          "max": 600
+        },
+        "best_for": [
+          "families",
+          "groups",
+          "comfortable_travel"
+        ]
+      },
+      {
+        "type": "bike",
+        "name": "Bike / Scooter",
+        "average_cost_per_day": 500,
+        "fuel_cost_per_day": 150,
+        "best_for": [
+          "flexible_travel",
+          "short_distance"
+        ]
+      },
+      {
+        "type": "walk",
+        "name": "Walking",
+        "average_cost": 0,
+        "best_for": [
+          "nearby_attractions",
+          "old_delhi",
+          "market_exploration"
+        ]
+      }
+    ]
+  },
+
   "hotels": [
     {
-      "name": "The Imperial",
-      "location": "New Delhi",
-      "price": 15000,
-      "rating": 4.8,
-      "description": "Luxury heritage hotel"
-    },
-    {
-      "name": "The Leela Palace",
-      "location": "Chanakyapuri",
-      "price": 17000,
-      "rating": 4.9,
-      "description": "Premium luxury hotel"
-    },
-    {
-      "name": "Taj Palace",
-      "location": "Diplomatic Enclave",
-      "price": 14000,
-      "rating": 4.7,
-      "description": "Luxury business hotel"
-    },
-    {
-      "name": "The Lalit",
-      "location": "Connaught Place",
-      "price": 11000,
-      "rating": 4.6,
-      "description": "Luxury city hotel"
-    },
-    {
-      "name": "Holiday Inn Aerocity",
-      "location": "Aerocity",
-      "price": 8500,
+      "id": "hotel_001",
+      "name": "The Lalit New Delhi",
+      "area": "Connaught Place",
+      "category": "luxury",
+      "price_per_night": 11000,
       "rating": 4.5,
-      "description": "Comfort hotel"
+      "amenities": [
+        "WiFi",
+        "Swimming Pool",
+        "Restaurant",
+        "Gym",
+        "Room Service"
+      ],
+      "best_for": [
+        "couples",
+        "business",
+        "luxury"
+      ]
+    },
+    {
+      "id": "hotel_002",
+      "name": "The Imperial New Delhi",
+      "area": "Janpath",
+      "category": "luxury",
+      "price_per_night": 15000,
+      "rating": 4.8,
+      "amenities": [
+        "WiFi",
+        "Pool",
+        "Spa",
+        "Restaurant",
+        "Gym"
+      ],
+      "best_for": [
+        "couples",
+        "luxury",
+        "heritage"
+      ]
+    },
+    {
+      "id": "hotel_003",
+      "name": "The Leela Palace New Delhi",
+      "area": "Chanakyapuri",
+      "category": "luxury",
+      "price_per_night": 17000,
+      "rating": 4.9,
+      "amenities": [
+        "WiFi",
+        "Pool",
+        "Spa",
+        "Multiple Restaurants",
+        "Gym"
+      ],
+      "best_for": [
+        "luxury",
+        "couples",
+        "family"
+      ]
+    },
+    {
+      "id": "hotel_004",
+      "name": "Holiday Inn New Delhi International Airport",
+      "area": "Aerocity",
+      "category": "mid_range",
+      "price_per_night": 8500,
+      "rating": 4.5,
+      "amenities": [
+        "WiFi",
+        "Pool",
+        "Restaurant",
+        "Airport Shuttle"
+      ],
+      "best_for": [
+        "families",
+        "business",
+        "airport_access"
+      ]
+    },
+    {
+      "id": "hotel_005",
+      "name": "Bloomrooms @ Janpath",
+      "area": "Janpath",
+      "category": "budget",
+      "price_per_night": 3500,
+      "rating": 4.2,
+      "amenities": [
+        "WiFi",
+        "Air Conditioning",
+        "Restaurant"
+      ],
+      "best_for": [
+        "solo_traveller",
+        "students",
+        "budget"
+      ]
+    },
+    {
+      "id": "hotel_006",
+      "name": "Hotel Hari Piorko",
+      "area": "Paharganj",
+      "category": "budget",
+      "price_per_night": 1800,
+      "rating": 3.9,
+      "amenities": [
+        "WiFi",
+        "Restaurant",
+        "Air Conditioning"
+      ],
+      "best_for": [
+        "solo_traveller",
+        "backpackers",
+        "budget"
+      ]
     }
   ],
+
   "restaurants": [
     {
+      "id": "restaurant_001",
       "name": "Indian Accent",
-      "location": "Lodhi Road",
-      "rating": 4.9,
-      "description": "Fine dining"
-    },
-    {
-      "name": "Karim's",
-      "location": "Jama Masjid",
-      "rating": 4.7,
-      "description": "Mughlai cuisine"
-    },
-    {
-      "name": "Bukhara",
-      "location": "Chanakyapuri",
+      "area": "Lodhi Road",
+      "cuisine": [
+        "Indian",
+        "Contemporary"
+      ],
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "price_per_person": 2500,
       "rating": 4.8,
-      "description": "North Indian"
+      "category": "fine_dining",
+      "best_for": [
+        "couples",
+        "luxury",
+        "special_occasion"
+      ]
     },
     {
-      "name": "Saravana Bhavan",
-      "location": "Connaught Place",
-      "rating": 4.6,
-      "description": "South Indian"
+      "id": "restaurant_002",
+      "name": "Karim's",
+      "area": "Jama Masjid",
+      "cuisine": [
+        "Mughlai",
+        "North Indian"
+      ],
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "price_per_person": 500,
+      "rating": 4.4,
+      "category": "local",
+      "best_for": [
+        "foodies",
+        "budget",
+        "local_experience"
+      ]
     },
     {
+      "id": "restaurant_003",
       "name": "Cafe Lota",
-      "location": "Pragati Maidan",
-      "rating": 4.7,
-      "description": "Modern Indian"
+      "area": "Pragati Maidan",
+      "cuisine": [
+        "Indian",
+        "Regional Indian"
+      ],
+      "meal_types": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "price_per_person": 900,
+      "rating": 4.5,
+      "category": "mid_range",
+      "best_for": [
+        "family",
+        "couples",
+        "foodies"
+      ]
+    },
+    {
+      "id": "restaurant_004",
+      "name": "Saravana Bhavan",
+      "area": "Connaught Place",
+      "cuisine": [
+        "South Indian",
+        "Vegetarian"
+      ],
+      "meal_types": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "price_per_person": 400,
+      "rating": 4.4,
+      "category": "budget",
+      "best_for": [
+        "vegetarian",
+        "family",
+        "budget"
+      ]
+    },
+    {
+      "id": "restaurant_005",
+      "name": "Bukhara",
+      "area": "Chanakyapuri",
+      "cuisine": [
+        "North Indian",
+        "Tandoori"
+      ],
+      "meal_types": [
+        "dinner"
+      ],
+      "price_per_person": 3000,
+      "rating": 4.6,
+      "category": "fine_dining",
+      "best_for": [
+        "luxury",
+        "couples",
+        "special_occasion"
+      ]
+    },
+    {
+      "id": "restaurant_006",
+      "name": "Paranthe Wali Gali",
+      "area": "Chandni Chowk",
+      "cuisine": [
+        "North Indian",
+        "Street Food"
+      ],
+      "meal_types": [
+        "breakfast",
+        "lunch"
+      ],
+      "price_per_person": 250,
+      "rating": 4.2,
+      "category": "street_food",
+      "best_for": [
+        "budget",
+        "foodies",
+        "local_experience"
+      ]
+    },
+    {
+      "id": "restaurant_007",
+      "name": "Khan Chacha",
+      "area": "Khan Market",
+      "cuisine": [
+        "North Indian",
+        "Kebab",
+        "Rolls"
+      ],
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "price_per_person": 500,
+      "rating": 4.3,
+      "category": "casual",
+      "best_for": [
+        "budget",
+        "foodies"
+      ]
+    },
+    {
+      "id": "restaurant_008",
+      "name": "Sita Ram Diwan Chand",
+      "area": "Paharganj",
+      "cuisine": [
+        "North Indian",
+        "Street Food"
+      ],
+      "meal_types": [
+        "breakfast",
+        "lunch"
+      ],
+      "price_per_person": 200,
+      "rating": 4.4,
+      "category": "budget",
+      "best_for": [
+        "budget",
+        "solo_traveller",
+        "foodies"
+      ]
+    },
+    {
+      "id": "restaurant_009",
+      "name": "Daryaganj",
+      "area": "Connaught Place",
+      "cuisine": [
+        "North Indian",
+        "Mughlai"
+      ],
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "price_per_person": 800,
+      "rating": 4.3,
+      "category": "mid_range",
+      "best_for": [
+        "family",
+        "foodies"
+      ]
+    },
+    {
+      "id": "restaurant_010",
+      "name": "Haldiram's",
+      "area": "Connaught Place",
+      "cuisine": [
+        "North Indian",
+        "South Indian",
+        "Snacks"
+      ],
+      "meal_types": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "price_per_person": 350,
+      "rating": 4.2,
+      "category": "budget",
+      "best_for": [
+        "family",
+        "vegetarian",
+        "budget"
+      ]
     }
   ],
+
   "attractions": [
     {
+      "id": "attraction_001",
       "name": "India Gate",
-      "location": "Central Delhi",
-      "rating": 4.8,
-      "description": "War memorial"
+      "area": "Central Delhi",
+      "category": "monument",
+      "rating": 4.7,
+      "entry_fee": 0,
+      "recommended_duration_hours": 1.5,
+      "best_time": "evening",
+      "best_for": [
+        "family",
+        "couples",
+        "photography"
+      ]
     },
     {
+      "id": "attraction_002",
       "name": "Red Fort",
-      "location": "Old Delhi",
-      "rating": 4.7,
-      "description": "UNESCO monument"
+      "area": "Old Delhi",
+      "category": "heritage",
+      "rating": 4.6,
+      "entry_fee": 35,
+      "recommended_duration_hours": 2.5,
+      "best_time": "morning",
+      "best_for": [
+        "history",
+        "family",
+        "culture"
+      ]
     },
     {
+      "id": "attraction_003",
       "name": "Qutub Minar",
-      "location": "Mehrauli",
-      "rating": 4.8,
-      "description": "Historic monument"
-    },
-    {
-      "name": "Lotus Temple",
-      "location": "Kalkaji",
-      "rating": 4.8,
-      "description": "Baháʼí House of Worship"
-    },
-    {
-      "name": "Humayun's Tomb",
-      "location": "Nizamuddin",
+      "area": "Mehrauli",
+      "category": "heritage",
       "rating": 4.7,
-      "description": "UNESCO heritage"
+      "entry_fee": 40,
+      "recommended_duration_hours": 2,
+      "best_time": "morning",
+      "best_for": [
+        "history",
+        "photography",
+        "family"
+      ]
+    },
+    {
+      "id": "attraction_004",
+      "name": "Lotus Temple",
+      "area": "Kalkaji",
+      "category": "religious",
+      "rating": 4.6,
+      "entry_fee": 0,
+      "recommended_duration_hours": 1.5,
+      "best_time": "evening",
+      "best_for": [
+        "peaceful",
+        "family",
+        "architecture"
+      ]
+    },
+    {
+      "id": "attraction_005",
+      "name": "Humayun's Tomb",
+      "area": "Nizamuddin",
+      "category": "heritage",
+      "rating": 4.6,
+      "entry_fee": 50,
+      "recommended_duration_hours": 2,
+      "best_time": "morning",
+      "best_for": [
+        "history",
+        "architecture",
+        "photography"
+      ]
+    },
+    {
+      "id": "attraction_006",
+      "name": "Jama Masjid",
+      "area": "Old Delhi",
+      "category": "religious",
+      "rating": 4.6,
+      "entry_fee": 0,
+      "recommended_duration_hours": 1.5,
+      "best_time": "morning",
+      "best_for": [
+        "culture",
+        "architecture",
+        "history"
+      ]
+    },
+    {
+      "id": "attraction_007",
+      "name": "Chandni Chowk",
+      "area": "Old Delhi",
+      "category": "market",
+      "rating": 4.5,
+      "entry_fee": 0,
+      "recommended_duration_hours": 3,
+      "best_time": "afternoon",
+      "best_for": [
+        "shopping",
+        "food",
+        "culture"
+      ]
+    },
+    {
+      "id": "attraction_008",
+      "name": "Akshardham Temple",
+      "area": "Pandav Nagar",
+      "category": "religious",
+      "rating": 4.7,
+      "entry_fee": 0,
+      "recommended_duration_hours": 3,
+      "best_time": "evening",
+      "best_for": [
+        "family",
+        "architecture",
+        "culture"
+      ]
+    },
+    {
+      "id": "attraction_009",
+      "name": "Lodhi Garden",
+      "area": "Lodhi Road",
+      "category": "park",
+      "rating": 4.6,
+      "entry_fee": 0,
+      "recommended_duration_hours": 2,
+      "best_time": "morning",
+      "best_for": [
+        "nature",
+        "walking",
+        "couples",
+        "senior_traveller"
+      ]
+    },
+    {
+      "id": "attraction_010",
+      "name": "National Museum",
+      "area": "Janpath",
+      "category": "museum",
+      "rating": 4.5,
+      "entry_fee": 20,
+      "recommended_duration_hours": 2.5,
+      "best_time": "afternoon",
+      "best_for": [
+        "history",
+        "culture",
+        "students"
+      ]
+    },
+    {
+      "id": "attraction_011",
+      "name": "Gurudwara Bangla Sahib",
+      "area": "Connaught Place",
+      "category": "religious",
+      "rating": 4.8,
+      "entry_fee": 0,
+      "recommended_duration_hours": 1,
+      "best_time": "morning",
+      "best_for": [
+        "culture",
+        "peaceful",
+        "family"
+      ]
+    },
+    {
+      "id": "attraction_012",
+      "name": "Raj Ghat",
+      "area": "Mahatma Gandhi Marg",
+      "category": "memorial",
+      "rating": 4.6,
+      "entry_fee": 0,
+      "recommended_duration_hours": 1,
+      "best_time": "morning",
+      "best_for": [
+        "history",
+        "peaceful",
+        "family"
+      ]
+    },
+    {
+      "id": "attraction_013",
+      "name": "National Zoological Park",
+      "area": "Pragati Maidan",
+      "category": "zoo",
+      "rating": 4.3,
+      "entry_fee": 200,
+      "recommended_duration_hours": 3,
+      "best_time": "morning",
+      "best_for": [
+        "family",
+        "children",
+        "nature"
+      ]
+    },
+    {
+      "id": "attraction_014",
+      "name": "Dilli Haat",
+      "area": "INA",
+      "category": "market",
+      "rating": 4.4,
+      "entry_fee": 30,
+      "recommended_duration_hours": 2,
+      "best_time": "evening",
+      "best_for": [
+        "shopping",
+        "food",
+        "culture"
+      ]
+    },
+    {
+      "id": "attraction_015",
+      "name": "Connaught Place",
+      "area": "Central Delhi",
+      "category": "shopping",
+      "rating": 4.5,
+      "entry_fee": 0,
+      "recommended_duration_hours": 2.5,
+      "best_time": "evening",
+      "best_for": [
+        "shopping",
+        "nightlife",
+        "food"
+      ]
+    }
+  ],
+
+  "travel_routes": [
+    {
+      "from": "India Gate",
+      "to": "Lodhi Road",
+      "distance_km": 4,
+      "recommended_transport": "cab",
+      "estimated_time_minutes": 15,
+      "estimated_cost": 150
+    },
+    {
+      "from": "Lodhi Road",
+      "to": "Lotus Temple",
+      "distance_km": 7,
+      "recommended_transport": "metro",
+      "estimated_time_minutes": 30,
+      "estimated_cost": 40
+    },
+    {
+      "from": "Lotus Temple",
+      "to": "Qutub Minar",
+      "distance_km": 11,
+      "recommended_transport": "cab",
+      "estimated_time_minutes": 30,
+      "estimated_cost": 250
+    },
+    {
+      "from": "Qutub Minar",
+      "to": "Red Fort",
+      "distance_km": 18,
+      "recommended_transport": "metro",
+      "estimated_time_minutes": 55,
+      "estimated_cost": 60
+    },
+    {
+      "from": "Red Fort",
+      "to": "Jama Masjid",
+      "distance_km": 2,
+      "recommended_transport": "walk",
+      "estimated_time_minutes": 20,
+      "estimated_cost": 0
+    },
+    {
+      "from": "Humayun's Tomb",
+      "to": "Lodhi Garden",
+      "distance_km": 3,
+      "recommended_transport": "auto",
+      "estimated_time_minutes": 15,
+      "estimated_cost": 100
+    },
+    {
+      "from": "Lodhi Garden",
+      "to": "Connaught Place",
+      "distance_km": 5,
+      "recommended_transport": "metro",
+      "estimated_time_minutes": 25,
+      "estimated_cost": 40
+    },
+    {
+      "from": "Connaught Place",
+      "to": "Gurudwara Bangla Sahib",
+      "distance_km": 2,
+      "recommended_transport": "walk",
+      "estimated_time_minutes": 20,
+      "estimated_cost": 0
+    },
+    {
+      "from": "Chandni Chowk",
+      "to": "Jama Masjid",
+      "distance_km": 1,
+      "recommended_transport": "walk",
+      "estimated_time_minutes": 10,
+      "estimated_cost": 0
+    },
+    {
+      "from": "Dilli Haat",
+      "to": "India Gate",
+      "distance_km": 6,
+      "recommended_transport": "cab",
+      "estimated_time_minutes": 20,
+      "estimated_cost": 180
+    }
+  ],
+
+  "sample_itinerary_days": [
+    {
+      "day": 1,
+      "theme": "Central Delhi",
+      "activities": [
+        {
+          "time": "08:00",
+          "type": "attraction",
+          "name": "Gurudwara Bangla Sahib",
+          "duration_minutes": 60
+        },
+        {
+          "time": "10:00",
+          "type": "attraction",
+          "name": "National Museum",
+          "duration_minutes": 150
+        },
+        {
+          "time": "13:00",
+          "type": "restaurant",
+          "name": "Saravana Bhavan",
+          "meal": "lunch"
+        },
+        {
+          "time": "16:30",
+          "type": "attraction",
+          "name": "India Gate",
+          "duration_minutes": 90
+        },
+        {
+          "time": "19:00",
+          "type": "attraction",
+          "name": "Connaught Place",
+          "duration_minutes": 150
+        }
+      ]
+    },
+
+    {
+      "day": 2,
+      "theme": "Old Delhi Heritage",
+      "activities": [
+        {
+          "time": "08:00",
+          "type": "attraction",
+          "name": "Red Fort",
+          "duration_minutes": 150
+        },
+        {
+          "time": "11:00",
+          "type": "attraction",
+          "name": "Jama Masjid",
+          "duration_minutes": 90
+        },
+        {
+          "time": "13:00",
+          "type": "restaurant",
+          "name": "Karim's",
+          "meal": "lunch"
+        },
+        {
+          "time": "15:00",
+          "type": "attraction",
+          "name": "Chandni Chowk",
+          "duration_minutes": 180
+        }
+      ]
+    },
+
+    {
+      "day": 3,
+      "theme": "South Delhi Heritage",
+      "activities": [
+        {
+          "time": "08:00",
+          "type": "attraction",
+          "name": "Qutub Minar",
+          "duration_minutes": 120
+        },
+        {
+          "time": "11:00",
+          "type": "restaurant",
+          "name": "Cafe Lota",
+          "meal": "lunch"
+        },
+        {
+          "time": "14:00",
+          "type": "attraction",
+          "name": "Lotus Temple",
+          "duration_minutes": 90
+        },
+        {
+          "time": "17:00",
+          "type": "attraction",
+          "name": "Dilli Haat",
+          "duration_minutes": 120
+        }
+      ]
+    },
+
+    {
+      "day": 4,
+      "theme": "Mughal Delhi",
+      "activities": [
+        {
+          "time": "08:00",
+          "type": "attraction",
+          "name": "Humayun's Tomb",
+          "duration_minutes": 120
+        },
+        {
+          "time": "11:00",
+          "type": "attraction",
+          "name": "Lodhi Garden",
+          "duration_minutes": 120
+        },
+        {
+          "time": "13:30",
+          "type": "restaurant",
+          "name": "Indian Accent",
+          "meal": "lunch"
+        },
+        {
+          "time": "17:00",
+          "type": "attraction",
+          "name": "India Gate",
+          "duration_minutes": 90
+        }
+      ]
+    },
+
+    {
+      "day": 5,
+      "theme": "Culture and Religion",
+      "activities": [
+        {
+          "time": "08:00",
+          "type": "attraction",
+          "name": "Akshardham Temple",
+          "duration_minutes": 180
+        },
+        {
+          "time": "12:30",
+          "type": "restaurant",
+          "name": "Haldiram's",
+          "meal": "lunch"
+        },
+        {
+          "time": "15:00",
+          "type": "attraction",
+          "name": "Raj Ghat",
+          "duration_minutes": 60
+        },
+        {
+          "time": "17:00",
+          "type": "attraction",
+          "name": "Gurudwara Bangla Sahib",
+          "duration_minutes": 60
+        }
+      ]
+    },
+
+    {
+      "day": 6,
+      "theme": "Nature and Family",
+      "activities": [
+        {
+          "time": "08:00",
+          "type": "attraction",
+          "name": "National Zoological Park",
+          "duration_minutes": 180
+        },
+        {
+          "time": "12:30",
+          "type": "restaurant",
+          "name": "Cafe Lota",
+          "meal": "lunch"
+        },
+        {
+          "time": "15:30",
+          "type": "attraction",
+          "name": "National Museum",
+          "duration_minutes": 150
+        },
+        {
+          "time": "18:30",
+          "type": "attraction",
+          "name": "Connaught Place",
+          "duration_minutes": 120
+        }
+      ]
+    },
+
+    {
+      "day": 7,
+      "theme": "Food and Local Experience",
+      "activities": [
+        {
+          "time": "08:00",
+          "type": "restaurant",
+          "name": "Sita Ram Diwan Chand",
+          "meal": "breakfast"
+        },
+        {
+          "time": "10:00",
+          "type": "attraction",
+          "name": "Chandni Chowk",
+          "duration_minutes": 150
+        },
+        {
+          "time": "13:00",
+          "type": "restaurant",
+          "name": "Karim's",
+          "meal": "lunch"
+        },
+        {
+          "time": "15:00",
+          "type": "attraction",
+          "name": "Dilli Haat",
+          "duration_minutes": 120
+        },
+        {
+          "time": "18:00",
+          "type": "restaurant",
+          "name": "Khan Chacha",
+          "meal": "dinner"
+        }
+      ]
     }
   ]
 }

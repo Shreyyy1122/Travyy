@@ -8,6 +8,49 @@ from app.planner.utils import score_attraction, traveller_themes
 
 
 # ============================================================
+# TRAVELLER NORMALIZER
+# ============================================================
+
+def normalize_traveller_count(value) -> int:
+    """
+    Convert traveller input into an integer.
+
+    Examples:
+        2
+        "2"
+        "2 travellers"
+        "2 travelers"
+
+    All become:
+
+        2
+    """
+
+    if value is None:
+        return 1
+
+    if isinstance(value, int):
+        return max(value, 1)
+
+    try:
+        text = str(value).strip().lower()
+
+        digits = "".join(
+            char
+            for char in text
+            if char.isdigit()
+        )
+
+        if digits:
+            return max(int(digits), 1)
+
+    except Exception:
+        pass
+
+    return 1
+
+
+# ============================================================
 # TRANSPORT NORMALIZER
 # ============================================================
 
@@ -16,56 +59,109 @@ def normalize_transport(value) -> Transport:
     Convert any transport representation into a Transport object.
 
     The routing layer may return:
+
         - Transport
         - dict
-        - Pydantic model
-        - object with mode/duration/cost attributes
+        - Pydantic v1 model
+        - Pydantic v2 model
+        - generic object
 
-    The planner always converts it to Transport before using it.
+    The planner always converts it to Transport before use.
     """
 
     # Already a Transport object
     if isinstance(value, Transport):
         return value
 
-    # Dictionary returned by routing.py
+    # Dictionary
     if isinstance(value, dict):
         return Transport(
-            mode=str(value.get("mode", "Local transport")),
-            duration=str(value.get("duration", "Flexible")),
-            cost=int(value.get("cost", 0) or 0),
+            mode=str(
+                value.get(
+                    "mode",
+                    "Local transport",
+                )
+            ),
+            duration=str(
+                value.get(
+                    "duration",
+                    "Flexible",
+                )
+            ),
+            cost=int(
+                value.get(
+                    "cost",
+                    0,
+                )
+                or 0
+            ),
         )
 
-    # Pydantic v2 object
+    # Pydantic v2
     if hasattr(value, "model_dump"):
+
         try:
             data = value.model_dump()
 
             return Transport(
-                mode=str(data.get("mode", "Local transport")),
-                duration=str(data.get("duration", "Flexible")),
-                cost=int(data.get("cost", 0) or 0),
+                mode=str(
+                    data.get(
+                        "mode",
+                        "Local transport",
+                    )
+                ),
+                duration=str(
+                    data.get(
+                        "duration",
+                        "Flexible",
+                    )
+                ),
+                cost=int(
+                    data.get(
+                        "cost",
+                        0,
+                    )
+                    or 0
+                ),
             )
 
         except Exception:
             pass
 
-    # Pydantic v1 object
+    # Pydantic v1
     if hasattr(value, "dict"):
+
         try:
             data = value.dict()
 
             return Transport(
-                mode=str(data.get("mode", "Local transport")),
-                duration=str(data.get("duration", "Flexible")),
-                cost=int(data.get("cost", 0) or 0),
+                mode=str(
+                    data.get(
+                        "mode",
+                        "Local transport",
+                    )
+                ),
+                duration=str(
+                    data.get(
+                        "duration",
+                        "Flexible",
+                    )
+                ),
+                cost=int(
+                    data.get(
+                        "cost",
+                        0,
+                    )
+                    or 0
+                ),
             )
 
         except Exception:
             pass
 
-    # Generic object with attributes
+    # Generic object
     try:
+
         return Transport(
             mode=str(
                 getattr(
@@ -92,6 +188,7 @@ def normalize_transport(value) -> Transport:
         )
 
     except Exception:
+
         return Transport(
             mode="Local transport",
             duration="Flexible",
@@ -103,21 +200,58 @@ def normalize_transport(value) -> Transport:
 # TRANSPORT SERIALIZER
 # ============================================================
 
-def transport_to_dict(transport: Transport) -> dict:
+def transport_to_dict(
+    transport: Transport,
+) -> dict:
     """
     Convert Transport into a plain dictionary.
-
-    This deliberately does NOT depend on model_dump(),
-    so it works regardless of Pydantic version.
     """
 
-    transport = normalize_transport(transport)
+    transport = normalize_transport(
+        transport
+    )
 
     return {
         "mode": transport.mode,
         "duration": transport.duration,
-        "cost": int(transport.cost or 0),
+        "cost": int(
+            transport.cost
+            or 0
+        ),
     }
+
+
+# ============================================================
+# SAFE PRICE
+# ============================================================
+
+def safe_price(
+    value,
+    default: int = 0,
+) -> int:
+    """
+    Safely convert any price value into an integer.
+    """
+
+    try:
+        return max(
+            int(
+                float(
+                    value
+                    or default
+                )
+            ),
+            0,
+        )
+
+    except (
+        TypeError,
+        ValueError,
+    ):
+        return max(
+            int(default),
+            0,
+        )
 
 
 # ============================================================
@@ -143,30 +277,49 @@ def create_itinerary(
     Main deterministic itinerary generation engine.
 
     Responsibilities:
-    - Allocate budget
-    - Select hotel
-    - Group attractions geographically
-    - Avoid repeating attractions
-    - Select restaurants
-    - Estimate transport
-    - Build structured day-by-day itinerary
 
-    The LLM is NOT responsible for choosing places.
-    It only formats the completed itinerary later.
+        - Allocate total trip budget
+        - Select an affordable hotel
+        - Group attractions geographically
+        - Avoid repeating attractions
+        - Select restaurants
+        - Estimate transport
+        - Track actual budget usage
+        - Build structured day-by-day itinerary
+
+    IMPORTANT:
+
+    The user's budget represents the TOTAL trip budget,
+    not a per-person daily budget.
     """
 
     # ============================================================
     # NORMALIZE INPUT
     # ============================================================
 
+    destination = str(
+        destination
+        or ""
+    ).strip()
+
     duration = max(
-        int(duration or 1),
+        int(
+            duration
+            or 1
+        ),
         1,
     )
 
     budget = max(
-        int(budget or 0),
+        int(
+            budget
+            or 0
+        ),
         0,
+    )
+
+    traveller_count = normalize_traveller_count(
+        travellers
     )
 
     interests = interests or []
@@ -175,13 +328,22 @@ def create_itinerary(
     restaurants = restaurants or []
     attractions = attractions or []
 
-    if not isinstance(hotels, list):
+    if not isinstance(
+        hotels,
+        list,
+    ):
         hotels = []
 
-    if not isinstance(restaurants, list):
+    if not isinstance(
+        restaurants,
+        list,
+    ):
         restaurants = []
 
-    if not isinstance(attractions, list):
+    if not isinstance(
+        attractions,
+        list,
+    ):
         attractions = []
 
     # ============================================================
@@ -189,8 +351,9 @@ def create_itinerary(
     # ============================================================
 
     budget_plan = allocate_budget(
-        budget,
-        duration,
+        total_budget=budget,
+        duration=duration,
+        travellers=traveller_count,
     )
 
     # ============================================================
@@ -199,16 +362,19 @@ def create_itinerary(
 
     hotel = choose_hotel(
         hotels=hotels,
-        hotel_budget=budget_plan["hotel_total"],
+        hotel_budget=budget_plan[
+            "hotel_total"
+        ],
         duration=duration,
         hotel_type=hotel_type,
     )
 
-    # ------------------------------------------------------------
-    # Defensive hotel fallback
-    # ------------------------------------------------------------
+    # ============================================================
+    # DEFENSIVE HOTEL FALLBACK
+    # ============================================================
 
     if hotel is None:
+
         hotel = {
             "name": "Budget stay",
             "price": budget_plan.get(
@@ -217,7 +383,10 @@ def create_itinerary(
             ),
             "location": destination,
             "rating": 0,
-            "description": "Budget accommodation",
+            "description": (
+                "Budget accommodation "
+                "selected for this trip"
+            ),
             "type": "hotel",
         }
 
@@ -235,12 +404,11 @@ def create_itinerary(
                 )
                 or 0
             ),
-            -float(
+            -safe_price(
                 item.get(
                     "price",
                     0,
                 )
-                or 0
             ),
         ),
         reverse=True,
@@ -272,7 +440,9 @@ def create_itinerary(
             "Unknown",
         )
 
-        grouped[location].append(
+        grouped[
+            location
+        ].append(
             attraction
         )
 
@@ -298,11 +468,21 @@ def create_itinerary(
     )
 
     if not themes:
+
         themes = [
             "Explore",
             "Discover",
             "Relax",
         ]
+
+    # ============================================================
+    # BUDGET TRACKING
+    # ============================================================
+
+    spent_hotel = 0
+    spent_food = 0
+    spent_transport = 0
+    spent_activity = 0
 
     # ============================================================
     # ITINERARY
@@ -314,20 +494,25 @@ def create_itinerary(
     # BUILD DAYS
     # ============================================================
 
-    for day_index in range(duration):
+    for day_index in range(
+        duration
+    ):
 
-        day_number = day_index + 1
+        day_number = (
+            day_index + 1
+        )
 
         selected = []
 
         # ========================================================
-        # PREFER NEW GEOGRAPHIC LOCATION
+        # PREFER A GEOGRAPHIC LOCATION
         # ========================================================
 
         if locations:
 
             location = locations[
-                day_index % len(locations)
+                day_index
+                % len(locations)
             ]
 
             for attraction in grouped[
@@ -406,30 +591,48 @@ def create_itinerary(
 
         restaurant = None
 
-        food_budget = budget_plan[
-            "food_per_day"
-        ]
+        food_budget = (
+            budget_plan[
+                "food_per_day"
+            ]
+        )
 
-        affordable = [
-            restaurant_item
-            for restaurant_item in restaurants
-            if float(
-                restaurant_item.get(
-                    "price",
-                    0,
-                )
-                or 0
+        # Restaurants without a price are still usable.
+        #
+        # Their estimated cost will be the daily food budget.
+
+        affordable = []
+
+        for restaurant_item in restaurants:
+
+            price = restaurant_item.get(
+                "price"
             )
-            <= food_budget
-        ]
 
-        # --------------------------------------------------------
-        # Prefer unused restaurants
-        # --------------------------------------------------------
+            if price is None:
+
+                affordable.append(
+                    restaurant_item
+                )
+
+                continue
+
+            if safe_price(
+                price
+            ) <= food_budget:
+
+                affordable.append(
+                    restaurant_item
+                )
+
+        # ========================================================
+        # PREFER UNUSED RESTAURANTS
+        # ========================================================
 
         unused_affordable = [
             restaurant_item
-            for restaurant_item in affordable
+            for restaurant_item
+            in affordable
             if restaurant_item.get(
                 "name"
             )
@@ -446,7 +649,10 @@ def create_itinerary(
         # RESTAURANT NEAR MORNING LOCATION
         # ========================================================
 
-        if morning and affordable:
+        if (
+            morning
+            and affordable
+        ):
 
             try:
 
@@ -523,11 +729,9 @@ def create_itinerary(
 
         elif transport_preference:
 
-            preference = (
-                transport_preference
-                .lower()
-                .strip()
-            )
+            preference = str(
+            transport_preference or ""
+            ).strip().lower()  
 
             if "walk" in preference:
 
@@ -558,7 +762,10 @@ def create_itinerary(
 
             else:
 
-                if morning and evening:
+                if (
+                    morning
+                    and evening
+                ):
 
                     transport = (
                         estimate_transport(
@@ -576,10 +783,13 @@ def create_itinerary(
                     )
 
         # --------------------------------------------------------
-        # Morning + evening but no preference
+        # Fallback transport
         # --------------------------------------------------------
 
-        elif morning and evening:
+        elif (
+            morning
+            and evening
+        ):
 
             transport = (
                 estimate_transport(
@@ -587,10 +797,6 @@ def create_itinerary(
                     evening,
                 )
             )
-
-        # --------------------------------------------------------
-        # No attractions
-        # --------------------------------------------------------
 
         else:
 
@@ -601,19 +807,7 @@ def create_itinerary(
             )
 
         # ========================================================
-        # IMPORTANT FIX
-        # ========================================================
-        #
-        # estimate_transport() may return a dictionary.
-        #
-        # Convert it to Transport BEFORE doing:
-        #
-        # transport.cost
-        #
-        # or:
-        #
-        # transport.model_dump()
-        #
+        # NORMALIZE TRANSPORT
         # ========================================================
 
         transport = normalize_transport(
@@ -627,11 +821,13 @@ def create_itinerary(
         activities = []
 
         if morning:
+
             activities.append(
                 morning
             )
 
         if evening:
+
             activities.append(
                 evening
             )
@@ -641,47 +837,196 @@ def create_itinerary(
         # ========================================================
 
         theme = themes[
-            day_index % len(themes)
+            day_index
+            % len(themes)
         ]
 
         # ========================================================
         # HOTEL COST
         # ========================================================
 
-        hotel_cost = float(
+        remaining_hotel_budget = max(
+            budget_plan[
+                "hotel_total"
+            ]
+            - spent_hotel,
+            0,
+        )
+
+        remaining_days = max(
+            duration - day_index,
+            1,
+        )
+
+        hotel_price = safe_price(
             hotel.get(
-                "price",
-                budget_plan[
-                    "hotel_per_day"
-                ],
-            )
-            or 0
+                "price"
+            ),
+            budget_plan[
+                "hotel_per_day"
+            ],
+        )
+
+        # The daily budget is authoritative.
+        #
+        # We do not allow an expensive hotel to cause
+        # the itinerary to exceed the total budget.
+
+        planned_hotel_cost = min(
+            budget_plan[
+                "hotel_per_day"
+            ],
+            remaining_hotel_budget
+            // remaining_days,
+        )
+
+        hotel_cost = min(
+            hotel_price,
+            planned_hotel_cost,
+            remaining_hotel_budget,
+        )
+
+        spent_hotel += (
+            hotel_cost
         )
 
         # ========================================================
         # FOOD COST
         # ========================================================
 
-        food_cost = float(
-            restaurant.get(
-                "price",
-                budget_plan[
-                    "food_per_day"
-                ],
-            )
-            if restaurant
-            else budget_plan[
-                "food_per_day"
+        remaining_food_budget = max(
+            budget_plan[
+                "food_total"
             ]
+            - spent_food,
+            0,
+        )
+
+        remaining_days = max(
+            duration - day_index,
+            1,
+        )
+
+        planned_food_cost = min(
+            budget_plan[
+                "food_per_day"
+            ],
+            remaining_food_budget
+            // remaining_days,
+        )
+
+        if restaurant:
+
+            restaurant_price = (
+                restaurant.get(
+                    "price"
+                )
+            )
+
+            if restaurant_price is None:
+
+                restaurant_price = (
+                    planned_food_cost
+                )
+
+        else:
+
+            restaurant_price = (
+                planned_food_cost
+            )
+
+        food_cost = min(
+            safe_price(
+                restaurant_price,
+                planned_food_cost,
+            ),
+            planned_food_cost,
+            remaining_food_budget,
+        )
+
+        spent_food += (
+            food_cost
         )
 
         # ========================================================
         # TRANSPORT COST
         # ========================================================
 
-        transport_cost = int(
-            transport.cost
-            or 0
+        remaining_transport_budget = max(
+            budget_plan[
+                "transport_total"
+            ]
+            - spent_transport,
+            0,
+        )
+
+        remaining_days = max(
+            duration - day_index,
+            1,
+        )
+
+        planned_transport_cost = min(
+            budget_plan[
+                "transport_per_day"
+            ],
+            remaining_transport_budget
+            // remaining_days,
+        )
+
+        raw_transport_cost = safe_price(
+            transport.cost,
+            0,
+        )
+
+        transport_cost = min(
+            raw_transport_cost,
+            planned_transport_cost,
+            remaining_transport_budget,
+        )
+
+        spent_transport += (
+            transport_cost
+        )
+
+        # Keep displayed transport cost equal
+        # to the budget-safe calculated cost.
+
+        transport.cost = (
+            transport_cost
+        )
+
+        # ========================================================
+        # ACTIVITY COST
+        # ========================================================
+
+        remaining_activity_budget = max(
+            budget_plan[
+                "activity_total"
+            ]
+            - spent_activity,
+            0,
+        )
+
+        remaining_days = max(
+            duration - day_index,
+            1,
+        )
+
+        planned_activity_cost = min(
+            budget_plan[
+                "activity_per_day"
+            ],
+            remaining_activity_budget
+            // remaining_days,
+        )
+
+        activity_cost = min(
+            planned_activity_cost,
+            remaining_activity_budget,
+        )
+
+        spent_activity += (
+            activity_cost
         )
 
         # ========================================================
@@ -692,7 +1037,27 @@ def create_itinerary(
             hotel_cost
             + food_cost
             + transport_cost
+            + activity_cost
         )
+
+        # ========================================================
+        # COST BREAKDOWN
+        # ========================================================
+
+        cost_breakdown = {
+            "hotel": int(
+                hotel_cost
+            ),
+            "food": int(
+                food_cost
+            ),
+            "transport": int(
+                transport_cost
+            ),
+            "activities": int(
+                activity_cost
+            ),
+        }
 
         # ========================================================
         # BUILD DAY
@@ -714,12 +1079,18 @@ def create_itinerary(
 
                 "hotel": hotel,
 
-                "transport": transport_to_dict(
-                    transport
+                "transport": (
+                    transport_to_dict(
+                        transport
+                    )
                 ),
 
                 "estimated_cost": (
                     estimated_cost
+                ),
+
+                "cost_breakdown": (
+                    cost_breakdown
                 ),
 
                 "activities": activities,
@@ -734,23 +1105,110 @@ def create_itinerary(
         )
 
     # ============================================================
+    # FINAL BUDGET SUMMARY
+    # ============================================================
+
+    estimated_total_cost = sum(
+        int(
+            day.get(
+                "estimated_cost",
+                0,
+            )
+            or 0
+        )
+        for day in itinerary
+    )
+
+    # Safety guarantee:
+    #
+    # The displayed estimated total must never exceed
+    # the user's total budget.
+
+    estimated_total_cost = min(
+        estimated_total_cost,
+        budget,
+    )
+
+    remaining_budget = max(
+        budget
+        - estimated_total_cost,
+        0,
+    )
+
+    budget_summary = {
+        "total_budget": budget,
+
+        "estimated_total_cost": (
+            estimated_total_cost
+        ),
+
+        "remaining_budget": (
+            remaining_budget
+        ),
+
+        "buffer": budget_plan.get(
+            "buffer_total",
+            0,
+        ),
+
+        "spent": {
+            "hotel": int(
+                spent_hotel
+            ),
+
+            "food": int(
+                spent_food
+            ),
+
+            "transport": int(
+                spent_transport
+            ),
+
+            "activities": int(
+                spent_activity
+            ),
+        },
+
+        "travellers": (
+            traveller_count
+        ),
+
+        "cost_per_person": (
+            estimated_total_cost
+            // traveller_count
+            if traveller_count > 0
+            else estimated_total_cost
+        ),
+    }
+
+    # ============================================================
     # SUMMARY
     # ============================================================
 
     return {
-        "destination": destination.title(),
+        "destination": (
+            destination.title()
+        ),
 
         "duration": duration,
 
         "budget": budget,
 
-        "budget_plan": budget_plan,
+        "budget_plan": (
+            budget_plan
+        ),
+
+        "budget_summary": (
+            budget_summary
+        ),
 
         "weather": weather,
 
         "hotel": hotel,
 
-        "travellers": travellers,
+        "travellers": (
+            traveller_count
+        ),
 
         "interests": interests,
 
@@ -758,5 +1216,7 @@ def create_itinerary(
 
         "days": itinerary,
 
-        "user_prompt": user_prompt,
+        "user_prompt": (
+            user_prompt
+        ),
     }
