@@ -1,0 +1,104 @@
+{
+  "city": "Delhi",
+  "hotels": [
+    {
+      "name": "The Imperial",
+      "location": "New Delhi",
+      "price": 15000,
+      "rating": 4.8,
+      "description": "Luxury heritage hotel"
+    },
+    {
+      "name": "The Leela Palace",
+      "location": "Chanakyapuri",
+      "price": 17000,
+      "rating": 4.9,
+      "description": "Premium luxury hotel"
+    },
+    {
+      "name": "Taj Palace",
+      "location": "Diplomatic Enclave",
+      "price": 14000,
+      "rating": 4.7,
+      "description": "Luxury business hotel"
+    },
+    {
+      "name": "The Lalit",
+      "location": "Connaught Place",
+      "price": 11000,
+      "rating": 4.6,
+      "description": "Luxury city hotel"
+    },
+    {
+      "name": "Holiday Inn Aerocity",
+      "location": "Aerocity",
+      "price": 8500,
+      "rating": 4.5,
+      "description": "Comfort hotel"
+    }
+  ],
+  "restaurants": [
+    {
+      "name": "Indian Accent",
+      "location": "Lodhi Road",
+      "rating": 4.9,
+      "description": "Fine dining"
+    },
+    {
+      "name": "Karim's",
+      "location": "Jama Masjid",
+      "rating": 4.7,
+      "description": "Mughlai cuisine"
+    },
+    {
+      "name": "Bukhara",
+      "location": "Chanakyapuri",
+      "rating": 4.8,
+      "description": "North Indian"
+    },
+    {
+      "name": "Saravana Bhavan",
+      "location": "Connaught Place",
+      "rating": 4.6,
+      "description": "South Indian"
+    },
+    {
+      "name": "Cafe Lota",
+      "location": "Pragati Maidan",
+      "rating": 4.7,
+      "description": "Modern Indian"
+    }
+  ],
+  "attractions": [
+    {
+      "name": "India Gate",
+      "location": "Central Delhi",
+      "rating": 4.8,
+      "description": "War memorial"
+    },
+    {
+      "name": "Red Fort",
+      "location": "Old Delhi",
+      "rating": 4.7,
+      "description": "UNESCO monument"
+    },
+    {
+      "name": "Qutub Minar",
+      "location": "Mehrauli",
+      "rating": 4.8,
+      "description": "Historic monument"
+    },
+    {
+      "name": "Lotus Temple",
+      "location": "Kalkaji",
+      "rating": 4.8,
+      "description": "Baháʼí House of Worship"
+    },
+    {
+      "name": "Humayun's Tomb",
+      "location": "Nizamuddin",
+      "rating": 4.7,
+      "description": "UNESCO heritage"
+    }
+  ]
+}

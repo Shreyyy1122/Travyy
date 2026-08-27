@@ -1,0 +1,107 @@
+{
+  "city": "Ladakh",
+
+  "hotels": [
+    {
+      "name": "The Grand Dragon",
+      "location": "Leh",
+      "price": 12000,
+      "rating": 4.8,
+      "description": "Luxury hotel in Leh"
+    },
+    {
+      "name": "The Zen Ladakh",
+      "location": "Leh",
+      "price": 10000,
+      "rating": 4.7,
+      "description": "Mountain view luxury hotel"
+    },
+    {
+      "name": "Hotel Singge Palace",
+      "location": "Leh",
+      "price": 8500,
+      "rating": 4.6,
+      "description": "Comfortable premium hotel"
+    },
+    {
+      "name": "Ladakh Sarai Resort",
+      "location": "Saboo",
+      "price": 9500,
+      "rating": 4.6,
+      "description": "Luxury Himalayan cottages"
+    },
+    {
+      "name": "Hotel Lingzi",
+      "location": "Leh Market",
+      "price": 6000,
+      "rating": 4.4,
+      "description": "Budget-friendly stay"
+    }
+  ],
+
+  "restaurants": [
+    {
+      "name": "Bon Appetit",
+      "location": "Leh",
+      "rating": 4.8,
+      "description": "European & Ladakhi cuisine"
+    },
+    {
+      "name": "Gesmo Restaurant",
+      "location": "Leh Market",
+      "rating": 4.7,
+      "description": "Indian & Tibetan food"
+    },
+    {
+      "name": "The Tibetan Kitchen",
+      "location": "Leh",
+      "rating": 4.7,
+      "description": "Authentic Tibetan cuisine"
+    },
+    {
+      "name": "Summer Harvest",
+      "location": "Leh",
+      "rating": 4.6,
+      "description": "Multi-cuisine restaurant"
+    },
+    {
+      "name": "Lamayuru Restaurant",
+      "location": "Leh",
+      "rating": 4.5,
+      "description": "Traditional Ladakhi food"
+    }
+  ],
+
+  "attractions": [
+    {
+      "name": "Pangong Lake",
+      "location": "Ladakh",
+      "rating": 4.9,
+      "description": "High-altitude lake"
+    },
+    {
+      "name": "Nubra Valley",
+      "location": "Ladakh",
+      "rating": 4.9,
+      "description": "Cold desert valley"
+    },
+    {
+      "name": "Khardung La Pass",
+      "location": "Leh",
+      "rating": 4.8,
+      "description": "Mountain pass"
+    },
+    {
+      "name": "Shanti Stupa",
+      "location": "Leh",
+      "rating": 4.8,
+      "description": "Buddhist monument"
+    },
+    {
+      "name": "Magnetic Hill",
+      "location": "Leh",
+      "rating": 4.7,
+      "description": "Gravity hill"
+    }
+  ]
+}

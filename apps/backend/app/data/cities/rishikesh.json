@@ -1,0 +1,107 @@
+{
+  "city": "Rishikesh",
+
+  "hotels": [
+    {
+      "name": "Aloha on the Ganges",
+      "location": "Rishikesh",
+      "price": 9000,
+      "rating": 4.7,
+      "description": "Riverfront resort"
+    },
+    {
+      "name": "Taj Rishikesh Resort & Spa",
+      "location": "Narendranagar",
+      "price": 18000,
+      "rating": 4.9,
+      "description": "Luxury Himalayan resort"
+    },
+    {
+      "name": "Ganga Kinare",
+      "location": "Veerbhadra Road",
+      "price": 8500,
+      "rating": 4.6,
+      "description": "Riverside hotel"
+    },
+    {
+      "name": "EllBee Ganga View",
+      "location": "Haridwar Road",
+      "price": 7000,
+      "rating": 4.5,
+      "description": "Comfort hotel"
+    },
+    {
+      "name": "Lemon Tree Premier",
+      "location": "Tapovan",
+      "price": 7500,
+      "rating": 4.5,
+      "description": "Modern hotel"
+    }
+  ],
+
+  "restaurants": [
+    {
+      "name": "Chotiwala",
+      "location": "Swarg Ashram",
+      "rating": 4.6,
+      "description": "North Indian cuisine"
+    },
+    {
+      "name": "Little Buddha Cafe",
+      "location": "Laxman Jhula",
+      "rating": 4.7,
+      "description": "Cafe with river view"
+    },
+    {
+      "name": "Bistro Nirvana",
+      "location": "Tapovan",
+      "rating": 4.6,
+      "description": "Italian & Continental"
+    },
+    {
+      "name": "Ramana's Garden",
+      "location": "Laxman Jhula",
+      "rating": 4.6,
+      "description": "Organic cafe"
+    },
+    {
+      "name": "The Sitting Elephant",
+      "location": "Tapovan",
+      "rating": 4.7,
+      "description": "Rooftop restaurant"
+    }
+  ],
+
+  "attractions": [
+    {
+      "name": "Laxman Jhula",
+      "location": "Rishikesh",
+      "rating": 4.8,
+      "description": "Suspension bridge"
+    },
+    {
+      "name": "Ram Jhula",
+      "location": "Rishikesh",
+      "rating": 4.7,
+      "description": "Iconic bridge"
+    },
+    {
+      "name": "Triveni Ghat",
+      "location": "Rishikesh",
+      "rating": 4.8,
+      "description": "Evening Ganga Aarti"
+    },
+    {
+      "name": "Neer Garh Waterfall",
+      "location": "Rishikesh",
+      "rating": 4.7,
+      "description": "Natural waterfall"
+    },
+    {
+      "name": "Beatles Ashram",
+      "location": "Rishikesh",
+      "rating": 4.7,
+      "description": "Historic meditation center"
+    }
+  ]
+}

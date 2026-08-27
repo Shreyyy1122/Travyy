@@ -1,0 +1,107 @@
+{
+  "city": "Manali",
+
+  "hotels": [
+    {
+      "name": "The Himalayan",
+      "location": "Hadimba Road",
+      "price": 10000,
+      "rating": 4.8,
+      "description": "Castle-style luxury hotel"
+    },
+    {
+      "name": "ManuAllaya Resort",
+      "location": "New Manali",
+      "price": 9500,
+      "rating": 4.7,
+      "description": "Luxury mountain resort"
+    },
+    {
+      "name": "Span Resort & Spa",
+      "location": "Kullu-Manali Highway",
+      "price": 12000,
+      "rating": 4.8,
+      "description": "Luxury riverside resort"
+    },
+    {
+      "name": "Apple Country Resort",
+      "location": "Log Huts Area",
+      "price": 8500,
+      "rating": 4.6,
+      "description": "Scenic hill resort"
+    },
+    {
+      "name": "Snow Valley Resorts",
+      "location": "Log Huts Area",
+      "price": 7000,
+      "rating": 4.5,
+      "description": "Comfortable mountain hotel"
+    }
+  ],
+
+  "restaurants": [
+    {
+      "name": "Johnson's Cafe",
+      "location": "Circuit House Road",
+      "rating": 4.8,
+      "description": "Continental cuisine"
+    },
+    {
+      "name": "Cafe 1947",
+      "location": "Old Manali",
+      "rating": 4.7,
+      "description": "Italian riverside cafe"
+    },
+    {
+      "name": "Chopsticks Restaurant",
+      "location": "Mall Road",
+      "rating": 4.6,
+      "description": "Chinese & Tibetan cuisine"
+    },
+    {
+      "name": "Fat Plate",
+      "location": "Prini",
+      "rating": 4.7,
+      "description": "European cuisine"
+    },
+    {
+      "name": "Mount View Restaurant",
+      "location": "Mall Road",
+      "rating": 4.5,
+      "description": "North Indian cuisine"
+    }
+  ],
+
+  "attractions": [
+    {
+      "name": "Solang Valley",
+      "location": "Manali",
+      "rating": 4.9,
+      "description": "Adventure sports destination"
+    },
+    {
+      "name": "Rohtang Pass",
+      "location": "Manali",
+      "rating": 4.9,
+      "description": "High mountain pass"
+    },
+    {
+      "name": "Hadimba Devi Temple",
+      "location": "Old Manali",
+      "rating": 4.8,
+      "description": "Ancient wooden temple"
+    },
+    {
+      "name": "Jogini Waterfall",
+      "location": "Vashisht",
+      "rating": 4.7,
+      "description": "Popular trekking waterfall"
+    },
+    {
+      "name": "Old Manali",
+      "location": "Manali",
+      "rating": 4.8,
+      "description": "Cafes, shopping and nightlife"
+    }
+  ]
+}

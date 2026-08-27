@@ -1,0 +1,109 @@
+{
+  "city": "Kerala",
+  "hotels": [
+    {
+      "name": "Casino Hotel",
+      "location": "Kochi",
+      "price": 2200,
+      "rating": 4.2,
+      "description": "Comfortable budget hotel in Kochi"
+    },
+    {
+      "name": "Fragrant Nature",
+      "location": "Munnar",
+      "price": 2800,
+      "rating": 4.5,
+      "description": "Comfortable hill resort in Munnar"
+    },
+    {
+      "name": "Le Meridien Kochi",
+      "location": "Kochi",
+      "price": 3500,
+      "rating": 4.6,
+      "description": "Premium hotel in Kochi"
+    },
+    {
+      "name": "Kumarakom Lake Resort",
+      "location": "Kumarakom",
+      "price": 6500,
+      "rating": 4.8,
+      "description": "Luxury backwater resort"
+    },
+    {
+      "name": "Taj Bekal Resort",
+      "location": "Bekal",
+      "price": 7500,
+      "rating": 4.8,
+      "description": "Luxury beach resort"
+    }
+  ],
+  "restaurants": [
+    {
+      "name": "Rice Boat",
+      "location": "Kochi",
+      "rating": 4.8,
+      "description": "Seafood restaurant",
+      "price": 700
+    },
+    {
+      "name": "Paragon",
+      "location": "Kozhikode",
+      "rating": 4.8,
+      "description": "Malabar cuisine",
+      "price": 500
+    },
+    {
+      "name": "Dhe Puttu",
+      "location": "Kochi",
+      "rating": 4.7,
+      "description": "Traditional Kerala cuisine",
+      "price": 450
+    },
+    {
+      "name": "Fusion Bay",
+      "location": "Fort Kochi",
+      "rating": 4.6,
+      "description": "Seafood restaurant",
+      "price": 600
+    },
+    {
+      "name": "Grand Pavilion",
+      "location": "Kochi",
+      "rating": 4.6,
+      "description": "South Indian cuisine",
+      "price": 400
+    }
+  ],
+  "attractions": [
+    {
+      "name": "Alleppey Backwaters",
+      "location": "Alleppey",
+      "rating": 4.9,
+      "description": "Famous Kerala backwaters"
+    },
+    {
+      "name": "Munnar",
+      "location": "Idukki",
+      "rating": 4.8,
+      "description": "Hill station with tea plantations"
+    },
+    {
+      "name": "Fort Kochi",
+      "location": "Kochi",
+      "rating": 4.7,
+      "description": "Historic coastal town"
+    },
+    {
+      "name": "Wayanad",
+      "location": "Wayanad",
+      "rating": 4.7,
+      "description": "Nature and wildlife destination"
+    },
+    {
+      "name": "Athirapally Falls",
+      "location": "Thrissur",
+      "rating": 4.8,
+      "description": "Famous waterfall"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "city": "Mumbai",
+
+  "hotels": [
+    {
+      "name": "The Taj Mahal Palace",
+      "location": "Colaba",
+      "price": 17000,
+      "rating": 4.9,
+      "description": "Luxury heritage hotel"
+    },
+    {
+      "name": "Trident Nariman Point",
+      "location": "Nariman Point",
+      "price": 15000,
+      "rating": 4.8,
+      "description": "Luxury sea-facing hotel"
+    },
+    {
+      "name": "JW Marriott Juhu",
+      "location": "Juhu",
+      "price": 16000,
+      "rating": 4.8,
+      "description": "Luxury beach hotel"
+    },
+    {
+      "name": "ITC Maratha",
+      "location": "Andheri",
+      "price": 12000,
+      "rating": 4.7,
+      "description": "Luxury business hotel"
+    },
+    {
+      "name": "Sofitel Mumbai BKC",
+      "location": "BKC",
+      "price": 11000,
+      "rating": 4.7,
+      "description": "Premium city hotel"
+    }
+  ],
+
+  "restaurants": [
+    {
+      "name": "Leopold Cafe",
+      "location": "Colaba",
+      "rating": 4.6,
+      "description": "Historic cafe"
+    },
+    {
+      "name": "Trishna",
+      "location": "Fort",
+      "rating": 4.8,
+      "description": "Seafood restaurant"
+    },
+    {
+      "name": "Britannia & Co.",
+      "location": "Ballard Estate",
+      "rating": 4.7,
+      "description": "Parsi cuisine"
+    },
+    {
+      "name": "Pizza By The Bay",
+      "location": "Marine Drive",
+      "rating": 4.6,
+      "description": "Italian"
+    },
+    {
+      "name": "Bastian",
+      "location": "Bandra",
+      "rating": 4.7,
+      "description": "Modern seafood"
+    }
+  ],
+
+  "attractions": [
+    {
+      "name": "Gateway of India",
+      "location": "Colaba",
+      "rating": 4.8,
+      "description": "Historic monument"
+    },
+    {
+      "name": "Marine Drive",
+      "location": "South Mumbai",
+      "rating": 4.9,
+      "description": "Sea promenade"
+    },
+    {
+      "name": "Elephanta Caves",
+      "location": "Elephanta Island",
+      "rating": 4.7,
+      "description": "UNESCO heritage site"
+    },
+    {
+      "name": "Juhu Beach",
+      "location": "Juhu",
+      "rating": 4.6,
+      "description": "Popular beach"
+    },
+    {
+      "name": "Siddhivinayak Temple",
+      "location": "Prabhadevi",
+      "rating": 4.8,
+      "description": "Famous temple"
+    }
+  ]
+}

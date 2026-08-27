@@ -1,0 +1,24 @@
+{
+  "city":"Jaipur",
+  "hotels":[
+    {"name":"Rambagh Palace","location":"Jaipur","price":18000,"rating":4.9,"description":"Luxury heritage palace"},
+    {"name":"Fairmont Jaipur","location":"Kukas","price":15000,"rating":4.8,"description":"Luxury hotel"},
+    {"name":"Trident Jaipur","location":"Amber Road","price":9000,"rating":4.6,"description":"Lake view hotel"},
+    {"name":"Hilton Jaipur","location":"Civil Lines","price":8500,"rating":4.5,"description":"Business hotel"},
+    {"name":"Lemon Tree Premier","location":"MI Road","price":6500,"rating":4.4,"description":"Budget hotel"}
+  ],
+  "restaurants":[
+    {"name":"1135 AD","location":"Amber Fort","rating":4.8,"description":"Royal Rajasthani"},
+    {"name":"Laxmi Mishthan Bhandar","location":"Johari Bazaar","rating":4.7,"description":"Traditional sweets"},
+    {"name":"Spice Court","location":"Civil Lines","rating":4.7,"description":"Rajasthani cuisine"},
+    {"name":"Tapri Central","location":"C Scheme","rating":4.6,"description":"Cafe"},
+    {"name":"Bar Palladio","location":"Narain Niwas","rating":4.6,"description":"Italian"}
+  ],
+  "attractions":[
+    {"name":"Amber Fort","location":"Amer","rating":4.8,"description":"Historic fort"},
+    {"name":"Hawa Mahal","location":"Pink City","rating":4.8,"description":"Palace"},
+    {"name":"City Palace","location":"Jaipur","rating":4.7,"description":"Royal palace"},
+    {"name":"Jal Mahal","location":"Man Sagar Lake","rating":4.7,"description":"Lake palace"},
+    {"name":"Nahargarh Fort","location":"Aravalli Hills","rating":4.7,"description":"Hill fort"}
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "city": "Goa",
+
+  "hotels": [
+  {
+    "name": "Taj Fort Aguada Resort & Spa",
+    "location": "Candolim",
+    "lat": 15.4984,
+    "lng": 73.7738,
+    "price": 15000,
+    "rating": 4.8,
+    "description": "Luxury beachfront resort"
+  },
+  {
+    "name": "The Leela Goa",
+    "location": "Cavelossim",
+    "lat": 15.1725,
+    "lng": 73.9410,
+    "price": 18000,
+    "rating": 4.9,
+    "description": "Luxury riverside beach resort"
+  },
+  {
+    "name": "W Goa",
+    "location": "Vagator",
+    "lat": 15.6017,
+    "lng": 73.7334,
+    "price": 17000,
+    "rating": 4.8,
+    "description": "Luxury lifestyle resort"
+  },
+  {
+    "name": "Grand Hyatt Goa",
+    "location": "Bambolim",
+    "lat": 15.4493,
+    "lng": 73.8532,
+    "price": 14000,
+    "rating": 4.7,
+    "description": "Premium family resort"
+  },
+  {
+    "name": "Fairfield by Marriott Goa",
+    "location": "Anjuna",
+    "lat": 15.5764,
+    "lng": 73.7399,
+    "price": 7000,
+    "rating": 4.5,
+    "description": "Budget friendly hotel"
+  }
+],
+
+  "restaurants": [
+  {
+    "name": "Martin's Corner",
+    "location": "Betalbatim",
+    "lat": 15.2795,
+    "lng": 73.9238,
+    "rating": 4.7,
+    "description": "Seafood"
+  },
+  {
+    "name": "Pousada by the Beach",
+    "location": "Calangute",
+    "lat": 15.5442,
+    "lng": 73.7538,
+    "rating": 4.6,
+    "description": "Goan Cuisine"
+  },
+  {
+    "name": "Thalassa",
+    "location": "Siolim",
+    "lat": 15.6206,
+    "lng": 73.7690,
+    "rating": 4.5,
+    "description": "Greek Restaurant"
+  },
+  {
+    "name": "Gunpowder",
+    "location": "Assagao",
+    "lat": 15.5958,
+    "lng": 73.7814,
+    "rating": 4.6,
+    "description": "South Indian"
+  },
+  {
+    "name": "Fisherman's Wharf",
+    "location": "Cavelossim",
+    "lat": 15.1698,
+    "lng": 73.9418,
+    "rating": 4.7,
+    "description": "Seafood"
+  }
+],
+
+  "attractions": [
+  {
+    "name": "Baga Beach",
+    "location": "North Goa",
+    "lat": 15.5553,
+    "lng": 73.7517,
+    "visit_time": 3,
+    "category": "Beach",
+    "rating": 4.7,
+    "description": "Beach"
+  },
+  {
+    "name": "Calangute Beach",
+    "location": "North Goa",
+    "lat": 15.5439,
+    "lng": 73.7553,
+    "visit_time": 3,
+    "category": "Beach",
+    "rating": 4.7,
+    "description": "Beach"
+  },
+  {
+    "name": "Candolim Beach",
+    "location": "Candolim",
+    "lat": 15.5176,
+    "lng": 73.7627,
+    "visit_time": 3,
+    "category": "Beach",
+    "rating": 4.7,
+    "description": "Beach"
+  },
+  {
+    "name": "Anjuna Beach",
+    "location": "Anjuna",
+    "lat": 15.5735,
+    "lng": 73.7407,
+    "visit_time": 3,
+    "category": "Beach",
+    "rating": 4.6,
+    "description": "Beach"
+  },
+  {
+    "name": "Vagator Beach",
+    "location": "Vagator",
+    "lat": 15.5977,
+    "lng": 73.7346,
+    "visit_time": 3,
+    "category": "Beach",
+    "rating": 4.6,
+    "description": "Beach"
+  },
+  {
+    "name": "Dudhsagar Falls",
+    "location": "South Goa",
+    "lat": 15.3144,
+    "lng": 74.3143,
+    "visit_time": 5,
+    "category": "Nature",
+    "rating": 4.8,
+    "description": "Waterfall"
+  },
+  {
+    "name": "Fort Aguada",
+    "location": "Candolim",
+    "lat": 15.4989,
+    "lng": 73.7736,
+    "visit_time": 2,
+    "category": "Historical",
+    "rating": 4.7,
+    "description": "Historic Fort"
+  },
+  {
+    "name": "Chapora Fort",
+    "location": "Vagator",
+    "lat": 15.5936,
+    "lng": 73.7344,
+    "visit_time": 2,
+    "category": "Historical",
+    "rating": 4.7,
+    "description": "Historic Fort"
+  },
+  {
+    "name": "Basilica of Bom Jesus",
+    "location": "Old Goa",
+    "lat": 15.5009,
+    "lng": 73.9115,
+    "visit_time": 2,
+    "category": "Historical",
+    "rating": 4.8,
+    "description": "UNESCO World Heritage Church"
+  },
+  {
+    "name": "Fontainhas",
+    "location": "Panaji",
+    "lat": 15.4971,
+    "lng": 73.8278,
+    "visit_time": 2,
+    "category": "Heritage",
+    "rating": 4.6,
+    "description": "Portuguese Heritage Area"
+  }
+]
+}
