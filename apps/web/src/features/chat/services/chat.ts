@@ -1,6 +1,6 @@
 import type { ChatRequest } from "@/features/chat/types";
 
-const API_URL = "http://localhost:8000/chat/stream";
+const API_URL = "http://127.0.0.1:8000/chat/stream";
 
 export async function streamChat(
   body: ChatRequest,
@@ -15,20 +15,31 @@ export async function streamChat(
   });
 
   if (!response.ok) {
-    throw new Error("Failed to connect");
+    throw new Error(
+      `Failed to connect to backend: ${response.status}`
+    );
   }
 
-  const reader = response.body?.getReader();
+  if (!response.body) {
+    throw new Error("No response stream received");
+  }
 
-  if (!reader) return;
-
+  const reader = response.body.getReader();
   const decoder = new TextDecoder();
 
-  while (true) {
-    const { done, value } = await reader.read();
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
 
-    if (done) break;
+      if (done) break;
 
-    onChunk(decoder.decode(value));
+      const chunk = decoder.decode(value, {
+        stream: true,
+      });
+
+      onChunk(chunk);
+    }
+  } finally {
+    reader.releaseLock();
   }
 }

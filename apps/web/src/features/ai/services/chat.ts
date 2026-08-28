@@ -1,22 +1,63 @@
-import axios from "axios";
-import type { ChatMessage } from "../types";
+import type {
+  ChatRequest,
+  Message,
+} from "@/features/chat/types";
 
-const api = axios.create({
-  baseURL: "http://127.0.0.1:8000",
-  headers: {
-    "Content-Type": "application/json",
-  },
-});
+const API_URL = "http://localhost:8000";
 
-export async function sendMessage(
-  messages: ChatMessage[]
-): Promise<string> {
-  const response = await api.post("/chat/", {
-    messages: messages.map((m) => ({
-      role: m.role,
-      content: m.content,
-    })),
-  });
+export async function streamChat(
+  request: ChatRequest,
+  onChunk: (chunk: string) => void
+): Promise<void> {
+  const response = await fetch(
+    `${API_URL}/chat/stream`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(request),
+    }
+  );
 
-  return response.data.reply;
+  if (!response.ok) {
+    throw new Error(
+      `Chat request failed: ${response.status}`
+    );
+  }
+
+  if (!response.body) {
+    throw new Error(
+      "No response body received from server."
+    );
+  }
+
+  const reader = response.body.getReader();
+
+  const decoder = new TextDecoder();
+
+  while (true) {
+    const { done, value } = await reader.read();
+
+    if (done) {
+      break;
+    }
+
+    const chunk = decoder.decode(
+      value,
+      {
+        stream: true,
+      }
+    );
+
+    if (chunk) {
+      onChunk(chunk);
+    }
+  }
+
+  const finalChunk = decoder.decode();
+
+  if (finalChunk) {
+    onChunk(finalChunk);
+  }
 }

@@ -1,197 +1,120 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
-import type { ChatMessage } from "../types";
 import type {
-  ChatSession,
-  UseChatReturn,
-} from "./useChat.types";
+  Message,
+} from "@/features/chat/types";
 
-import {
-  loadSessions,
-  saveSessions,
-} from "../services/sessions";
+import { streamChat } from "../services/chat";
 
-import { streamMessage } from "../services/stream";
+export function useChat() {
+  const [messages, setMessages] = useState<Message[]>([]);
 
-export default function useChat(): UseChatReturn {
-  const [sessions, setSessions] = useState<ChatSession[]>(() => {
-    const stored = loadSessions();
+  const [loading, setLoading] =
+    useState(false);
 
-    if (stored.length > 0) return stored;
-
-    return [
-      {
-        id: crypto.randomUUID(),
-        title: "New Chat",
-        messages: [],
-        createdAt: new Date(),
-        updatedAt: new Date(),
-      },
-    ];
-  });
-
-  const [currentId, setCurrentId] = useState(
-    () => loadSessions()[0]?.id ?? crypto.randomUUID()
-  );
-
-  const [loading, setLoading] = useState(false);
-
-  useEffect(() => {
-    saveSessions(sessions);
-  }, [sessions]);
-
-  const currentSession =
-    sessions.find((s) => s.id === currentId) ??
-    sessions[0];
-
-  const messages = currentSession?.messages ?? [];
-
-  function switchChat(id: string) {
-    setCurrentId(id);
-  }
-
-  function newChat() {
-    const session: ChatSession = {
-      id: crypto.randomUUID(),
-      title: "New Chat",
-      messages: [],
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    };
-
-    setSessions((prev) => [session, ...prev]);
-    setCurrentId(session.id);
-  }
-
-  function deleteChat(id: string) {
-    const filtered = sessions.filter(
-      (s) => s.id !== id
-    );
-
-    if (filtered.length === 0) {
-      const session: ChatSession = {
-        id: crypto.randomUUID(),
-        title: "New Chat",
-        messages: [],
-        createdAt: new Date(),
-        updatedAt: new Date(),
-      };
-
-      setSessions([session]);
-      setCurrentId(session.id);
+  async function sendMessage(
+    text: string
+  ) {
+    if (!text.trim()) {
       return;
     }
 
-    setSessions(filtered);
+    const userMessage: Message = {
+      role: "user",
+      content: text,
+    };
 
-    if (currentId === id) {
-      setCurrentId(filtered[0].id);
-    }
-  }
+    const assistantMessage: Message = {
+      role: "assistant",
+      content: "",
+    };
 
-  async function sendMessage(content: string) {
-    if (!content.trim()) return;
-    if (loading) return;
-    if (!currentSession) return;
+    // Create the complete updated message list first.
+    const updatedMessages = [
+      ...messages,
+      userMessage,
+    ];
+
+    // Show user message and empty assistant message.
+    setMessages([
+      ...updatedMessages,
+      assistantMessage,
+    ]);
 
     setLoading(true);
 
-    const userMessage: ChatMessage = {
-      id: crypto.randomUUID(),
-      role: "user",
-      content,
-      createdAt: new Date(),
-    };
-
-    const assistantId = crypto.randomUUID();
-
-    const assistantMessage: ChatMessage = {
-      id: assistantId,
-      role: "assistant",
-      content: "",
-      createdAt: new Date(),
-    };
-
-    const updatedMessages = [
-      ...currentSession.messages,
-      userMessage,
-      assistantMessage,
-    ];
-
-    setSessions((prev) =>
-      prev.map((session) =>
-        session.id === currentId
-          ? {
-              ...session,
-              title:
-                session.messages.length === 0
-                  ? content.substring(0, 40)
-                  : session.title,
-              messages: updatedMessages,
-              updatedAt: new Date(),
-            }
-          : session
-      )
-    );
-
     try {
-      await streamMessage(
-        [...currentSession.messages, userMessage],
-        (chunk) => {
-          setSessions((prev) =>
-            prev.map((session) => {
-              if (session.id !== currentId) return session;
+      await streamChat(
+        {
+          messages: updatedMessages,
+        },
 
-              return {
-                ...session,
-                updatedAt: new Date(),
-                messages: session.messages.map((msg) =>
-                  msg.id === assistantId
-                    ? {
-                        ...msg,
-                        content: msg.content + chunk,
-                      }
-                    : msg
-                ),
+        // Explicitly type chunk as string.
+        (chunk: string) => {
+          setMessages((prev) => {
+            const copy = [...prev];
+
+            const lastIndex =
+              copy.length - 1;
+
+            const lastMessage =
+              copy[lastIndex];
+
+            if (
+              lastMessage?.role ===
+              "assistant"
+            ) {
+              copy[lastIndex] = {
+                ...lastMessage,
+
+                content:
+                  lastMessage.content +
+                  chunk,
               };
-            })
-          );
+            }
+
+            return copy;
+          });
         }
       );
     } catch (error) {
-      console.error(error);
-
-      setSessions((prev) =>
-        prev.map((session) => {
-          if (session.id !== currentId) return session;
-
-          return {
-            ...session,
-            messages: session.messages.map((msg) =>
-              msg.id === assistantId
-                ? {
-                    ...msg,
-                    content:
-                      "❌ Failed to contact Travyy AI.",
-                  }
-                : msg
-            ),
-          };
-        })
+      console.error(
+        "Chat error:",
+        error
       );
+
+      setMessages((prev) => {
+        const copy = [...prev];
+
+        const lastIndex =
+          copy.length - 1;
+
+        if (
+          copy[lastIndex]?.role ===
+          "assistant"
+        ) {
+          copy[lastIndex] = {
+            role: "assistant",
+            content:
+              "Sorry, something went wrong while generating your trip.",
+          };
+        }
+
+        return copy;
+      });
     } finally {
       setLoading(false);
     }
   }
 
+  function clearChat() {
+    setMessages([]);
+  }
+
   return {
-    sessions,
-    currentSession,
     messages,
     loading,
     sendMessage,
-    newChat,
-    switchChat,
-    deleteChat,
+    clearChat,
   };
 }

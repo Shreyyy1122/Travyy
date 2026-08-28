@@ -1,10 +1,14 @@
+import { useNavigate, useParams } from "react-router-dom";
+
 import {
   ArrowLeft,
   CalendarDays,
   Check,
-  ChevronRight,
+  Clock3,
   CloudSun,
+  Compass,
   Hotel,
+  IndianRupee,
   MapPin,
   Navigation,
   Sparkles,
@@ -13,391 +17,814 @@ import {
   Wallet,
 } from "lucide-react";
 
-const itinerary = [
-  {
-    day: "01",
-    title: "Arrival & North Goa",
+type Activity = {
+  time: string;
+  icon: "location" | "food";
+  title: string;
+  description: string;
+};
+
+type DayPlan = {
+  day: number;
+  title: string;
+  subtitle: string;
+  activities: Activity[];
+};
+
+type DestinationData = {
+  name: string;
+  tagline: string;
+  description: string;
+  duration: string;
+  budget: string;
+  weather: string;
+  image: string;
+  hotel: string;
+  hotelLocation: string;
+  totalCost: string;
+  highlights: string[];
+  days: DayPlan[];
+};
+
+const destinationData: Record<string, DestinationData> = {
+  goa: {
+    name: "Goa",
+    tagline: "Beaches, culture and unforgettable sunsets",
     description:
-      "Start your Goa adventure with relaxed beaches, Portuguese heritage and a sunset by the Arabian Sea.",
-    weather: "29°C • Sunny",
-    places: [
+      "Explore beautiful beaches, Portuguese heritage, vibrant restaurants and peaceful coastal experiences.",
+    duration: "5 Days",
+    budget: "₹25,000",
+    weather: "25°C",
+    image:
+      "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1600&q=85",
+    hotel: "Fairfield by Marriott Goa",
+    hotelLocation: "Anjuna",
+    totalCost: "₹20,125",
+    highlights: [
+      "Dudhsagar Falls",
+      "Calangute Beach",
+      "Fort Aguada",
+      "Chapora Fort",
+      "Basilica of Bom Jesus",
+    ],
+    days: [
       {
-        name: "Candolim Beach",
-        type: "Beach",
-        time: "10:00 AM",
+        day: 1,
+        title: "Explore",
+        subtitle: "Start your Goa journey",
+        activities: [
+          {
+            time: "Morning",
+            icon: "location",
+            title: "Dudhsagar Falls",
+            description: "Explore the famous waterfall and lush surroundings.",
+          },
+          {
+            time: "Afternoon",
+            icon: "food",
+            title: "Fisherman's Wharf",
+            description: "Enjoy a relaxing Goan lunch experience.",
+          },
+          {
+            time: "Evening",
+            icon: "location",
+            title: "Basilica of Bom Jesus",
+            description: "Experience Goa's history and Portuguese architecture.",
+          },
+        ],
       },
       {
-        name: "Fort Aguada",
-        type: "Heritage",
-        time: "2:00 PM",
+        day: 2,
+        title: "Sightseeing",
+        subtitle: "Discover North Goa",
+        activities: [
+          {
+            time: "Morning",
+            icon: "location",
+            title: "Calangute Beach",
+            description: "Relax by one of Goa's most popular beaches.",
+          },
+          {
+            time: "Afternoon",
+            icon: "food",
+            title: "Pousada by the Beach",
+            description: "Enjoy lunch with a beautiful beachside atmosphere.",
+          },
+          {
+            time: "Evening",
+            icon: "location",
+            title: "Candolim Beach",
+            description: "Spend the evening enjoying the coastal sunset.",
+          },
+        ],
       },
       {
-        name: "Baga Beach",
-        type: "Sunset",
-        time: "5:30 PM",
+        day: 3,
+        title: "Culture",
+        subtitle: "Experience local Goa",
+        activities: [
+          {
+            time: "Morning",
+            icon: "location",
+            title: "Baga Beach",
+            description: "Enjoy the energetic beach atmosphere.",
+          },
+          {
+            time: "Afternoon",
+            icon: "food",
+            title: "Thalassa",
+            description: "Experience one of Goa's popular restaurants.",
+          },
+          {
+            time: "Evening",
+            icon: "location",
+            title: "Anjuna Beach",
+            description: "Relax and enjoy Goa's famous sunset.",
+          },
+        ],
       },
     ],
   },
-  {
-    day: "02",
-    title: "Beaches & Sunset",
+
+  mumbai: {
+    name: "Mumbai",
+    tagline: "The city of dreams, history and coastline",
     description:
-      "Explore Goa's famous northern beaches before ending the day around Vagator.",
-    weather: "28°C • Partly cloudy",
-    places: [
+      "Experience Mumbai through iconic landmarks, coastal drives, street food, culture and vibrant city life.",
+    duration: "3 Days",
+    budget: "₹20,000",
+    weather: "28°C",
+    image:
+      "https://images.unsplash.com/photo-1529253355930-ddbe423a2ac7?auto=format&fit=crop&w=1600&q=85",
+    hotel: "The Lalit Mumbai",
+    hotelLocation: "Andheri",
+    totalCost: "₹15,500",
+    highlights: [
+      "Marine Drive",
+      "Gateway of India",
+      "Bandra",
+      "Colaba Causeway",
+      "Elephanta Caves",
+    ],
+    days: [
       {
-        name: "Calangute Beach",
-        type: "Beach",
-        time: "9:00 AM",
+        day: 1,
+        title: "Explore",
+        subtitle: "Experience South Mumbai",
+        activities: [
+          {
+            time: "Morning",
+            icon: "location",
+            title: "Gateway of India",
+            description:
+              "Start your Mumbai journey at one of India's most iconic landmarks.",
+          },
+          {
+            time: "Afternoon",
+            icon: "food",
+            title: "Colaba",
+            description:
+              "Explore local cafés, restaurants and shopping streets.",
+          },
+          {
+            time: "Evening",
+            icon: "location",
+            title: "Marine Drive",
+            description:
+              "Enjoy the famous Mumbai coastline and sunset.",
+          },
+        ],
       },
       {
-        name: "Anjuna",
-        type: "Market",
-        time: "1:00 PM",
+        day: 2,
+        title: "Culture",
+        subtitle: "Discover Mumbai's character",
+        activities: [
+          {
+            time: "Morning",
+            icon: "location",
+            title: "Chhatrapati Shivaji Maharaj Terminus",
+            description:
+              "Explore the architecture and heritage of this historic landmark.",
+          },
+          {
+            time: "Afternoon",
+            icon: "food",
+            title: "Mohammed Ali Road",
+            description:
+              "Experience Mumbai's diverse local food culture.",
+          },
+          {
+            time: "Evening",
+            icon: "location",
+            title: "Bandra Bandstand",
+            description:
+              "Enjoy the evening by the Arabian Sea.",
+          },
+        ],
       },
       {
-        name: "Vagator Beach",
-        type: "Sunset",
-        time: "5:00 PM",
+        day: 3,
+        title: "Discover",
+        subtitle: "Finish your Mumbai adventure",
+        activities: [
+          {
+            time: "Morning",
+            icon: "location",
+            title: "Elephanta Caves",
+            description:
+              "Take a ferry and explore the historic cave complex.",
+          },
+          {
+            time: "Afternoon",
+            icon: "food",
+            title: "Bandra Cafés",
+            description:
+              "Enjoy a relaxed lunch in Mumbai's popular neighbourhood.",
+          },
+          {
+            time: "Evening",
+            icon: "location",
+            title: "Juhu Beach",
+            description:
+              "End your trip with a relaxing Mumbai sunset.",
+          },
+        ],
       },
     ],
   },
-  {
-    day: "03",
-    title: "Old Goa & Culture",
+
+  kerala: {
+    name: "Kerala",
+    tagline: "Backwaters, mountains and natural beauty",
     description:
-      "Discover Goa's history, architecture and colourful Latin Quarter.",
-    weather: "27°C • Sunny",
-    places: [
+      "Discover peaceful backwaters, hill stations, beaches, local cuisine and Kerala's beautiful landscapes.",
+    duration: "5 Days",
+    budget: "₹30,000",
+    weather: "24°C",
+    image:
+      "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1600&q=85",
+    hotel: "Taj Green Cove Resort",
+    hotelLocation: "Kovalam",
+    totalCost: "₹24,000",
+    highlights: [
+      "Munnar",
+      "Alleppey Backwaters",
+      "Kovalam Beach",
+      "Tea Gardens",
+      "Fort Kochi",
+    ],
+    days: [
       {
-        name: "Basilica of Bom Jesus",
-        type: "Culture",
-        time: "9:30 AM",
+        day: 1,
+        title: "Munnar",
+        subtitle: "Explore the hills",
+        activities: [
+          {
+            time: "Morning",
+            icon: "location",
+            title: "Tea Gardens",
+            description: "Enjoy Kerala's scenic tea plantations.",
+          },
+          {
+            time: "Afternoon",
+            icon: "food",
+            title: "Local Kerala Cuisine",
+            description: "Try authentic Kerala food.",
+          },
+          {
+            time: "Evening",
+            icon: "location",
+            title: "Munnar Viewpoint",
+            description: "Enjoy mountain views and sunset.",
+          },
+        ],
       },
       {
-        name: "Panaji",
-        type: "City",
-        time: "1:00 PM",
-      },
-      {
-        name: "Fontainhas",
-        type: "Heritage",
-        time: "4:00 PM",
+        day: 2,
+        title: "Backwaters",
+        subtitle: "Relax and explore",
+        activities: [
+          {
+            time: "Morning",
+            icon: "location",
+            title: "Alleppey Backwaters",
+            description: "Experience Kerala's famous backwaters.",
+          },
+          {
+            time: "Afternoon",
+            icon: "food",
+            title: "Houseboat Lunch",
+            description: "Enjoy local cuisine on the water.",
+          },
+          {
+            time: "Evening",
+            icon: "location",
+            title: "Sunset Cruise",
+            description: "Relax during a peaceful evening cruise.",
+          },
+        ],
       },
     ],
   },
-  {
-    day: "04",
-    title: "South Goa Escape",
+
+  rajasthan: {
+    name: "Rajasthan",
+    tagline: "Royal palaces, forts and desert adventures",
     description:
-      "Slow down and experience quieter beaches and beautiful coastal landscapes.",
-    weather: "28°C • Sunny",
-    places: [
+      "Explore colourful cities, historic forts, royal architecture, local markets and desert landscapes.",
+    duration: "6 Days",
+    budget: "₹35,000",
+    weather: "30°C",
+    image:
+      "https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1600&q=85",
+    hotel: "The Oberoi Rajvilas",
+    hotelLocation: "Jaipur",
+    totalCost: "₹29,000",
+    highlights: [
+      "Amber Fort",
+      "Hawa Mahal",
+      "City Palace",
+      "Jaisalmer Fort",
+      "Desert Safari",
+    ],
+    days: [
       {
-        name: "Palolem Beach",
-        type: "Beach",
-        time: "9:00 AM",
-      },
-      {
-        name: "Colva Beach",
-        type: "Beach",
-        time: "1:30 PM",
-      },
-      {
-        name: "Cabo de Rama",
-        type: "Viewpoint",
-        time: "4:30 PM",
+        day: 1,
+        title: "Royal Jaipur",
+        subtitle: "Explore the Pink City",
+        activities: [
+          {
+            time: "Morning",
+            icon: "location",
+            title: "Amber Fort",
+            description: "Explore Jaipur's famous hilltop fort.",
+          },
+          {
+            time: "Afternoon",
+            icon: "food",
+            title: "Traditional Rajasthani Lunch",
+            description: "Experience authentic local cuisine.",
+          },
+          {
+            time: "Evening",
+            icon: "location",
+            title: "Hawa Mahal",
+            description: "Explore Jaipur's famous historic architecture.",
+          },
+        ],
       },
     ],
   },
-  {
-    day: "05",
-    title: "Relax & Departure",
+
+  ladakh: {
+    name: "Ladakh",
+    tagline: "Mountains, lakes and high-altitude adventures",
     description:
-      "Enjoy a relaxed final morning before exploring local markets and heading home.",
-    weather: "29°C • Sunny",
-    places: [
+      "Experience dramatic Himalayan landscapes, monasteries, lakes and unforgettable road journeys.",
+    duration: "7 Days",
+    budget: "₹45,000",
+    weather: "12°C",
+    image:
+      "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1600&q=85",
+    hotel: "The Grand Dragon Ladakh",
+    hotelLocation: "Leh",
+    totalCost: "₹38,000",
+    highlights: [
+      "Pangong Lake",
+      "Nubra Valley",
+      "Khardung La",
+      "Shanti Stupa",
+      "Leh Palace",
+    ],
+    days: [
       {
-        name: "Dona Paula",
-        type: "Viewpoint",
-        time: "9:00 AM",
-      },
-      {
-        name: "Miramar Beach",
-        type: "Beach",
-        time: "11:00 AM",
-      },
-      {
-        name: "Local Market",
-        type: "Shopping",
-        time: "2:00 PM",
+        day: 1,
+        title: "Leh",
+        subtitle: "Acclimatize and explore",
+        activities: [
+          {
+            time: "Morning",
+            icon: "location",
+            title: "Shanti Stupa",
+            description: "Enjoy panoramic views of Leh.",
+          },
+          {
+            time: "Afternoon",
+            icon: "food",
+            title: "Leh Market",
+            description: "Explore local food and shopping.",
+          },
+          {
+            time: "Evening",
+            icon: "location",
+            title: "Leh Palace",
+            description: "Discover Ladakh's royal history.",
+          },
+        ],
       },
     ],
   },
-];
+};
+
+function ActivityIcon({
+  type,
+}: {
+  type: Activity["icon"];
+}) {
+  if (type === "food") {
+    return <Utensils size={19} />;
+  }
+
+  return <MapPin size={19} />;
+}
 
 export default function TripDetailsPage() {
+  const navigate = useNavigate();
+
+  const { destination } = useParams<{
+    destination: string;
+  }>();
+
+  const slug = destination?.toLowerCase() || "goa";
+
+  const trip =
+    destinationData[slug] ||
+    destinationData.goa;
+
+  const formattedName =
+    trip.name.charAt(0).toUpperCase() +
+    trip.name.slice(1);
+
   return (
-    <main className="min-h-screen bg-[#050816] text-white">
-      {/* NAVBAR */}
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#050816]/90 backdrop-blur-xl">
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
-          <a
-            href="/dashboard"
-            className="flex items-center gap-2 text-sm text-slate-400 transition hover:text-white"
+    <main className="min-h-screen bg-[#020817] text-white">
+      {/* Background */}
+
+      <div className="pointer-events-none fixed inset-0 overflow-hidden">
+        <div className="absolute left-1/4 top-0 h-[500px] w-[500px] rounded-full bg-cyan-500/5 blur-[140px]" />
+
+        <div className="absolute bottom-0 right-1/4 h-[500px] w-[500px] rounded-full bg-blue-500/5 blur-[140px]" />
+      </div>
+
+      {/* Navigation */}
+
+      <nav className="relative z-20 border-b border-white/10 bg-[#020817]/80 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+          <button
+            onClick={() => navigate(-1)}
+            className="flex items-center gap-2 text-sm text-slate-400 transition hover:text-cyan-300"
           >
             <ArrowLeft size={18} />
-            My Trips
-          </a>
 
-          <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-400 text-[#050816]">
-              <Sparkles size={16} />
+            Back
+          </button>
+
+          <button
+            onClick={() => navigate("/")}
+            className="flex items-center gap-3"
+          >
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-400 text-slate-950">
+              <Compass size={20} />
             </div>
 
-            <span className="font-semibold">
-              Travyy
-            </span>
-          </div>
-
-          <button className="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/[0.08] hover:text-white">
-            Save Trip
-          </button>
-        </div>
-      </header>
-
-      <div className="mx-auto max-w-7xl px-6 py-10">
-        {/* HERO */}
-        <section className="overflow-hidden rounded-3xl border border-white/10 bg-white/[0.025]">
-          <div className="relative h-[360px]">
-            <img
-              src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1800&q=90"
-              alt="Goa"
-              className="h-full w-full object-cover"
-            />
-
-            <div className="absolute inset-0 bg-gradient-to-t from-[#050816] via-black/20 to-black/10" />
-
-            <div className="absolute bottom-8 left-7 sm:left-10">
-              <div className="flex items-center gap-2 text-sm text-cyan-300">
-                <MapPin size={16} />
-                Goa, India
+            <div className="text-left">
+              <div className="text-xl font-bold">
+                Travyy
               </div>
 
-              <h1 className="mt-2 text-5xl font-black tracking-tight sm:text-6xl">
-                Goa
+              <div className="text-[10px] uppercase tracking-[0.25em] text-slate-500">
+                AI Travel Companion
+              </div>
+            </div>
+          </button>
+
+          <button
+            onClick={() => navigate("/chat")}
+            className="rounded-xl bg-cyan-400 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-cyan-300"
+          >
+            Plan Another Trip
+          </button>
+        </div>
+      </nav>
+
+      <div className="relative z-10 mx-auto max-w-7xl px-6 py-10">
+        {/* Hero */}
+
+        <section className="overflow-hidden rounded-[32px] border border-white/10 bg-slate-900/60">
+          <div className="grid lg:grid-cols-[1.2fr_0.8fr]">
+            {/* Content */}
+
+            <div className="p-8 md:p-12">
+              <div className="mb-6 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.2em] text-cyan-300">
+                <Sparkles size={17} />
+
+                Travyy AI Recommendation
+              </div>
+
+              <h1 className="max-w-2xl text-5xl font-black tracking-tight md:text-7xl">
+                {formattedName}
               </h1>
 
-              <p className="mt-2 text-sm text-slate-300">
-                Beaches • Culture • Food • Relaxation
-              </p>
-            </div>
-          </div>
-
-          {/* TRIP SUMMARY */}
-          <div className="grid border-t border-white/10 sm:grid-cols-2 lg:grid-cols-4">
-            <SummaryItem
-              icon={<CalendarDays size={18} />}
-              label="Duration"
-              value="5 Days"
-            />
-
-            <SummaryItem
-              icon={<Wallet size={18} />}
-              label="Estimated Budget"
-              value="₹23,500"
-            />
-
-            <SummaryItem
-              icon={<Star size={18} />}
-              label="Destination Rating"
-              value="4.8 / 5"
-            />
-
-            <SummaryItem
-              icon={<CloudSun size={18} />}
-              label="Weather"
-              value="28°C Sunny"
-            />
-          </div>
-        </section>
-
-        {/* AI INSIGHT */}
-        <section className="mt-8 rounded-2xl border border-cyan-400/10 bg-cyan-400/[0.035] p-6">
-          <div className="flex gap-4">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cyan-400/10 text-cyan-400">
-              <Sparkles size={20} />
-            </div>
-
-            <div>
-              <p className="font-semibold">
-                Your itinerary was optimized by Travyy AI
+              <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-400">
+                {trip.tagline}
               </p>
 
-              <p className="mt-2 max-w-4xl text-sm leading-7 text-slate-400">
-                Your activities are grouped by location to reduce unnecessary
-                travel. The itinerary balances beaches, culture and
-                relaxation while keeping the estimated cost below your
-                ₹25,000 budget.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* TABS */}
-        <div className="mt-12 flex gap-6 overflow-x-auto border-b border-white/10">
-          <Tab active>
-            Overview
-          </Tab>
-
-          <Tab>
-            Itinerary
-          </Tab>
-
-          <Tab>
-            Hotels
-          </Tab>
-
-          <Tab>
-            Restaurants
-          </Tab>
-        </div>
-
-        {/* MAIN CONTENT */}
-        <div className="grid gap-10 py-10 lg:grid-cols-[1fr_330px]">
-          {/* ITINERARY */}
-          <section>
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-cyan-400">
-                Day by day
+              <p className="mt-4 max-w-2xl leading-7 text-slate-500">
+                {trip.description}
               </p>
 
-              <h2 className="mt-2 text-3xl font-bold">
-                Your itinerary
-              </h2>
+              {/* Stats */}
 
-              <p className="mt-2 text-sm text-slate-500">
-                A personalized journey created around your preferences.
-              </p>
-            </div>
-
-            <div className="mt-8 space-y-5">
-              {itinerary.map((day) => (
-                <DaySection
-                  key={day.day}
-                  day={day}
+              <div className="mt-10 grid gap-3 sm:grid-cols-3">
+                <InfoCard
+                  icon={<CalendarDays size={19} />}
+                  label="Duration"
+                  value={trip.duration}
                 />
+
+                <InfoCard
+                  icon={<Wallet size={19} />}
+                  label="Budget"
+                  value={trip.budget}
+                />
+
+                <InfoCard
+                  icon={<CloudSun size={19} />}
+                  label="Weather"
+                  value={trip.weather}
+                />
+              </div>
+            </div>
+
+            {/* Image */}
+
+            <div className="relative min-h-[350px]">
+              <img
+                src={trip.image}
+                alt={trip.name}
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+
+              <div className="absolute inset-0 bg-gradient-to-t from-[#020817] via-[#020817]/20 to-transparent" />
+
+              <div className="absolute bottom-8 left-8 right-8 rounded-2xl border border-white/10 bg-slate-950/70 p-5 backdrop-blur-xl">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <div className="text-sm text-slate-400">
+                      AI Planned Trip
+                    </div>
+
+                    <div className="mt-1 text-2xl font-bold">
+                      {trip.duration}
+                    </div>
+                  </div>
+
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-cyan-400/15 text-cyan-300">
+                    <Navigation size={22} />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Main Grid */}
+
+        <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_340px]">
+          {/* Itinerary */}
+
+          <section>
+            <div className="mb-6">
+              <div className="flex items-center gap-3">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-400/10 text-cyan-300">
+                  <CalendarDays size={21} />
+                </div>
+
+                <div>
+                  <h2 className="text-2xl font-bold">
+                    Your Itinerary
+                  </h2>
+
+                  <p className="mt-1 text-sm text-slate-500">
+                    Your personalized day-by-day travel plan
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-6">
+              {trip.days.map((day) => (
+                <article
+                  key={day.day}
+                  className="overflow-hidden rounded-3xl border border-white/10 bg-slate-900/60"
+                >
+                  {/* Day Header */}
+
+                  <div className="flex flex-col gap-5 border-b border-white/10 p-6 md:flex-row md:items-center md:justify-between">
+                    <div className="flex items-center gap-5">
+                      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-cyan-400 text-lg font-black text-slate-950">
+                        {String(day.day).padStart(2, "0")}
+                      </div>
+
+                      <div>
+                        <div className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">
+                          Day {day.day}
+                        </div>
+
+                        <h3 className="mt-1 text-2xl font-bold">
+                          {day.title}
+                        </h3>
+
+                        <p className="mt-1 text-sm text-slate-500">
+                          {day.subtitle}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="rounded-xl border border-cyan-400/20 bg-cyan-400/5 px-4 py-3 text-sm text-cyan-300">
+                      AI Optimized
+                    </div>
+                  </div>
+
+                  {/* Activities */}
+
+                  <div className="p-6">
+                    <div className="space-y-4">
+                      {day.activities.map(
+                        (activity, index) => (
+                          <div
+                            key={`${activity.title}-${index}`}
+                            className="group flex gap-5 rounded-2xl border border-white/5 bg-white/[0.02] p-5 transition hover:border-cyan-400/30 hover:bg-cyan-400/[0.03]"
+                          >
+                            <div
+                              className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${
+                                activity.icon === "food"
+                                  ? "bg-orange-400/10 text-orange-300"
+                                  : "bg-cyan-400/10 text-cyan-300"
+                              }`}
+                            >
+                              <ActivityIcon
+                                type={activity.icon}
+                              />
+                            </div>
+
+                            <div className="min-w-0 flex-1">
+                              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
+                                {activity.time}
+                              </div>
+
+                              <h4 className="mt-1 text-lg font-bold text-white">
+                                {activity.title}
+                              </h4>
+
+                              <p className="mt-2 text-sm leading-6 text-slate-400">
+                                {activity.description}
+                              </p>
+                            </div>
+                          </div>
+                        )
+                      )}
+                    </div>
+
+                    {/* Transport */}
+
+                    <div className="mt-5 flex items-center gap-4 rounded-2xl border border-white/5 bg-slate-950/40 p-4">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-400/10 text-blue-300">
+                        <Navigation size={19} />
+                      </div>
+
+                      <div>
+                        <div className="text-xs uppercase tracking-[0.15em] text-slate-500">
+                          Transport
+                        </div>
+
+                        <div className="mt-1 text-sm font-semibold">
+                          Optimized local transport route
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
               ))}
             </div>
           </section>
 
-          {/* SIDEBAR */}
-          <aside className="space-y-5">
-            <SideCard
-              icon={<Hotel size={19} />}
-              title="Recommended hotel"
-              subtitle="Taj Resort Goa"
-              description="Premium stay near North Goa"
-              action="View hotel"
-            />
+          {/* Sidebar */}
 
-            <SideCard
-              icon={<Utensils size={19} />}
-              title="Food recommendations"
-              subtitle="12 places found"
-              description="Local Goan cuisine & popular restaurants"
-              action="Explore restaurants"
-            />
+          <aside className="space-y-6">
+            {/* Budget */}
 
-            <SideCard
-              icon={<Navigation size={19} />}
-              title="Route optimized"
-              subtitle="42 km saved"
-              description="Activities grouped to minimize travel"
-              action="View route"
-            />
-
-            {/* BUDGET */}
-            <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-6">
+            <div className="rounded-3xl border border-white/10 bg-slate-900/70 p-6">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-400/10 text-emerald-400">
-                  <Wallet size={18} />
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-400/10 text-emerald-300">
+                  <IndianRupee size={20} />
                 </div>
 
                 <div>
-                  <p className="font-semibold">
-                    Budget breakdown
-                  </p>
+                  <div className="text-sm text-slate-400">
+                    Estimated Cost
+                  </div>
 
-                  <p className="text-xs text-slate-500">
-                    ₹1,500 remaining
-                  </p>
+                  <div className="text-2xl font-black">
+                    {trip.totalCost}
+                  </div>
                 </div>
               </div>
 
-              <div className="mt-6 space-y-4">
-                <BudgetLine
-                  label="Hotels"
-                  value="₹9,500"
-                />
-
-                <BudgetLine
-                  label="Food"
-                  value="₹5,000"
-                />
-
-                <BudgetLine
-                  label="Activities"
-                  value="₹4,200"
-                />
-
-                <BudgetLine
-                  label="Transport"
-                  value="₹4,800"
-                />
+              <div className="mt-6 h-2 overflow-hidden rounded-full bg-slate-800">
+                <div className="h-full w-[75%] rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400" />
               </div>
 
-              <div className="mt-5 border-t border-white/10 pt-5">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-slate-500">
-                    Total
-                  </span>
+              <div className="mt-3 flex items-center gap-2 text-sm text-emerald-300">
+                <Check size={16} />
 
-                  <span className="text-lg font-bold">
-                    ₹23,500
-                  </span>
+                Within your planned budget
+              </div>
+            </div>
+
+            {/* Hotel */}
+
+            <div className="rounded-3xl border border-white/10 bg-slate-900/70 p-6">
+              <div className="flex items-center gap-3">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-purple-400/10 text-purple-300">
+                  <Hotel size={20} />
+                </div>
+
+                <h3 className="font-bold">
+                  Recommended Stay
+                </h3>
+              </div>
+
+              <div className="mt-5 rounded-2xl border border-white/5 bg-white/[0.03] p-4">
+                <div className="font-semibold">
+                  {trip.hotel}
+                </div>
+
+                <div className="mt-2 flex items-center gap-2 text-sm text-slate-500">
+                  <MapPin size={15} />
+
+                  {trip.hotelLocation}
+                </div>
+
+                <div className="mt-4 flex items-center gap-1 text-yellow-300">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <Star
+                      key={star}
+                      size={14}
+                      fill="currentColor"
+                    />
+                  ))}
                 </div>
               </div>
             </div>
+
+            {/* Highlights */}
+
+            <div className="rounded-3xl border border-white/10 bg-slate-900/70 p-6">
+              <div className="flex items-center gap-3">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-400/10 text-cyan-300">
+                  <Sparkles size={20} />
+                </div>
+
+                <h3 className="font-bold">
+                  Trip Highlights
+                </h3>
+              </div>
+
+              <div className="mt-5 space-y-3">
+                {trip.highlights.map((highlight) => (
+                  <div
+                    key={highlight}
+                    className="flex items-center gap-3 text-sm text-slate-300"
+                  >
+                    <div className="h-2 w-2 rounded-full bg-cyan-400" />
+
+                    {highlight}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* CTA */}
+
+            <button
+              onClick={() =>
+                navigate("/chat")
+              }
+              className="flex w-full items-center justify-center gap-3 rounded-2xl bg-cyan-400 px-6 py-4 font-bold text-slate-950 transition hover:bg-cyan-300"
+            >
+              <Sparkles size={19} />
+
+              Create My AI Trip
+            </button>
           </aside>
         </div>
-
-        {/* MODIFY */}
-        <section className="mb-10 flex flex-col justify-between gap-5 rounded-2xl border border-white/10 bg-white/[0.025] p-6 sm:flex-row sm:items-center">
-          <div>
-            <p className="font-semibold">
-              Want to change something?
-            </p>
-
-            <p className="mt-1 text-sm text-slate-500">
-              Travyy can instantly modify your itinerary.
-            </p>
-          </div>
-
-          <a
-            href="/chat"
-            className="flex items-center justify-center gap-2 rounded-xl bg-cyan-400 px-6 py-3 font-semibold text-[#050816] transition hover:bg-cyan-300"
-          >
-            Modify Trip
-            <ChevronRight size={17} />
-          </a>
-        </section>
       </div>
     </main>
   );
 }
 
-function SummaryItem({
+function InfoCard({
   icon,
   label,
   value,
@@ -407,187 +834,18 @@ function SummaryItem({
   value: string;
 }) {
   return (
-    <div className="border-b border-white/10 p-5 last:border-b-0 sm:border-r sm:last:border-r-0 lg:border-b-0">
-      <div className="flex items-center gap-2 text-slate-500">
-        <span className="text-cyan-400">
-          {icon}
-        </span>
+    <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+      <div className="flex items-center gap-2 text-cyan-300">
+        {icon}
 
-        <span className="text-xs">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
           {label}
         </span>
       </div>
 
-      <p className="mt-2 font-semibold">
+      <div className="mt-3 font-bold text-white">
         {value}
-      </p>
-    </div>
-  );
-}
-
-function Tab({
-  children,
-  active = false,
-}: {
-  children: React.ReactNode;
-  active?: boolean;
-}) {
-  return (
-    <button
-      className={`whitespace-nowrap border-b-2 pb-4 text-sm font-medium transition ${
-        active
-          ? "border-cyan-400 text-white"
-          : "border-transparent text-slate-500 hover:text-slate-300"
-      }`}
-    >
-      {children}
-    </button>
-  );
-}
-
-function DaySection({
-  day,
-}: {
-  day: (typeof itinerary)[number];
-}) {
-  return (
-    <article className="rounded-2xl border border-white/10 bg-white/[0.025] p-6 transition hover:border-cyan-400/15">
-      <div className="flex flex-col justify-between gap-4 sm:flex-row">
-        <div className="flex gap-4">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-cyan-400/10 text-sm font-bold text-cyan-400">
-            {day.day}
-          </div>
-
-          <div>
-            <h3 className="text-xl font-semibold">
-              {day.title}
-            </h3>
-
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">
-              {day.description}
-            </p>
-          </div>
-        </div>
-
-        <div className="flex h-fit items-center gap-2 text-xs text-slate-500">
-          <CloudSun
-            size={15}
-            className="text-amber-300"
-          />
-          {day.weather}
-        </div>
       </div>
-
-      <div className="mt-6 space-y-3">
-        {day.places.map((place) => (
-          <div
-            key={place.name}
-            className="flex items-center justify-between rounded-xl border border-white/5 bg-white/[0.02] p-4"
-          >
-            <div className="flex items-center gap-3">
-              <MapPin
-                size={16}
-                className="text-cyan-400"
-              />
-
-              <div>
-                <p className="text-sm font-medium text-slate-300">
-                  {place.name}
-                </p>
-
-                <p className="mt-1 text-xs text-slate-600">
-                  {place.type}
-                </p>
-              </div>
-            </div>
-
-            <span className="text-xs text-slate-600">
-              {place.time}
-            </span>
-          </div>
-        ))}
-      </div>
-
-      <div className="mt-5 flex flex-wrap gap-5 text-xs text-slate-600">
-        <span className="flex items-center gap-1.5">
-          <Check
-            size={13}
-            className="text-emerald-400"
-          />
-          Route optimized
-        </span>
-
-        <span className="flex items-center gap-1.5">
-          <Hotel size={13} />
-          Hotel nearby
-        </span>
-
-        <span className="flex items-center gap-1.5">
-          <Utensils size={13} />
-          Food suggestions
-        </span>
-      </div>
-    </article>
-  );
-}
-
-function SideCard({
-  icon,
-  title,
-  subtitle,
-  description,
-  action,
-}: {
-  icon: React.ReactNode;
-  title: string;
-  subtitle: string;
-  description: string;
-  action: string;
-}) {
-  return (
-    <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-5">
-      <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-400/10 text-cyan-400">
-          {icon}
-        </div>
-
-        <p className="font-semibold">
-          {title}
-        </p>
-      </div>
-
-      <p className="mt-5 text-sm font-medium">
-        {subtitle}
-      </p>
-
-      <p className="mt-1 text-xs leading-5 text-slate-500">
-        {description}
-      </p>
-
-      <button className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 py-2.5 text-xs font-medium text-slate-400 transition hover:border-cyan-400/20 hover:text-white">
-        {action}
-        <ChevronRight size={14} />
-      </button>
-    </div>
-  );
-}
-
-function BudgetLine({
-  label,
-  value,
-}: {
-  label: string;
-  value: string;
-}) {
-  return (
-    <div className="flex items-center justify-between text-sm">
-      <span className="text-slate-500">
-        {label}
-      </span>
-
-      <span className="text-slate-300">
-        {value}
-      </span>
     </div>
   );
 }
