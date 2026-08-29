@@ -1,17 +1,15 @@
 import { Outlet } from "react-router-dom";
-import Navbar from "./Navbar";
-import Footer from "./Footer";
+
+import AppNavbar from "@/components/common/AppNavbar";
 
 export default function MainLayout() {
   return (
-    <div className="min-h-screen bg-[#F8FAFC]">
-      <Navbar />
+    <div className="min-h-screen bg-[#020817] text-white">
+      <AppNavbar />
 
       <main>
         <Outlet />
       </main>
-
-      <Footer />
     </div>
   );
 }

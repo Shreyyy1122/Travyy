@@ -1,32 +1,23 @@
 import Hero from "@/features/hero/Hero";
 
-import Navbar from "./components/Navbar";
 import DestinationsSection from "./components/DestinationsSection";
 import FeaturesSection from "./components/FeaturesSection";
-import HowItWorksSection from "./components/HowItWorksSection";
 import CTASection from "./components/CTASection";
-import Footer from "./components/Footer";
 
 export default function LandingPage() {
   return (
-    <main className="min-h-screen bg-[#020817] text-white">
+    <div className="min-h-screen overflow-hidden bg-[#020817] text-white">
+      {/* Hero Section */}
+      <Hero />
 
-      <Navbar />
-
-      <section id="home">
-        <Hero />
-      </section>
-
+      {/* Popular Destinations */}
       <DestinationsSection />
 
+      {/* Travyy Features */}
       <FeaturesSection />
 
-      <HowItWorksSection />
-
+      {/* Final Call To Action */}
       <CTASection />
-
-      <Footer />
-
-    </main>
+    </div>
   );
 }
