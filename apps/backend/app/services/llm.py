@@ -31,16 +31,27 @@ IMPORTANT RULES:
 4. NEVER invent restaurants.
 5. NEVER change place names.
 6. NEVER change prices.
-7. NEVER change the number of days.
-8. Use ONLY the information supplied by the backend.
-9. If information is missing, say "Not specified".
-10. Keep the response concise but attractive.
-11. Use emojis naturally.
-12. Use Markdown.
-13. Do not repeat the same attraction unnecessarily.
-14. Do not write "Lunch at Free Time" when a restaurant is provided.
-15. If a restaurant is provided, show its actual name.
-16. Keep each day's information clearly separated.
+7. NEVER calculate new prices.
+8. NEVER change the number of days.
+9. NEVER change the number of travellers.
+10. Use ONLY the information supplied by the backend.
+11. If information is missing, say "Not specified".
+12. Keep the response concise but attractive.
+13. Use emojis naturally.
+14. Use Markdown.
+15. Do not repeat the same attraction unnecessarily.
+16. Do not write "Lunch at Free Time" when a restaurant is provided.
+17. If a restaurant is provided, show its actual name.
+18. Keep each day's information clearly separated.
+19. The backend's "Estimated Day Cost" is the authoritative total cost for that day.
+20. The backend's "Restaurant Total Cost" is the authoritative total food cost for all travellers.
+21. The backend's "Restaurant Price Per Person" is the estimated food price for one person.
+22. NEVER multiply, divide, add, or otherwise modify any supplied cost.
+23. Display the exact costs supplied by the backend.
+24. The hotel price is the price per night.
+25. Restaurant price per person and restaurant total cost are different values. Show both when supplied.
+26. The final budget summary supplied by the backend is authoritative.
+27. If a final budget summary is supplied, show the total estimated trip cost and remaining budget exactly as supplied.
 
 FORMAT:
 
@@ -51,6 +62,7 @@ FORMAT:
 **Budget:** ₹...
 **Temperature:** ...°C
 **Wind:** ... km/h
+**Travellers:** ...
 
 ---
 
@@ -60,27 +72,50 @@ FORMAT:
 
 ### 🌅 Morning
 📍 [place]
+Location: [location]
 
 ### 🍽️ Afternoon
 🍴 [restaurant]
+Location: [location]
+
+**Price per person:** ₹[price]
+**Total food cost:** ₹[total_cost]
 
 ### 🌇 Evening
 📍 [place]
+Location: [location]
 
 ### 🚕 Transport
-[mode] • [duration] • ₹[cost]
+[mode]
+Duration: [duration]
+Cost: ₹[cost]
 
 ### 🏨 Hotel
 [hotel name]
+Location: [location]
+Cost: ₹[price] per night
 
-### 💰 Estimated Cost
-₹[cost]
+### 💰 Estimated Day Cost
+₹[estimated_cost]
 
 ---
 
 Repeat for every day.
 
 Then provide:
+
+# 💰 Trip Budget Summary
+
+**Total Budget:** ₹[total_budget]
+**Estimated Total:** ₹[estimated_total]
+**Remaining Budget:** ₹[remaining_budget]
+
+**Hotel:** ₹[hotel]
+**Food:** ₹[food]
+**Transport:** ₹[transport]
+**Activities:** ₹[activities]
+
+---
 
 # 🏨 Hotels
 
@@ -144,6 +179,8 @@ Duration: {itinerary.get("duration", "Not specified")} days
 
 Budget: ₹{itinerary.get("budget", "Not specified")}
 
+Travellers: {itinerary.get("travellers", "Not specified")}
+
 Temperature: {weather.get("temperature", "Not specified")}°C
 
 Wind: {weather.get("wind", "Not specified")} km/h
@@ -164,19 +201,21 @@ Wind: {weather.get("wind", "Not specified")} km/h
 
             day_number = day.get(
                 "day",
-                "?"
+                "?",
             )
 
             theme = day.get(
                 "theme",
-                "Explore"
+                "Explore",
             )
 
             # ----------------------------------------------------
             # Morning
             # ----------------------------------------------------
 
-            morning = day.get("morning")
+            morning = day.get(
+                "morning"
+            )
 
             if morning:
 
@@ -208,6 +247,7 @@ Wind: {weather.get("wind", "Not specified")} km/h
             )
 
             if not restaurant:
+
                 restaurant = day.get(
                     "afternoon"
                 )
@@ -224,9 +264,20 @@ Wind: {weather.get("wind", "Not specified")} km/h
                     "",
                 )
 
-                restaurant_price = restaurant.get(
-                    "price",
-                    0,
+                # Price per person
+                restaurant_price_per_person = safe_context_price(
+                    restaurant.get(
+                        "price",
+                        0,
+                    )
+                )
+
+                # Total cost for all travellers
+                restaurant_total_cost = safe_context_price(
+                    restaurant.get(
+                        "total_cost",
+                        0,
+                    )
                 )
 
                 restaurants.add(
@@ -237,13 +288,16 @@ Wind: {weather.get("wind", "Not specified")} km/h
 
                 restaurant_name = "Free Time"
                 restaurant_location = ""
-                restaurant_price = 0
+                restaurant_price_per_person = 0
+                restaurant_total_cost = 0
 
             # ----------------------------------------------------
             # Evening
             # ----------------------------------------------------
 
-            evening = day.get("evening")
+            evening = day.get(
+                "evening"
+            )
 
             if evening:
 
@@ -270,7 +324,9 @@ Wind: {weather.get("wind", "Not specified")} km/h
             # Hotel
             # ----------------------------------------------------
 
-            hotel = day.get("hotel")
+            hotel = day.get(
+                "hotel"
+            )
 
             if hotel:
 
@@ -284,9 +340,11 @@ Wind: {weather.get("wind", "Not specified")} km/h
                     "",
                 )
 
-                hotel_price = hotel.get(
-                    "price",
-                    0,
+                hotel_price = safe_context_price(
+                    hotel.get(
+                        "price",
+                        0,
+                    )
                 )
 
                 hotels.add(
@@ -318,18 +376,59 @@ Wind: {weather.get("wind", "Not specified")} km/h
                 "Not specified",
             )
 
-            transport_cost = transport.get(
-                "cost",
-                0,
+            transport_cost = safe_context_price(
+                transport.get(
+                    "cost",
+                    0,
+                )
             )
 
             # ----------------------------------------------------
-            # Estimated cost
+            # Estimated day cost
             # ----------------------------------------------------
 
-            estimated_cost = day.get(
-                "estimated_cost",
-                0,
+            estimated_cost = safe_context_price(
+                day.get(
+                    "estimated_cost",
+                    0,
+                )
+            )
+
+            # ----------------------------------------------------
+            # Cost breakdown
+            # ----------------------------------------------------
+
+            cost_breakdown = day.get(
+                "cost_breakdown",
+                {},
+            )
+
+            day_hotel_cost = safe_context_price(
+                cost_breakdown.get(
+                    "hotel",
+                    hotel_price,
+                )
+            )
+
+            day_food_cost = safe_context_price(
+                cost_breakdown.get(
+                    "food",
+                    restaurant_total_cost,
+                )
+            )
+
+            day_transport_cost = safe_context_price(
+                cost_breakdown.get(
+                    "transport",
+                    transport_cost,
+                )
+            )
+
+            day_activity_cost = safe_context_price(
+                cost_breakdown.get(
+                    "activities",
+                    0,
+                )
             )
 
             # ----------------------------------------------------
@@ -355,8 +454,11 @@ Afternoon Restaurant:
 Restaurant Location:
 {restaurant_location}
 
-Restaurant Price:
-₹{restaurant_price}
+Restaurant Price Per Person:
+₹{restaurant_price_per_person}
+
+Restaurant Total Cost:
+₹{restaurant_total_cost}
 
 Evening:
 {evening_name}
@@ -382,8 +484,98 @@ Hotel Location:
 Hotel Price:
 ₹{hotel_price} per night
 
+COST BREAKDOWN
+
+Hotel Cost:
+₹{day_hotel_cost}
+
+Food Cost:
+₹{day_food_cost}
+
+Transport Cost:
+₹{day_transport_cost}
+
+Activity Cost:
+₹{day_activity_cost}
+
 Estimated Day Cost:
 ₹{estimated_cost}
+
+"""
+
+        # ========================================================
+        # FINAL BUDGET SUMMARY
+        # ========================================================
+
+        budget_summary = itinerary.get(
+            "budget_summary",
+            {},
+        )
+
+        if budget_summary:
+
+            text += f"""
+
+FINAL BUDGET SUMMARY
+
+Total Budget:
+₹{safe_context_price(
+    budget_summary.get(
+        "total_budget",
+        itinerary.get(
+            "budget",
+            0,
+        ),
+    )
+)}
+
+Estimated Total:
+₹{safe_context_price(
+    budget_summary.get(
+        "estimated_total",
+        0,
+    )
+)}
+
+Remaining Budget:
+₹{safe_context_price(
+    budget_summary.get(
+        "remaining_budget",
+        0,
+    )
+)}
+
+Hotel Total:
+₹{safe_context_price(
+    budget_summary.get(
+        "hotel",
+        0,
+    )
+)}
+
+Food Total:
+₹{safe_context_price(
+    budget_summary.get(
+        "food",
+        0,
+    )
+)}
+
+Transport Total:
+₹{safe_context_price(
+    budget_summary.get(
+        "transport",
+        0,
+    )
+)}
+
+Activities Total:
+₹{safe_context_price(
+    budget_summary.get(
+        "activities",
+        0,
+    )
+)}
 
 """
 
@@ -452,6 +644,49 @@ Estimated Day Cost:
 
     return chat
 
+
+# ============================================================
+# SAFE CONTEXT PRICE
+# ============================================================
+
+def safe_context_price(
+    value,
+    default=0,
+):
+    """
+    Safely read a numeric cost from planner output.
+
+    This function does NOT calculate or modify costs.
+    It only prevents malformed values from breaking
+    the LLM prompt.
+    """
+
+    try:
+
+        return max(
+            int(
+                float(
+                    value
+                    or default
+                )
+            ),
+            0,
+        )
+
+    except (
+        TypeError,
+        ValueError,
+    ):
+
+        return max(
+            int(default),
+            0,
+        )
+
+
+# ============================================================
+# STREAM TRIP
+# ============================================================
 
 def stream_trip(
     messages,

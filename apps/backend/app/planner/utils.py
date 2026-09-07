@@ -87,7 +87,7 @@ def choose_hotel(
                     + hotel.get("name", "")
                 ).lower()
 
-                if hotel_type.lower() not in text:
+                if str(hotel_type).lower() not in text:
                     continue
 
             candidates.append(hotel)
@@ -111,7 +111,7 @@ def traveller_themes(traveller):
     Daily themes according to traveller type.
     """
 
-    traveller = (traveller or "").lower()
+    traveller = str(traveller or "").lower()
 
     if traveller == "family":
         return [

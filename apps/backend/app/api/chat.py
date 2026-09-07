@@ -45,24 +45,8 @@ USER_ID = "default"
 def error_stream(message: str) -> StreamingResponse:
     """
     Safely return an error through StreamingResponse.
-
-    IMPORTANT:
-    Never create a generator that directly references an
-    exception variable from an except block.
-
-    Example of what NOT to do:
-
-        except Exception as error:
-            def generate():
-                yield f"Error: {error}"
-
-    The exception variable is cleared after the except block.
-
-    Instead, pass the already-created string into the generator.
     """
 
-    # Make sure message is an ordinary string before the
-    # generator is created.
     safe_message = str(message)
 
     def generate():
@@ -86,6 +70,7 @@ def chat_stream(req: ChatRequest):
     # ========================================================
 
     if not req.messages:
+
         return error_stream(
             "Please send a message."
         )
@@ -93,6 +78,7 @@ def chat_stream(req: ChatRequest):
     latest = req.messages[-1].content.strip()
 
     if not latest:
+
         return error_stream(
             "Please enter a travel request."
         )
@@ -109,10 +95,15 @@ def chat_stream(req: ChatRequest):
 
     try:
 
-        trip = extract_trip_details(latest)
+        trip = extract_trip_details(
+            latest
+        )
 
-        # Defensive check
-        if not isinstance(trip, dict):
+        if not isinstance(
+            trip,
+            dict,
+        ):
+
             raise ValueError(
                 "Trip detail extraction returned an invalid response."
             )
@@ -125,10 +116,6 @@ def chat_stream(req: ChatRequest):
 
     except Exception as exc:
 
-        # IMPORTANT:
-        # Convert exception to string NOW.
-        #
-        # Do NOT reference `exc` inside a generator.
         error_message = (
             "I couldn't understand the trip details.\n\n"
             f"Error: {str(exc)}"
@@ -137,16 +124,23 @@ def chat_stream(req: ChatRequest):
         print("\n" + "=" * 80)
         print("INTENT EXTRACTION ERROR")
         print("=" * 80)
-        print(str(exc))
+        print(
+            "ERROR:",
+            repr(exc),
+        )
         print("=" * 80)
 
-        return error_stream(error_message)
+        return error_stream(
+            error_message
+        )
 
     # ========================================================
     # 2. DESTINATION
     # ========================================================
 
-    city = trip.get("destination")
+    city = trip.get(
+        "destination"
+    )
 
     # --------------------------------------------------------
     # If destination wasn't detected, try memory.
@@ -156,21 +150,37 @@ def chat_stream(req: ChatRequest):
 
         try:
 
-            memory = get_memory(USER_ID)
+            memory = get_memory(
+                USER_ID
+            )
 
-            if not isinstance(memory, dict):
+            if not isinstance(
+                memory,
+                dict,
+            ):
+
                 memory = {}
 
-            city = memory.get("destination")
+            city = memory.get(
+                "destination"
+            )
 
-            print("\nMEMORY DESTINATION:", city)
+            print(
+                "\nMEMORY DESTINATION:",
+                city,
+            )
 
         except Exception as exc:
 
             print("\n" + "=" * 80)
             print("MEMORY READ ERROR")
             print("=" * 80)
-            print(str(exc))
+
+            print(
+                "ERROR:",
+                repr(exc),
+            )
+
             print("=" * 80)
 
             city = None
@@ -187,8 +197,9 @@ def chat_stream(req: ChatRequest):
             "Plan a 7 day trip to Kerala with a budget of ₹40,000."
         )
 
-    # Make sure city is a string.
-    city = str(city).strip()
+    city = str(
+        city
+    ).strip()
 
     if not city:
 
@@ -200,22 +211,37 @@ def chat_stream(req: ChatRequest):
     # 3. DEFAULT VALUES
     # ========================================================
 
-    duration = trip.get("duration")
-    budget = trip.get("budget")
+    duration = trip.get(
+        "duration"
+    )
+
+    budget = trip.get(
+        "budget"
+    )
 
     # --------------------------------------------------------
     # Duration
     # --------------------------------------------------------
 
     if duration is None:
+
         duration = 3
 
     try:
-        duration = int(duration)
-    except (TypeError, ValueError):
+
+        duration = int(
+            duration
+        )
+
+    except (
+        TypeError,
+        ValueError,
+    ):
+
         duration = 3
 
     if duration <= 0:
+
         duration = 3
 
     # --------------------------------------------------------
@@ -223,14 +249,24 @@ def chat_stream(req: ChatRequest):
     # --------------------------------------------------------
 
     if budget is None:
+
         budget = 30000
 
     try:
-        budget = int(budget)
-    except (TypeError, ValueError):
+
+        budget = int(
+            budget
+        )
+
+    except (
+        TypeError,
+        ValueError,
+    ):
+
         budget = 30000
 
     if budget <= 0:
+
         budget = 30000
 
     # ========================================================
@@ -241,14 +277,45 @@ def chat_stream(req: ChatRequest):
     print("NORMALIZED TRIP")
     print("=" * 80)
 
-    print("Destination:", city)
-    print("Duration:", duration)
-    print("Budget:", budget)
-    print("Travellers:", trip.get("travellers"))
-    print("Interests:", trip.get("interests"))
-    print("Hotel type:", trip.get("hotel_type"))
-    print("Transport:", trip.get("transport"))
-    print("Notes:", trip.get("notes"))
+    print(
+        "Destination:",
+        city,
+    )
+
+    print(
+        "Duration:",
+        duration,
+    )
+
+    print(
+        "Budget:",
+        budget,
+    )
+
+    print(
+        "Travellers:",
+        trip.get("travellers"),
+    )
+
+    print(
+        "Interests:",
+        trip.get("interests"),
+    )
+
+    print(
+        "Hotel type:",
+        trip.get("hotel_type"),
+    )
+
+    print(
+        "Transport:",
+        trip.get("transport"),
+    )
+
+    print(
+        "Notes:",
+        trip.get("notes"),
+    )
 
     print("=" * 80)
 
@@ -265,12 +332,15 @@ def chat_stream(req: ChatRequest):
 
     except Exception as exc:
 
-        # Memory should NOT break itinerary generation.
-
         print("\n" + "=" * 80)
         print("MEMORY UPDATE WARNING")
         print("=" * 80)
-        print(str(exc))
+
+        print(
+            "ERROR:",
+            repr(exc),
+        )
+
         print("=" * 80)
 
     # ========================================================
@@ -279,13 +349,17 @@ def chat_stream(req: ChatRequest):
 
     try:
 
-        weather = get_weather(city)
+        weather = get_weather(
+            city
+        )
 
         print("\n" + "=" * 80)
         print("WEATHER")
         print("=" * 80)
 
-        print(weather)
+        print(
+            weather
+        )
 
         print("=" * 80)
 
@@ -295,12 +369,12 @@ def chat_stream(req: ChatRequest):
         print("WEATHER ERROR")
         print("=" * 80)
 
-        print(str(exc))
+        print(
+            "ERROR:",
+            repr(exc),
+        )
 
         print("=" * 80)
-
-        # Weather should NOT completely kill itinerary
-        # generation.
 
         weather = {
             "temperature": None,
@@ -316,8 +390,12 @@ def chat_stream(req: ChatRequest):
 
         rag = search_destination(
             destination=city,
-            interests=trip.get("interests"),
-            travellers=trip.get("travellers"),
+            interests=trip.get(
+                "interests"
+            ),
+            travellers=trip.get(
+                "travellers"
+            ),
             budget=budget,
         )
 
@@ -325,56 +403,75 @@ def chat_stream(req: ChatRequest):
         # Defensive check
         # ----------------------------------------------------
 
-        if not isinstance(rag, dict):
+        if not isinstance(
+            rag,
+            dict,
+        ):
 
             raise ValueError(
                 "RAG search returned an invalid response."
             )
 
-        hotels = rag.get("hotels") or []
-        restaurants = rag.get("restaurants") or []
-        attractions = rag.get("attractions") or []
+        hotels = rag.get(
+            "hotels"
+        ) or []
+
+        restaurants = rag.get(
+            "restaurants"
+        ) or []
+
+        attractions = rag.get(
+            "attractions"
+        ) or []
 
         # ----------------------------------------------------
         # Defensive list checks
         # ----------------------------------------------------
 
-        if not isinstance(hotels, list):
+        if not isinstance(
+            hotels,
+            list,
+        ):
+
             hotels = []
 
-        if not isinstance(restaurants, list):
+        if not isinstance(
+            restaurants,
+            list,
+        ):
+
             restaurants = []
 
-        if not isinstance(attractions, list):
+        if not isinstance(
+            attractions,
+            list,
+        ):
+
             attractions = []
 
         print("\n" + "=" * 80)
         print("RAG RESULT")
         print("=" * 80)
 
-        print("Hotels:", len(hotels))
-        print("Restaurants:", len(restaurants))
-        print("Attractions:", len(attractions))
+        print(
+            "Hotels:",
+            len(hotels),
+        )
+
+        print(
+            "Restaurants:",
+            len(restaurants),
+        )
+
+        print(
+            "Attractions:",
+            len(attractions),
+        )
 
         print("=" * 80)
 
     except Exception as exc:
 
-        # ====================================================
-        # IMPORTANT FIX
-        # ====================================================
-        #
-        # Convert the exception into a normal string BEFORE
-        # returning the StreamingResponse.
-        #
-        # DO NOT do:
-        #
-        # def generate_rag_error():
-        #     yield f"Backend error: {exc}"
-        #
-        # because `exc` belongs to the except block and will
-        # be cleared before the generator runs.
-        #
         error_message = (
             "I couldn't load destination data for this trip.\n\n"
             f"Destination: {city}\n"
@@ -385,17 +482,65 @@ def chat_stream(req: ChatRequest):
         print("RAG ERROR")
         print("=" * 80)
 
-        print(str(exc))
+        print(
+            "ERROR:",
+            repr(exc),
+        )
 
         print("=" * 80)
 
-        return error_stream(error_message)
+        return error_stream(
+            error_message
+        )
 
     # ========================================================
     # 7. PLANNER
     # ========================================================
 
     try:
+
+        print("\n" + "=" * 80)
+        print("STARTING PLANNER")
+        print("=" * 80)
+
+        print(
+            "Destination:",
+            city,
+        )
+
+        print(
+            "Duration:",
+            duration,
+        )
+
+        print(
+            "Budget:",
+            budget,
+        )
+
+        print(
+            "Travellers:",
+            trip.get(
+                "travellers"
+            ),
+        )
+
+        print(
+            "Hotel count:",
+            len(hotels),
+        )
+
+        print(
+            "Restaurant count:",
+            len(restaurants),
+        )
+
+        print(
+            "Attraction count:",
+            len(attractions),
+        )
+
+        print("=" * 80)
 
         itinerary = create_itinerary(
             destination=city,
@@ -405,11 +550,21 @@ def chat_stream(req: ChatRequest):
             hotels=hotels,
             restaurants=restaurants,
             attractions=attractions,
-            travellers=trip.get("travellers"),
-            interests=trip.get("interests"),
-            hotel_type=trip.get("hotel_type"),
-            transport_preference=trip.get("transport"),
-            notes=trip.get("notes"),
+            travellers=trip.get(
+                "travellers"
+            ),
+            interests=trip.get(
+                "interests"
+            ),
+            hotel_type=trip.get(
+                "hotel_type"
+            ),
+            transport_preference=trip.get(
+                "transport"
+            ),
+            notes=trip.get(
+                "notes"
+            ),
             user_prompt=latest,
         )
 
@@ -417,10 +572,36 @@ def chat_stream(req: ChatRequest):
         # Defensive check
         # ----------------------------------------------------
 
-        if not isinstance(itinerary, dict):
+        if not isinstance(
+            itinerary,
+            dict,
+        ):
 
             raise ValueError(
                 "Planner returned an invalid itinerary."
+            )
+
+        # ----------------------------------------------------
+        # Validate days
+        # ----------------------------------------------------
+
+        days = itinerary.get(
+            "days"
+        )
+
+        if not isinstance(
+            days,
+            list,
+        ):
+
+            raise ValueError(
+                "Planner returned invalid days data."
+            )
+
+        if len(days) == 0:
+
+            raise ValueError(
+                "Planner returned an itinerary with no days."
             )
 
         print("\n" + "=" * 80)
@@ -429,27 +610,39 @@ def chat_stream(req: ChatRequest):
 
         print(
             "Destination:",
-            itinerary.get("destination"),
+            itinerary.get(
+                "destination"
+            ),
         )
 
         print(
             "Duration:",
-            itinerary.get("duration"),
+            itinerary.get(
+                "duration"
+            ),
         )
 
         print(
             "Budget:",
-            itinerary.get("budget"),
+            itinerary.get(
+                "budget"
+            ),
         )
 
         print(
             "Days:",
-            len(itinerary.get("days", [])),
+            len(days),
         )
 
         print("=" * 80)
 
     except Exception as exc:
+
+        # ====================================================
+        # IMPORTANT DEBUG INFORMATION
+        # ====================================================
+
+        import traceback
 
         error_message = (
             "I found the destination data, but I couldn't "
@@ -461,11 +654,25 @@ def chat_stream(req: ChatRequest):
         print("PLANNER ERROR")
         print("=" * 80)
 
-        print(str(exc))
+        print(
+            "ERROR TYPE:",
+            type(exc).__name__,
+        )
+
+        print(
+            "ERROR:",
+            repr(exc),
+        )
+
+        print("\nFULL TRACEBACK:")
+
+        traceback.print_exc()
 
         print("=" * 80)
 
-        return error_stream(error_message)
+        return error_stream(
+            error_message
+        )
 
     # ========================================================
     # 8. READ MEMORY FOR LLM CONTEXT
@@ -473,9 +680,15 @@ def chat_stream(req: ChatRequest):
 
     try:
 
-        memory = get_memory(USER_ID)
+        memory = get_memory(
+            USER_ID
+        )
 
-        if not isinstance(memory, dict):
+        if not isinstance(
+            memory,
+            dict,
+        ):
+
             memory = {}
 
     except Exception as exc:
@@ -484,7 +697,10 @@ def chat_stream(req: ChatRequest):
         print("MEMORY READ WARNING")
         print("=" * 80)
 
-        print(str(exc))
+        print(
+            "ERROR:",
+            repr(exc),
+        )
 
         print("=" * 80)
 
@@ -512,10 +728,6 @@ def chat_stream(req: ChatRequest):
             context,
         )
 
-        # ----------------------------------------------------
-        # Defensive check
-        # ----------------------------------------------------
-
         if generator is None:
 
             raise ValueError(
@@ -539,8 +751,18 @@ def chat_stream(req: ChatRequest):
         print("LLM ERROR")
         print("=" * 80)
 
-        print(str(exc))
+        print(
+            "ERROR TYPE:",
+            type(exc).__name__,
+        )
+
+        print(
+            "ERROR:",
+            repr(exc),
+        )
 
         print("=" * 80)
 
-        return error_stream(error_message)
+        return error_stream(
+            error_message
+        )

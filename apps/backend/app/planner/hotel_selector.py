@@ -5,103 +5,224 @@ def choose_hotel(
     hotel_type=None,
 ):
     """
-    Select the best available hotel while respecting
-    the user's total accommodation budget as closely as possible.
+    Select the best hotel while considering the user's
+    total accommodation budget.
 
-    hotel_budget = total accommodation budget for the trip.
+    hotel_budget = allocated accommodation budget
+    for the complete trip.
+
+    If no hotel fits the allocated budget, select the
+    cheapest suitable real hotel instead of inventing
+    a fake accommodation.
     """
 
     if not hotels:
         return {
-            "name": "Not Available",
+            "name": "Budget stay",
             "price": 0,
             "rating": 0,
             "location": "",
-            "description": "",
+            "description": "No accommodation data available.",
+            "type": "budget",
         }
 
-    duration = max(duration, 1)
+    try:
+        duration = max(int(duration or 1), 1)
+    except (TypeError, ValueError):
+        duration = 1
 
-    max_price_per_night = hotel_budget / duration
+    try:
+        hotel_budget = max(
+            float(hotel_budget or 0),
+            0,
+        )
+    except (TypeError, ValueError):
+        hotel_budget = 0
+
+    max_price_per_night = (
+        hotel_budget / duration
+        if duration > 0
+        else hotel_budget
+    )
 
     candidates = []
 
     for hotel in hotels:
 
-        price = float(hotel.get("price", 0) or 0)
+        try:
+            price = float(
+                hotel.get("price", 0) or 0
+            )
+        except (TypeError, ValueError):
+            continue
 
         if price <= 0:
             continue
 
-        # Optional hotel-type preference
-        if hotel_type:
-            text = " ".join(
-                [
-                    str(hotel.get("name", "")),
-                    str(hotel.get("description", "")),
-                    str(hotel.get("location", "")),
-                ]
-            ).lower()
+        # --------------------------------------------------------
+        # HOTEL TYPE FILTER
+        # --------------------------------------------------------
 
-            if hotel_type.lower() not in text:
+        if hotel_type:
+
+            text = " ".join([
+                str(hotel.get("name", "")),
+                str(hotel.get("description", "")),
+                str(hotel.get("location", "")),
+                str(hotel.get("type", "")),
+                " ".join(
+                    str(x)
+                    for x in hotel.get(
+                        "tags",
+                        [],
+                    )
+                ),
+            ]).lower()
+
+            requested_type = (
+                str(hotel_type)
+                .strip()
+                .lower()
+            )
+
+            if requested_type not in text:
                 continue
 
         candidates.append(hotel)
 
-    # If hotel type filtering removed everything,
-    # use all hotels.
-    if not candidates:
-
-        candidates = [
-            hotel
-            for hotel in hotels
-            if float(hotel.get("price", 0) or 0) > 0
-        ]
+    # ------------------------------------------------------------
+    # FALLBACK IF HOTEL TYPE FILTER REMOVED EVERYTHING
+    # ------------------------------------------------------------
 
     if not candidates:
+
+        for hotel in hotels:
+
+            try:
+                price = float(
+                    hotel.get("price", 0) or 0
+                )
+            except (TypeError, ValueError):
+                continue
+
+            if price > 0:
+                candidates.append(hotel)
+
+    if not candidates:
+
         return {
-            "name": "Not Available",
+            "name": "Budget stay",
             "price": 0,
             "rating": 0,
             "location": "",
-            "description": "",
+            "description": "No valid accommodation found.",
+            "type": "budget",
         }
 
-    # --------------------------------------------------
-    # Prefer hotels within the actual nightly budget
-    # --------------------------------------------------
+    # ------------------------------------------------------------
+    # HOTELS THAT FIT THE ALLOCATED BUDGET
+    # ------------------------------------------------------------
 
-    within_budget = [
-        hotel
-        for hotel in candidates
-        if float(hotel.get("price", 0) or 0)
-        <= max_price_per_night
-    ]
+    within_budget = []
+
+    for hotel in candidates:
+
+        try:
+            price = float(
+                hotel.get("price", 0) or 0
+            )
+        except (TypeError, ValueError):
+            continue
+
+        if price <= max_price_per_night:
+            within_budget.append(hotel)
 
     if within_budget:
 
         within_budget.sort(
             key=lambda hotel: (
-                float(hotel.get("rating", 0) or 0),
-                -float(hotel.get("price", 0) or 0),
+                float(
+                    hotel.get(
+                        "rating",
+                        0,
+                    )
+                    or 0
+                ),
+                -float(
+                    hotel.get(
+                        "price",
+                        0,
+                    )
+                    or 0
+                ),
             ),
             reverse=True,
         )
 
-        return within_budget[0]
+        selected = within_budget[0]
 
-    # --------------------------------------------------
-    # No hotel fits the budget.
-    #
-    # Instead of silently selecting a ₹14k hotel,
-    # select the CHEAPEST available option.
-    # --------------------------------------------------
+    else:
 
-    candidates.sort(
-        key=lambda hotel: (
-            float(hotel.get("price", 0) or 0),
-            -float(hotel.get("rating", 0) or 0),
+        # --------------------------------------------------------
+        # NO HOTEL FITS ALLOCATED BUDGET
+        #
+        # Instead of creating a fake "Budget stay",
+        # select the cheapest REAL hotel.
+        # --------------------------------------------------------
+
+        candidates.sort(
+            key=lambda hotel: (
+                float(
+                    hotel.get(
+                        "price",
+                        0,
+                    )
+                    or 0
+                ),
+                -float(
+                    hotel.get(
+                        "rating",
+                        0,
+                    )
+                    or 0
+                ),
+            )
         )
+
+        selected = candidates[0]
+
+    # ------------------------------------------------------------
+    # ADD CALCULATED TRIP COST INFORMATION
+    # ------------------------------------------------------------
+
+    try:
+        nightly_price = float(
+            selected.get(
+                "price",
+                0,
+            )
+            or 0
+        )
+    except (TypeError, ValueError):
+        nightly_price = 0
+
+    selected = dict(selected)
+
+    selected["price_per_night"] = int(
+        nightly_price
     )
 
-    return candidates[0]
+    selected["total_stay_cost"] = int(
+        nightly_price * duration
+    )
+
+    selected["allocated_hotel_budget"] = int(
+        hotel_budget
+    )
+
+    selected["hotel_budget_exceeded"] = (
+        nightly_price * duration
+        > hotel_budget
+    )
+
+    return selected

@@ -8,12 +8,6 @@ from app.rag.vector_store import collection
 def safe_string(value) -> str:
     """
     Safely convert a value into a lowercase string.
-
-    Handles:
-    - None
-    - int
-    - float
-    - str
     """
 
     if value is None:
@@ -41,28 +35,20 @@ def score_item(
     item,
     interests=None,
     travellers=None,
+    semantic_distance=None,
 ):
     """
     Score hotels, restaurants and attractions.
 
-    The current `travellers` value is treated as the number
-    of travellers, because the intent extractor currently
-    returns values such as:
-
-        1
-        2
-        4
-
-    It may also safely support traveller profile strings such
-    as:
-
-        family
-        couple
-        solo
+    Combines:
+    - semantic relevance from ChromaDB
+    - rating
+    - interest matching
+    - traveller profile matching
     """
 
     # --------------------------------------------------------
-    # Base rating score
+    # BASE RATING SCORE
     # --------------------------------------------------------
 
     rating = safe_number(
@@ -73,7 +59,27 @@ def score_item(
     score = rating * 10
 
     # --------------------------------------------------------
-    # Build searchable description safely
+    # SEMANTIC RELEVANCE
+    # --------------------------------------------------------
+
+    if semantic_distance is not None:
+
+        distance = safe_number(
+            semantic_distance,
+            default=1,
+        )
+
+        # Chroma distance is better when it is smaller.
+        # Convert it into a relevance score.
+        semantic_score = max(
+            0,
+            (1 - distance) * 100
+        )
+
+        score += semantic_score
+
+    # --------------------------------------------------------
+    # BUILD SEARCHABLE DESCRIPTION
     # --------------------------------------------------------
 
     description_parts = [
@@ -84,9 +90,7 @@ def score_item(
         safe_string(item.get("cuisine")),
     ]
 
-    description = " ".join(
-        description_parts
-    ).lower()
+    description = " ".join(description_parts)
 
     # ========================================================
     # INTEREST MATCHING
@@ -94,10 +98,7 @@ def score_item(
 
     if interests:
 
-        # If a single string is provided,
-        # convert it into a list.
         if isinstance(interests, str):
-
             interests = [interests]
 
         if isinstance(interests, list):
@@ -116,22 +117,6 @@ def score_item(
 
     # ========================================================
     # TRAVELLER PROFILE MATCHING
-    # ========================================================
-    #
-    # IMPORTANT:
-    #
-    # Your current extractor returns travellers as a NUMBER.
-    #
-    # Example:
-    #
-    # travellers = 2
-    #
-    # Therefore we should NOT call:
-    #
-    # travellers.lower()
-    #
-    # We only apply family/couple/solo scoring when
-    # travellers is actually a descriptive string.
     # ========================================================
 
     if isinstance(travellers, str):
@@ -195,13 +180,6 @@ def score_item(
     # ========================================================
     # NUMERIC TRAVELLER COUNT
     # ========================================================
-    #
-    # We don't need to score destinations differently yet
-    # based only on the number of travellers.
-    #
-    # But this safely validates the value so it can later be
-    # used for group-size-aware hotel and budget planning.
-    # ========================================================
 
     elif isinstance(
         travellers,
@@ -215,21 +193,7 @@ def score_item(
             )
         )
 
-        # Keep score unchanged for now.
-        #
-        # Future logic can use traveller_count for:
-        #
-        # - hotel room requirements
-        # - transport cost
-        # - group discounts
-        # - restaurant budget
-        # - attraction ticket costs
-        #
-        # Example:
-        #
-        # if traveller_count >= 4:
-        #     ...
-        #
+        # Reserved for future group-size-aware scoring.
         _ = traveller_count
 
     return score
@@ -279,17 +243,16 @@ def search_destination(
         query_texts=[
             f"""
             {destination}
-            attractions
-            hotels
-            restaurants
-            tourism
-            travel places
-            sightseeing
-            accommodation
-            food
+            travel attractions hotels restaurants
+            tourism sightseeing accommodation food
             """
         ],
         n_results=200,
+        include=[
+            "metadatas",
+            "documents",
+            "distances",
+        ],
     )
 
     # ========================================================
@@ -314,10 +277,17 @@ def search_destination(
     print("RAW CHROMADB RESULTS")
     print("=" * 80)
 
-    # Defensive result extraction
+    # ========================================================
+    # DEFENSIVE RESULT EXTRACTION
+    # ========================================================
 
     metadata_groups = results.get(
         "metadatas",
+        [],
+    )
+
+    distance_groups = results.get(
+        "distances",
         [],
     )
 
@@ -335,6 +305,11 @@ def search_destination(
 
     metadata_list = metadata_groups[0] or []
 
+    distance_list = []
+
+    if distance_groups:
+        distance_list = distance_groups[0] or []
+
     print(
         f"Returned Documents : {len(metadata_list)}"
     )
@@ -343,20 +318,29 @@ def search_destination(
     # PROCESS RESULTS
     # ========================================================
 
-    for metadata in metadata_list:
+    for index, metadata in enumerate(
+        metadata_list
+    ):
 
         # ----------------------------------------------------
-        # Skip invalid metadata
+        # SKIP INVALID METADATA
         # ----------------------------------------------------
 
         if not metadata:
-
             continue
 
-        print(metadata)
+        # ----------------------------------------------------
+        # GET SEMANTIC DISTANCE
+        # ----------------------------------------------------
+
+        semantic_distance = None
+
+        if index < len(distance_list):
+
+            semantic_distance = distance_list[index]
 
         # ----------------------------------------------------
-        # Convert metadata safely
+        # CONVERT METADATA SAFELY
         # ----------------------------------------------------
 
         item = dict(metadata)
@@ -369,8 +353,9 @@ def search_destination(
             item.get("city")
         )
 
-        # Only use places belonging to the requested
-        # destination.
+        # Only use places belonging to
+        # the requested destination.
+
         if city != destination:
             continue
 
@@ -416,8 +401,6 @@ def search_destination(
             default=0,
         )
 
-        # Keep price numeric.
-
         if item.get("price") is not None:
 
             item["price"] = int(
@@ -428,6 +411,16 @@ def search_destination(
             )
 
         # ====================================================
+        # STORE SEMANTIC DISTANCE
+        # ====================================================
+
+        if semantic_distance is not None:
+
+            item["semantic_distance"] = (
+                semantic_distance
+            )
+
+        # ====================================================
         # SCORE ITEM
         # ====================================================
 
@@ -435,6 +428,7 @@ def search_destination(
             item=item,
             interests=interests,
             travellers=travellers,
+            semantic_distance=semantic_distance,
         )
 
         # ====================================================
@@ -455,29 +449,26 @@ def search_destination(
             if budget_value > 0:
 
                 # Low budget trip
+
                 if budget_value <= 15000:
 
                     if hotel_price > 5000:
                         continue
 
                 # Medium budget trip
+
                 elif budget_value <= 40000:
 
                     if hotel_price > 15000:
                         continue
 
-                # High budget trips are not restricted here.
-                # The planner will later make the final hotel
-                # decision based on:
+                # High budget trips
+                # are not restricted here.
                 #
-                # duration
-                # travellers
-                # total budget
-                # ------------------------------------------------
+                # The planner will make
+                # the final hotel decision.
 
-            hotels.append(
-                item
-            )
+            hotels.append(item)
 
         # ====================================================
         # RESTAURANT
@@ -485,9 +476,7 @@ def search_destination(
 
         elif item_type == "restaurant":
 
-            restaurants.append(
-                item
-            )
+            restaurants.append(item)
 
         # ====================================================
         # ATTRACTION
@@ -495,9 +484,7 @@ def search_destination(
 
         elif item_type == "attraction":
 
-            attractions.append(
-                item
-            )
+            attractions.append(item)
 
     # ========================================================
     # SORT RESULTS
@@ -572,26 +559,38 @@ def search_destination(
 
     if hotels:
 
-        print("\nSample Hotel:")
+        print("\nTop Hotel:")
 
         print(
-            hotels[0].get("name")
+            hotels[0].get("name"),
+            "| score:",
+            hotels[0].get("score"),
+            "| distance:",
+            hotels[0].get("semantic_distance"),
         )
 
     if restaurants:
 
-        print("\nSample Restaurant:")
+        print("\nTop Restaurant:")
 
         print(
-            restaurants[0].get("name")
+            restaurants[0].get("name"),
+            "| score:",
+            restaurants[0].get("score"),
+            "| distance:",
+            restaurants[0].get("semantic_distance"),
         )
 
     if attractions:
 
-        print("\nSample Attraction:")
+        print("\nTop Attraction:")
 
         print(
-            attractions[0].get("name")
+            attractions[0].get("name"),
+            "| score:",
+            attractions[0].get("score"),
+            "| distance:",
+            attractions[0].get("semantic_distance"),
         )
 
     # ========================================================
