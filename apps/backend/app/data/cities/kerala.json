@@ -1,109 +1,478 @@
 {
   "city": "Kerala",
+  "state": "Kerala",
+  "country": "India",
+  "region": "South India",
+  "currency": "INR",
+
+  "destination_info": {
+    "best_time_to_visit": "October to March",
+    "ideal_duration_days": 5,
+    "minimum_duration_days": 3,
+    "maximum_recommended_days": 7,
+    "general_tips": [
+      "Plan travel time carefully because Kerala destinations are spread across different regions.",
+      "Combine nearby destinations instead of trying to cover the entire state in one day.",
+      "Carry light clothing and comfortable footwear.",
+      "Keep additional travel time for hill stations and backwater routes.",
+      "Check local attraction timings before visiting."
+    ]
+  },
+
+  "transport": {
+    "options": [
+      {
+        "type": "cab",
+        "name": "Private Cab",
+        "average_cost_per_day": 2500,
+        "best_for": [
+          "families",
+          "groups",
+          "multi_city_trips",
+          "comfortable_travel"
+        ]
+      },
+      {
+        "type": "train",
+        "name": "Train",
+        "average_cost": 300,
+        "best_for": [
+          "long_distance",
+          "budget_travel",
+          "solo_travellers"
+        ]
+      },
+      {
+        "type": "bus",
+        "name": "State / Private Bus",
+        "average_cost": 150,
+        "best_for": [
+          "budget_travel",
+          "local_travel"
+        ]
+      },
+      {
+        "type": "auto",
+        "name": "Auto Rickshaw",
+        "average_cost_per_trip": 120,
+        "best_for": [
+          "short_distance",
+          "local_travel"
+        ]
+      }
+    ]
+  },
+
   "hotels": [
     {
+      "id": "kerala_hotel_001",
+      "type": "hotel",
       "name": "Casino Hotel",
       "location": "Kochi",
       "price": 2200,
+      "price_per_night": 2200,
       "rating": 4.2,
-      "description": "Comfortable budget hotel in Kochi"
+      "category": "budget",
+      "description": "Comfortable budget hotel in Kochi",
+      "best_for": [
+        "budget",
+        "solo_travellers",
+        "families",
+        "short_trips"
+      ],
+      "tags": [
+        "budget",
+        "kochi",
+        "city",
+        "value"
+      ],
+      "travel_tip": "Suitable for travellers using Kochi as a base for exploring nearby attractions."
     },
     {
+      "id": "kerala_hotel_002",
+      "type": "hotel",
       "name": "Fragrant Nature",
       "location": "Munnar",
       "price": 2800,
+      "price_per_night": 2800,
       "rating": 4.5,
-      "description": "Comfortable hill resort in Munnar"
+      "category": "mid_range",
+      "description": "Comfortable hill resort in Munnar",
+      "best_for": [
+        "couples",
+        "families",
+        "nature",
+        "hill_station"
+      ],
+      "tags": [
+        "munnar",
+        "hills",
+        "nature",
+        "resort"
+      ],
+      "travel_tip": "A practical choice for travellers focusing on Munnar and nearby hill attractions."
     },
     {
+      "id": "kerala_hotel_003",
+      "type": "hotel",
       "name": "Le Meridien Kochi",
       "location": "Kochi",
       "price": 3500,
+      "price_per_night": 3500,
       "rating": 4.6,
-      "description": "Premium hotel in Kochi"
+      "category": "premium",
+      "description": "Premium hotel in Kochi",
+      "best_for": [
+        "families",
+        "business",
+        "couples",
+        "comfortable_travel"
+      ],
+      "tags": [
+        "premium",
+        "kochi",
+        "family",
+        "comfortable"
+      ],
+      "travel_tip": "Good option for travellers wanting a premium base around Kochi."
     },
     {
+      "id": "kerala_hotel_004",
+      "type": "hotel",
       "name": "Kumarakom Lake Resort",
       "location": "Kumarakom",
       "price": 6500,
+      "price_per_night": 6500,
       "rating": 4.8,
-      "description": "Luxury backwater resort"
+      "category": "luxury",
+      "description": "Luxury backwater resort",
+      "best_for": [
+        "luxury",
+        "couples",
+        "honeymoon",
+        "relaxation"
+      ],
+      "tags": [
+        "backwaters",
+        "luxury",
+        "resort",
+        "romantic"
+      ],
+      "travel_tip": "Best suited for a relaxed backwater-focused Kerala experience."
     },
     {
+      "id": "kerala_hotel_005",
+      "type": "hotel",
       "name": "Taj Bekal Resort",
       "location": "Bekal",
       "price": 7500,
+      "price_per_night": 7500,
       "rating": 4.8,
-      "description": "Luxury beach resort"
+      "category": "luxury",
+      "description": "Luxury beach resort",
+      "best_for": [
+        "luxury",
+        "couples",
+        "families",
+        "beach"
+      ],
+      "tags": [
+        "bekal",
+        "beach",
+        "luxury",
+        "resort"
+      ],
+      "travel_tip": "Suitable for travellers looking for a premium coastal and resort experience."
     }
   ],
+
   "restaurants": [
     {
+      "id": "kerala_restaurant_001",
+      "type": "restaurant",
       "name": "Rice Boat",
       "location": "Kochi",
       "rating": 4.8,
+      "price": 700,
+      "price_per_person": 700,
+      "category": "seafood",
       "description": "Seafood restaurant",
-      "price": 700
+      "cuisine": [
+        "Seafood",
+        "Kerala",
+        "Indian"
+      ],
+      "best_for": [
+        "foodies",
+        "seafood",
+        "couples",
+        "local_experience"
+      ],
+      "tags": [
+        "seafood",
+        "kerala",
+        "premium",
+        "food"
+      ],
+      "travel_tip": "Good choice for travellers wanting to explore Kerala seafood."
     },
     {
+      "id": "kerala_restaurant_002",
+      "type": "restaurant",
       "name": "Paragon",
       "location": "Kozhikode",
       "rating": 4.8,
+      "price": 500,
+      "price_per_person": 500,
+      "category": "local_food",
       "description": "Malabar cuisine",
-      "price": 500
+      "cuisine": [
+        "Malabar",
+        "Kerala",
+        "Indian"
+      ],
+      "best_for": [
+        "foodies",
+        "local_experience",
+        "families",
+        "budget"
+      ],
+      "tags": [
+        "malabar",
+        "kerala",
+        "local",
+        "food"
+      ],
+      "travel_tip": "Useful for travellers exploring northern Kerala and Malabar cuisine."
     },
     {
+      "id": "kerala_restaurant_003",
+      "type": "restaurant",
       "name": "Dhe Puttu",
       "location": "Kochi",
       "rating": 4.7,
+      "price": 450,
+      "price_per_person": 450,
+      "category": "local_food",
       "description": "Traditional Kerala cuisine",
-      "price": 450
+      "cuisine": [
+        "Kerala",
+        "Indian"
+      ],
+      "best_for": [
+        "foodies",
+        "local_experience",
+        "families",
+        "budget"
+      ],
+      "tags": [
+        "puttu",
+        "kerala",
+        "traditional",
+        "local"
+      ],
+      "travel_tip": "Good option for trying traditional Kerala-style dishes."
     },
     {
+      "id": "kerala_restaurant_004",
+      "type": "restaurant",
       "name": "Fusion Bay",
       "location": "Fort Kochi",
       "rating": 4.6,
+      "price": 600,
+      "price_per_person": 600,
+      "category": "seafood",
       "description": "Seafood restaurant",
-      "price": 600
+      "cuisine": [
+        "Seafood",
+        "Kerala",
+        "Indian"
+      ],
+      "best_for": [
+        "seafood",
+        "foodies",
+        "couples",
+        "sightseeing"
+      ],
+      "tags": [
+        "seafood",
+        "fort_kochi",
+        "local",
+        "food"
+      ],
+      "travel_tip": "Convenient option when exploring Fort Kochi."
     },
     {
+      "id": "kerala_restaurant_005",
+      "type": "restaurant",
       "name": "Grand Pavilion",
       "location": "Kochi",
       "rating": 4.6,
+      "price": 400,
+      "price_per_person": 400,
+      "category": "south_indian",
       "description": "South Indian cuisine",
-      "price": 400
+      "cuisine": [
+        "South Indian",
+        "Kerala",
+        "Indian"
+      ],
+      "best_for": [
+        "families",
+        "budget",
+        "local_experience",
+        "vegetarian_friendly"
+      ],
+      "tags": [
+        "south_indian",
+        "kerala",
+        "budget",
+        "family"
+      ],
+      "travel_tip": "Suitable for travellers looking for a moderately priced South Indian meal."
     }
   ],
+
   "attractions": [
     {
+      "id": "kerala_attraction_001",
+      "type": "attraction",
       "name": "Alleppey Backwaters",
       "location": "Alleppey",
       "rating": 4.9,
-      "description": "Famous Kerala backwaters"
+      "estimated_cost": 0,
+      "entry_fee": 0,
+      "category": "backwaters",
+      "description": "Famous Kerala backwaters",
+      "best_for": [
+        "nature",
+        "couples",
+        "families",
+        "relaxation"
+      ],
+      "tags": [
+        "backwaters",
+        "houseboat",
+        "nature",
+        "photography"
+      ],
+      "nearby": [
+        "Alleppey"
+      ],
+      "best_time": "morning",
+      "travel_tip": "Allocate sufficient time because backwater experiences can take several hours."
     },
     {
+      "id": "kerala_attraction_002",
+      "type": "attraction",
       "name": "Munnar",
       "location": "Idukki",
       "rating": 4.8,
-      "description": "Hill station with tea plantations"
+      "estimated_cost": 0,
+      "entry_fee": 0,
+      "category": "hill_station",
+      "description": "Hill station with tea plantations",
+      "best_for": [
+        "nature",
+        "couples",
+        "families",
+        "photography"
+      ],
+      "tags": [
+        "tea",
+        "hills",
+        "nature",
+        "mountains"
+      ],
+      "nearby": [
+        "Fragrant Nature"
+      ],
+      "best_time": "morning",
+      "travel_tip": "Munnar works better as a multi-day stop rather than a quick day trip from distant parts of Kerala."
     },
     {
+      "id": "kerala_attraction_003",
+      "type": "attraction",
       "name": "Fort Kochi",
       "location": "Kochi",
       "rating": 4.7,
-      "description": "Historic coastal town"
+      "estimated_cost": 0,
+      "entry_fee": 0,
+      "category": "heritage",
+      "description": "Historic coastal town",
+      "best_for": [
+        "history",
+        "heritage",
+        "photography",
+        "foodies"
+      ],
+      "tags": [
+        "heritage",
+        "coastal",
+        "history",
+        "culture"
+      ],
+      "nearby": [
+        "Fusion Bay"
+      ],
+      "best_time": "evening",
+      "travel_tip": "Combine heritage sightseeing with local food and a relaxed walk."
     },
     {
+      "id": "kerala_attraction_004",
+      "type": "attraction",
       "name": "Wayanad",
       "location": "Wayanad",
       "rating": 4.7,
-      "description": "Nature and wildlife destination"
+      "estimated_cost": 0,
+      "entry_fee": 0,
+      "category": "nature",
+      "description": "Nature and wildlife destination",
+      "best_for": [
+        "nature",
+        "wildlife",
+        "adventure",
+        "families"
+      ],
+      "tags": [
+        "wildlife",
+        "nature",
+        "hills",
+        "adventure"
+      ],
+      "best_time": "morning",
+      "travel_tip": "Plan Wayanad separately from Kochi or Munnar when possible because of travel distances."
     },
     {
+      "id": "kerala_attraction_005",
+      "type": "attraction",
       "name": "Athirapally Falls",
       "location": "Thrissur",
       "rating": 4.8,
-      "description": "Famous waterfall"
+      "estimated_cost": 0,
+      "entry_fee": 0,
+      "category": "waterfall",
+      "description": "Famous waterfall",
+      "best_for": [
+        "nature",
+        "photography",
+        "families",
+        "sightseeing"
+      ],
+      "tags": [
+        "waterfall",
+        "nature",
+        "photography",
+        "day_trip"
+      ],
+      "best_time": "morning",
+      "travel_tip": "Pair with nearby Thrissur-region sightseeing rather than distant destinations."
     }
-  ]
+  ],
+
+  "activities": [],
+
+  "travel_routes": [],
+
+  "sample_itineraries": []
 }

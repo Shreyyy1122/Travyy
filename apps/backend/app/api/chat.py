@@ -70,7 +70,6 @@ def chat_stream(req: ChatRequest):
     # ========================================================
 
     if not req.messages:
-
         return error_stream(
             "Please send a message."
         )
@@ -78,7 +77,6 @@ def chat_stream(req: ChatRequest):
     latest = req.messages[-1].content.strip()
 
     if not latest:
-
         return error_stream(
             "Please enter a travel request."
         )
@@ -103,7 +101,6 @@ def chat_stream(req: ChatRequest):
             trip,
             dict,
         ):
-
             raise ValueError(
                 "Trip detail extraction returned an invalid response."
             )
@@ -142,10 +139,6 @@ def chat_stream(req: ChatRequest):
         "destination"
     )
 
-    # --------------------------------------------------------
-    # If destination wasn't detected, try memory.
-    # --------------------------------------------------------
-
     if not city:
 
         try:
@@ -158,7 +151,6 @@ def chat_stream(req: ChatRequest):
                 memory,
                 dict,
             ):
-
                 memory = {}
 
             city = memory.get(
@@ -184,10 +176,6 @@ def chat_stream(req: ChatRequest):
             print("=" * 80)
 
             city = None
-
-    # --------------------------------------------------------
-    # Still no destination.
-    # --------------------------------------------------------
 
     if not city:
 
@@ -219,54 +207,36 @@ def chat_stream(req: ChatRequest):
         "budget"
     )
 
-    # --------------------------------------------------------
-    # Duration
-    # --------------------------------------------------------
-
     if duration is None:
-
         duration = 3
 
     try:
-
         duration = int(
             duration
         )
-
     except (
         TypeError,
         ValueError,
     ):
-
         duration = 3
 
     if duration <= 0:
-
         duration = 3
 
-    # --------------------------------------------------------
-    # Budget
-    # --------------------------------------------------------
-
     if budget is None:
-
         budget = 30000
 
     try:
-
         budget = int(
             budget
         )
-
     except (
         TypeError,
         ValueError,
     ):
-
         budget = 30000
 
     if budget <= 0:
-
         budget = 30000
 
     # ========================================================
@@ -357,9 +327,7 @@ def chat_stream(req: ChatRequest):
         print("WEATHER")
         print("=" * 80)
 
-        print(
-            weather
-        )
+        print(weather)
 
         print("=" * 80)
 
@@ -399,15 +367,10 @@ def chat_stream(req: ChatRequest):
             budget=budget,
         )
 
-        # ----------------------------------------------------
-        # Defensive check
-        # ----------------------------------------------------
-
         if not isinstance(
             rag,
             dict,
         ):
-
             raise ValueError(
                 "RAG search returned an invalid response."
             )
@@ -424,29 +387,22 @@ def chat_stream(req: ChatRequest):
             "attractions"
         ) or []
 
-        # ----------------------------------------------------
-        # Defensive list checks
-        # ----------------------------------------------------
-
         if not isinstance(
             hotels,
             list,
         ):
-
             hotels = []
 
         if not isinstance(
             restaurants,
             list,
         ):
-
             restaurants = []
 
         if not isinstance(
             attractions,
             list,
         ):
-
             attractions = []
 
         print("\n" + "=" * 80)
@@ -568,22 +524,13 @@ def chat_stream(req: ChatRequest):
             user_prompt=latest,
         )
 
-        # ----------------------------------------------------
-        # Defensive check
-        # ----------------------------------------------------
-
         if not isinstance(
             itinerary,
             dict,
         ):
-
             raise ValueError(
                 "Planner returned an invalid itinerary."
             )
-
-        # ----------------------------------------------------
-        # Validate days
-        # ----------------------------------------------------
 
         days = itinerary.get(
             "days"
@@ -593,13 +540,11 @@ def chat_stream(req: ChatRequest):
             days,
             list,
         ):
-
             raise ValueError(
                 "Planner returned invalid days data."
             )
 
         if len(days) == 0:
-
             raise ValueError(
                 "Planner returned an itinerary with no days."
             )
@@ -638,10 +583,6 @@ def chat_stream(req: ChatRequest):
 
     except Exception as exc:
 
-        # ====================================================
-        # IMPORTANT DEBUG INFORMATION
-        # ====================================================
-
         import traceback
 
         error_message = (
@@ -675,7 +616,7 @@ def chat_stream(req: ChatRequest):
         )
 
     # ========================================================
-    # 8. READ MEMORY FOR LLM CONTEXT
+    # 8. READ MEMORY
     # ========================================================
 
     try:
@@ -688,7 +629,6 @@ def chat_stream(req: ChatRequest):
             memory,
             dict,
         ):
-
             memory = {}
 
     except Exception as exc:
@@ -707,7 +647,15 @@ def chat_stream(req: ChatRequest):
         memory = {}
 
     # ========================================================
-    # 9. BUILD LLM CONTEXT
+    # 9. BUILD COMPLETE LLM CONTEXT
+    # ========================================================
+    #
+    # IMPORTANT:
+    # RAG results are now explicitly passed to Ollama.
+    #
+    # The planner remains the source of truth.
+    # RAG provides the retrieved knowledge/candidates.
+    #
     # ========================================================
 
     context = {
@@ -715,7 +663,38 @@ def chat_stream(req: ChatRequest):
         "weather": weather,
         "itinerary": itinerary,
         "memory": memory,
+
+        # ----------------------------------------------------
+        # RAG KNOWLEDGE
+        # ----------------------------------------------------
+
+        "rag": {
+            "hotels": hotels,
+            "restaurants": restaurants,
+            "attractions": attractions,
+        },
     }
+
+    print("\n" + "=" * 80)
+    print("LLM CONTEXT")
+    print("=" * 80)
+
+    print(
+        "RAG hotels:",
+        len(hotels),
+    )
+
+    print(
+        "RAG restaurants:",
+        len(restaurants),
+    )
+
+    print(
+        "RAG attractions:",
+        len(attractions),
+    )
+
+    print("=" * 80)
 
     # ========================================================
     # 10. STREAM LLM RESPONSE

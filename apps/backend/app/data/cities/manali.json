@@ -1,107 +1,472 @@
 {
   "city": "Manali",
+  "state": "Himachal Pradesh",
+  "country": "India",
+  "region": "North India",
+  "currency": "INR",
+
+  "destination_info": {
+    "best_time_to_visit": "October to June",
+    "ideal_duration_days": 4,
+    "minimum_duration_days": 3,
+    "maximum_recommended_days": 7,
+    "general_tips": [
+      "Keep additional travel time for mountain roads.",
+      "Carry warm layers, especially during winter and early summer.",
+      "Start sightseeing early to avoid traffic on popular mountain routes.",
+      "Check weather and road conditions before travelling to high-altitude areas.",
+      "Adventure activities may depend on season and weather conditions."
+    ]
+  },
+
+  "transport": {
+    "options": [
+      {
+        "type": "cab",
+        "name": "Private Cab",
+        "average_cost_per_day": 2500,
+        "best_for": [
+          "families",
+          "groups",
+          "comfortable_travel",
+          "sightseeing"
+        ]
+      },
+      {
+        "type": "bike",
+        "name": "Bike / Scooter",
+        "average_cost_per_day": 1000,
+        "best_for": [
+          "solo_travellers",
+          "couples",
+          "adventure",
+          "flexible_travel"
+        ]
+      },
+      {
+        "type": "auto",
+        "name": "Auto Rickshaw",
+        "average_cost_per_trip": 150,
+        "best_for": [
+          "short_distance",
+          "local_travel"
+        ]
+      },
+      {
+        "type": "bus",
+        "name": "Local Bus",
+        "average_cost": 100,
+        "best_for": [
+          "budget_travel",
+          "solo_travellers"
+        ]
+      }
+    ]
+  },
 
   "hotels": [
     {
+      "id": "manali_hotel_001",
+      "type": "hotel",
       "name": "The Himalayan",
       "location": "Hadimba Road",
       "price": 10000,
+      "price_per_night": 10000,
       "rating": 4.8,
-      "description": "Castle-style luxury hotel"
+      "category": "luxury",
+      "description": "Castle-style luxury hotel",
+      "best_for": [
+        "luxury",
+        "couples",
+        "families",
+        "heritage"
+      ],
+      "tags": [
+        "luxury",
+        "castle",
+        "mountain",
+        "romantic"
+      ],
+      "travel_tip": "Suitable for travellers looking for a premium mountain stay."
     },
     {
+      "id": "manali_hotel_002",
+      "type": "hotel",
       "name": "ManuAllaya Resort",
       "location": "New Manali",
       "price": 9500,
+      "price_per_night": 9500,
       "rating": 4.7,
-      "description": "Luxury mountain resort"
+      "category": "luxury",
+      "description": "Luxury mountain resort",
+      "best_for": [
+        "luxury",
+        "couples",
+        "families",
+        "relaxation"
+      ],
+      "tags": [
+        "luxury",
+        "resort",
+        "mountain",
+        "family"
+      ],
+      "travel_tip": "Good option for travellers prioritising a resort-style mountain experience."
     },
     {
+      "id": "manali_hotel_003",
+      "type": "hotel",
       "name": "Span Resort & Spa",
       "location": "Kullu-Manali Highway",
       "price": 12000,
+      "price_per_night": 12000,
       "rating": 4.8,
-      "description": "Luxury riverside resort"
+      "category": "luxury",
+      "description": "Luxury riverside resort",
+      "best_for": [
+        "luxury",
+        "couples",
+        "families",
+        "relaxation"
+      ],
+      "tags": [
+        "luxury",
+        "riverside",
+        "resort",
+        "spa"
+      ],
+      "travel_tip": "Better suited to travellers who prefer a quieter resort environment outside central Manali."
     },
     {
+      "id": "manali_hotel_004",
+      "type": "hotel",
       "name": "Apple Country Resort",
       "location": "Log Huts Area",
       "price": 8500,
+      "price_per_night": 8500,
       "rating": 4.6,
-      "description": "Scenic hill resort"
+      "category": "premium",
+      "description": "Scenic hill resort",
+      "best_for": [
+        "couples",
+        "families",
+        "nature",
+        "comfortable_travel"
+      ],
+      "tags": [
+        "scenic",
+        "hill",
+        "resort",
+        "family"
+      ],
+      "travel_tip": "Suitable for travellers looking for scenic surroundings and a comfortable stay."
     },
     {
+      "id": "manali_hotel_005",
+      "type": "hotel",
       "name": "Snow Valley Resorts",
       "location": "Log Huts Area",
       "price": 7000,
+      "price_per_night": 7000,
       "rating": 4.5,
-      "description": "Comfortable mountain hotel"
+      "category": "mid_range",
+      "description": "Comfortable mountain hotel",
+      "best_for": [
+        "budget",
+        "families",
+        "couples",
+        "short_trips"
+      ],
+      "tags": [
+        "mid_range",
+        "mountain",
+        "value",
+        "family"
+      ],
+      "travel_tip": "A practical choice for travellers balancing accommodation cost and comfort."
     }
   ],
 
   "restaurants": [
     {
+      "id": "manali_restaurant_001",
+      "type": "restaurant",
       "name": "Johnson's Cafe",
       "location": "Circuit House Road",
       "rating": 4.8,
-      "description": "Continental cuisine"
+      "price": 0,
+      "price_per_person": 0,
+      "category": "cafe",
+      "description": "Continental cuisine",
+      "cuisine": [
+        "Continental",
+        "Indian"
+      ],
+      "best_for": [
+        "foodies",
+        "couples",
+        "casual_dining",
+        "families"
+      ],
+      "tags": [
+        "cafe",
+        "continental",
+        "casual",
+        "food"
+      ],
+      "travel_tip": "Useful for a relaxed meal during central Manali sightseeing."
     },
     {
+      "id": "manali_restaurant_002",
+      "type": "restaurant",
       "name": "Cafe 1947",
       "location": "Old Manali",
       "rating": 4.7,
-      "description": "Italian riverside cafe"
+      "price": 0,
+      "price_per_person": 0,
+      "category": "cafe",
+      "description": "Italian riverside cafe",
+      "cuisine": [
+        "Italian",
+        "Cafe",
+        "Continental"
+      ],
+      "best_for": [
+        "couples",
+        "foodies",
+        "solo_travellers",
+        "relaxation"
+      ],
+      "tags": [
+        "italian",
+        "riverside",
+        "old_manali",
+        "cafe"
+      ],
+      "travel_tip": "Fits naturally into an Old Manali exploration day."
     },
     {
+      "id": "manali_restaurant_003",
+      "type": "restaurant",
       "name": "Chopsticks Restaurant",
       "location": "Mall Road",
       "rating": 4.6,
-      "description": "Chinese & Tibetan cuisine"
+      "price": 0,
+      "price_per_person": 0,
+      "category": "asian",
+      "description": "Chinese & Tibetan cuisine",
+      "cuisine": [
+        "Chinese",
+        "Tibetan",
+        "Asian"
+      ],
+      "best_for": [
+        "foodies",
+        "families",
+        "groups",
+        "budget"
+      ],
+      "tags": [
+        "chinese",
+        "tibetan",
+        "mall_road",
+        "asian"
+      ],
+      "travel_tip": "Convenient option when staying around central Manali."
     },
     {
+      "id": "manali_restaurant_004",
+      "type": "restaurant",
       "name": "Fat Plate",
       "location": "Prini",
       "rating": 4.7,
-      "description": "European cuisine"
+      "price": 0,
+      "price_per_person": 0,
+      "category": "premium",
+      "description": "European cuisine",
+      "cuisine": [
+        "European",
+        "Continental"
+      ],
+      "best_for": [
+        "foodies",
+        "couples",
+        "premium_dining",
+        "relaxation"
+      ],
+      "tags": [
+        "european",
+        "continental",
+        "premium",
+        "prini"
+      ],
+      "travel_tip": "A good choice for a slower dining experience outside the busiest central areas."
     },
     {
+      "id": "manali_restaurant_005",
+      "type": "restaurant",
       "name": "Mount View Restaurant",
       "location": "Mall Road",
       "rating": 4.5,
-      "description": "North Indian cuisine"
+      "price": 0,
+      "price_per_person": 0,
+      "category": "north_indian",
+      "description": "North Indian cuisine",
+      "cuisine": [
+        "North Indian",
+        "Indian"
+      ],
+      "best_for": [
+        "families",
+        "budget",
+        "groups",
+        "local_dining"
+      ],
+      "tags": [
+        "north_indian",
+        "indian",
+        "mall_road",
+        "family"
+      ],
+      "travel_tip": "Convenient for a simple meal during Mall Road sightseeing."
     }
   ],
 
   "attractions": [
     {
+      "id": "manali_attraction_001",
+      "type": "attraction",
       "name": "Solang Valley",
       "location": "Manali",
       "rating": 4.9,
-      "description": "Adventure sports destination"
+      "estimated_cost": 0,
+      "entry_fee": 0,
+      "category": "adventure",
+      "description": "Adventure sports destination",
+      "best_for": [
+        "adventure",
+        "families",
+        "couples",
+        "nature"
+      ],
+      "tags": [
+        "adventure",
+        "snow",
+        "mountains",
+        "sports"
+      ],
+      "best_time": "morning",
+      "travel_tip": "Keep extra time for traffic and seasonal activity availability."
     },
     {
+      "id": "manali_attraction_002",
+      "type": "attraction",
       "name": "Rohtang Pass",
       "location": "Manali",
       "rating": 4.9,
-      "description": "High mountain pass"
+      "estimated_cost": 0,
+      "entry_fee": 0,
+      "category": "mountain_pass",
+      "description": "High mountain pass",
+      "best_for": [
+        "adventure",
+        "snow",
+        "photography",
+        "mountains"
+      ],
+      "tags": [
+        "mountain_pass",
+        "snow",
+        "adventure",
+        "high_altitude"
+      ],
+      "best_time": "morning",
+      "travel_tip": "Availability and access can depend on season, weather and local travel regulations."
     },
     {
+      "id": "manali_attraction_003",
+      "type": "attraction",
       "name": "Hadimba Devi Temple",
       "location": "Old Manali",
       "rating": 4.8,
-      "description": "Ancient wooden temple"
+      "estimated_cost": 0,
+      "entry_fee": 0,
+      "category": "temple",
+      "description": "Ancient wooden temple",
+      "best_for": [
+        "history",
+        "culture",
+        "families",
+        "photography"
+      ],
+      "tags": [
+        "temple",
+        "heritage",
+        "culture",
+        "old_manali"
+      ],
+      "best_time": "morning",
+      "travel_tip": "Combine with nearby Old Manali sightseeing."
     },
     {
+      "id": "manali_attraction_004",
+      "type": "attraction",
       "name": "Jogini Waterfall",
       "location": "Vashisht",
       "rating": 4.7,
-      "description": "Popular trekking waterfall"
+      "estimated_cost": 0,
+      "entry_fee": 0,
+      "category": "waterfall",
+      "description": "Popular trekking waterfall",
+      "best_for": [
+        "nature",
+        "trekking",
+        "adventure",
+        "photography"
+      ],
+      "tags": [
+        "waterfall",
+        "trek",
+        "nature",
+        "vashisht"
+      ],
+      "best_time": "morning",
+      "travel_tip": "Allow additional time for the walking and trekking section."
     },
     {
+      "id": "manali_attraction_005",
+      "type": "attraction",
       "name": "Old Manali",
       "location": "Manali",
       "rating": 4.8,
-      "description": "Cafes, shopping and nightlife"
+      "estimated_cost": 0,
+      "entry_fee": 0,
+      "category": "neighbourhood",
+      "description": "Cafes, shopping and nightlife",
+      "best_for": [
+        "foodies",
+        "couples",
+        "shopping",
+        "nightlife"
+      ],
+      "tags": [
+        "cafes",
+        "shopping",
+        "nightlife",
+        "culture"
+      ],
+      "nearby": [
+        "Cafe 1947",
+        "Hadimba Devi Temple"
+      ],
+      "best_time": "evening",
+      "travel_tip": "Works well as a relaxed evening activity after daytime sightseeing."
     }
-  ]
+  ],
+
+  "activities": [],
+
+  "travel_routes": [],
+
+  "sample_itineraries": []
 }

@@ -1,107 +1,471 @@
 {
   "city": "Rishikesh",
+  "state": "Uttarakhand",
+  "country": "India",
+  "region": "North India",
+  "currency": "INR",
+
+  "destination_info": {
+    "best_time_to_visit": "September to June",
+    "ideal_duration_days": 4,
+    "minimum_duration_days": 2,
+    "maximum_recommended_days": 6,
+    "general_tips": [
+      "Start sightseeing early to make the most of the day.",
+      "Keep extra time for adventure activities and river-based experiences.",
+      "Carry comfortable footwear for walking around the ghats and ashram areas.",
+      "Check weather and river conditions before planning outdoor activities.",
+      "Respect local customs when visiting temples and spiritual sites."
+    ]
+  },
+
+  "transport": {
+    "options": [
+      {
+        "type": "cab",
+        "name": "Private Cab",
+        "average_cost_per_day": 2200,
+        "best_for": [
+          "families",
+          "groups",
+          "comfortable_travel",
+          "sightseeing"
+        ]
+      },
+      {
+        "type": "auto",
+        "name": "Auto Rickshaw",
+        "average_cost_per_trip": 120,
+        "best_for": [
+          "short_distance",
+          "local_travel"
+        ]
+      },
+      {
+        "type": "bike",
+        "name": "Scooter / Bike",
+        "average_cost_per_day": 600,
+        "best_for": [
+          "solo_travellers",
+          "couples",
+          "flexible_travel"
+        ]
+      },
+      {
+        "type": "bus",
+        "name": "Local Bus",
+        "average_cost": 100,
+        "best_for": [
+          "budget_travel",
+          "solo_travellers"
+        ]
+      }
+    ]
+  },
 
   "hotels": [
     {
+      "id": "rishikesh_hotel_001",
+      "type": "hotel",
       "name": "Aloha on the Ganges",
       "location": "Rishikesh",
       "price": 9000,
+      "price_per_night": 9000,
       "rating": 4.7,
-      "description": "Riverfront resort"
+      "category": "premium",
+      "description": "Riverfront resort",
+      "best_for": [
+        "couples",
+        "families",
+        "relaxation",
+        "riverfront"
+      ],
+      "tags": [
+        "riverfront",
+        "resort",
+        "premium",
+        "nature"
+      ],
+      "travel_tip": "Good choice for travellers looking for a relaxed riverside stay."
     },
     {
+      "id": "rishikesh_hotel_002",
+      "type": "hotel",
       "name": "Taj Rishikesh Resort & Spa",
       "location": "Narendranagar",
       "price": 18000,
+      "price_per_night": 18000,
       "rating": 4.9,
-      "description": "Luxury Himalayan resort"
+      "category": "luxury",
+      "description": "Luxury Himalayan resort",
+      "best_for": [
+        "luxury",
+        "couples",
+        "honeymoon",
+        "relaxation"
+      ],
+      "tags": [
+        "luxury",
+        "himalayan",
+        "resort",
+        "spa"
+      ],
+      "travel_tip": "Best suited to premium travellers looking for a resort-focused experience."
     },
     {
+      "id": "rishikesh_hotel_003",
+      "type": "hotel",
       "name": "Ganga Kinare",
       "location": "Veerbhadra Road",
       "price": 8500,
+      "price_per_night": 8500,
       "rating": 4.6,
-      "description": "Riverside hotel"
+      "category": "premium",
+      "description": "Riverside hotel",
+      "best_for": [
+        "couples",
+        "families",
+        "relaxation",
+        "riverfront"
+      ],
+      "tags": [
+        "riverside",
+        "premium",
+        "family",
+        "relaxation"
+      ],
+      "travel_tip": "Suitable for travellers prioritising a riverside location."
     },
     {
+      "id": "rishikesh_hotel_004",
+      "type": "hotel",
       "name": "EllBee Ganga View",
       "location": "Haridwar Road",
       "price": 7000,
+      "price_per_night": 7000,
       "rating": 4.5,
-      "description": "Comfort hotel"
+      "category": "mid_range",
+      "description": "Comfort hotel",
+      "best_for": [
+        "families",
+        "couples",
+        "budget",
+        "comfortable_travel"
+      ],
+      "tags": [
+        "mid_range",
+        "comfortable",
+        "family",
+        "city"
+      ],
+      "travel_tip": "A practical choice for travellers balancing comfort and accommodation cost."
     },
     {
+      "id": "rishikesh_hotel_005",
+      "type": "hotel",
       "name": "Lemon Tree Premier",
       "location": "Tapovan",
       "price": 7500,
+      "price_per_night": 7500,
       "rating": 4.5,
-      "description": "Modern hotel"
+      "category": "mid_range",
+      "description": "Modern hotel",
+      "best_for": [
+        "families",
+        "couples",
+        "solo_travellers",
+        "comfortable_travel"
+      ],
+      "tags": [
+        "modern",
+        "tapovan",
+        "mid_range",
+        "comfortable"
+      ],
+      "travel_tip": "Useful for travellers who want to stay around the Tapovan area."
     }
   ],
 
   "restaurants": [
     {
+      "id": "rishikesh_restaurant_001",
+      "type": "restaurant",
       "name": "Chotiwala",
       "location": "Swarg Ashram",
       "rating": 4.6,
-      "description": "North Indian cuisine"
+      "price": 0,
+      "price_per_person": 0,
+      "category": "local_food",
+      "description": "North Indian cuisine",
+      "cuisine": [
+        "North Indian",
+        "Indian"
+      ],
+      "best_for": [
+        "families",
+        "budget",
+        "local_experience",
+        "groups"
+      ],
+      "tags": [
+        "north_indian",
+        "local",
+        "budget",
+        "swarg_ashram"
+      ],
+      "travel_tip": "Convenient for travellers exploring the Swarg Ashram area."
     },
     {
+      "id": "rishikesh_restaurant_002",
+      "type": "restaurant",
       "name": "Little Buddha Cafe",
       "location": "Laxman Jhula",
       "rating": 4.7,
-      "description": "Cafe with river view"
+      "price": 0,
+      "price_per_person": 0,
+      "category": "cafe",
+      "description": "Cafe with river view",
+      "cuisine": [
+        "Cafe",
+        "Continental",
+        "Indian"
+      ],
+      "best_for": [
+        "couples",
+        "solo_travellers",
+        "relaxation",
+        "foodies"
+      ],
+      "tags": [
+        "cafe",
+        "river_view",
+        "laxman_jhula",
+        "relaxation"
+      ],
+      "travel_tip": "Fits well into a relaxed Laxman Jhula and Tapovan itinerary."
     },
     {
+      "id": "rishikesh_restaurant_003",
+      "type": "restaurant",
       "name": "Bistro Nirvana",
       "location": "Tapovan",
       "rating": 4.6,
-      "description": "Italian & Continental"
+      "price": 0,
+      "price_per_person": 0,
+      "category": "cafe",
+      "description": "Italian & Continental",
+      "cuisine": [
+        "Italian",
+        "Continental"
+      ],
+      "best_for": [
+        "couples",
+        "foodies",
+        "solo_travellers",
+        "casual_dining"
+      ],
+      "tags": [
+        "italian",
+        "continental",
+        "tapovan",
+        "cafe"
+      ],
+      "travel_tip": "Good option for travellers wanting alternatives to traditional Indian cuisine."
     },
     {
+      "id": "rishikesh_restaurant_004",
+      "type": "restaurant",
       "name": "Ramana's Garden",
       "location": "Laxman Jhula",
       "rating": 4.6,
-      "description": "Organic cafe"
+      "price": 0,
+      "price_per_person": 0,
+      "category": "organic",
+      "description": "Organic cafe",
+      "cuisine": [
+        "Organic",
+        "Indian",
+        "Vegetarian"
+      ],
+      "best_for": [
+        "health_conscious",
+        "families",
+        "vegetarian",
+        "relaxation"
+      ],
+      "tags": [
+        "organic",
+        "vegetarian",
+        "healthy",
+        "laxman_jhula"
+      ],
+      "travel_tip": "Useful for travellers looking for a lighter food-focused stop."
     },
     {
+      "id": "rishikesh_restaurant_005",
+      "type": "restaurant",
       "name": "The Sitting Elephant",
       "location": "Tapovan",
       "rating": 4.7,
-      "description": "Rooftop restaurant"
+      "price": 0,
+      "price_per_person": 0,
+      "category": "rooftop",
+      "description": "Rooftop restaurant",
+      "cuisine": [
+        "Indian",
+        "Continental"
+      ],
+      "best_for": [
+        "couples",
+        "families",
+        "foodies",
+        "sunset"
+      ],
+      "tags": [
+        "rooftop",
+        "tapovan",
+        "view",
+        "food"
+      ],
+      "travel_tip": "A suitable evening dining option when staying around Tapovan."
     }
   ],
 
   "attractions": [
     {
+      "id": "rishikesh_attraction_001",
+      "type": "attraction",
       "name": "Laxman Jhula",
       "location": "Rishikesh",
       "rating": 4.8,
-      "description": "Suspension bridge"
+      "estimated_cost": 0,
+      "entry_fee": 0,
+      "category": "landmark",
+      "description": "Suspension bridge",
+      "best_for": [
+        "photography",
+        "culture",
+        "sightseeing",
+        "couples"
+      ],
+      "tags": [
+        "bridge",
+        "landmark",
+        "river",
+        "photography"
+      ],
+      "nearby": [
+        "Little Buddha Cafe",
+        "Ramana's Garden"
+      ],
+      "best_time": "morning",
+      "travel_tip": "Combine with nearby cafes and riverside areas."
     },
     {
+      "id": "rishikesh_attraction_002",
+      "type": "attraction",
       "name": "Ram Jhula",
       "location": "Rishikesh",
       "rating": 4.7,
-      "description": "Iconic bridge"
+      "estimated_cost": 0,
+      "entry_fee": 0,
+      "category": "landmark",
+      "description": "Iconic bridge",
+      "best_for": [
+        "photography",
+        "culture",
+        "sightseeing",
+        "families"
+      ],
+      "tags": [
+        "bridge",
+        "landmark",
+        "river",
+        "culture"
+      ],
+      "best_time": "morning",
+      "travel_tip": "Works well with Swarg Ashram and riverside sightseeing."
     },
     {
+      "id": "rishikesh_attraction_003",
+      "type": "attraction",
       "name": "Triveni Ghat",
       "location": "Rishikesh",
       "rating": 4.8,
-      "description": "Evening Ganga Aarti"
+      "estimated_cost": 0,
+      "entry_fee": 0,
+      "category": "spiritual",
+      "description": "Evening Ganga Aarti",
+      "best_for": [
+        "spirituality",
+        "culture",
+        "families",
+        "photography"
+      ],
+      "tags": [
+        "ganga_aarti",
+        "spiritual",
+        "ghat",
+        "culture"
+      ],
+      "best_time": "evening",
+      "travel_tip": "Plan this as an evening activity and verify the current ceremony timing."
     },
     {
+      "id": "rishikesh_attraction_004",
+      "type": "attraction",
       "name": "Neer Garh Waterfall",
       "location": "Rishikesh",
       "rating": 4.7,
-      "description": "Natural waterfall"
+      "estimated_cost": 0,
+      "entry_fee": 0,
+      "category": "waterfall",
+      "description": "Natural waterfall",
+      "best_for": [
+        "nature",
+        "trekking",
+        "adventure",
+        "photography"
+      ],
+      "tags": [
+        "waterfall",
+        "trek",
+        "nature",
+        "adventure"
+      ],
+      "best_time": "morning",
+      "travel_tip": "Allow additional time for walking and outdoor exploration."
     },
     {
+      "id": "rishikesh_attraction_005",
+      "type": "attraction",
       "name": "Beatles Ashram",
       "location": "Rishikesh",
       "rating": 4.7,
-      "description": "Historic meditation center"
+      "estimated_cost": 0,
+      "entry_fee": 0,
+      "category": "heritage",
+      "description": "Historic meditation center",
+      "best_for": [
+        "history",
+        "culture",
+        "photography",
+        "spirituality"
+      ],
+      "tags": [
+        "heritage",
+        "meditation",
+        "culture",
+        "photography"
+      ],
+      "best_time": "morning",
+      "travel_tip": "Combine with other spiritual and cultural attractions in the area."
     }
-  ]
+  ],
+
+  "activities": [],
+
+  "travel_routes": [],
+
+  "sample_itineraries": []
 }

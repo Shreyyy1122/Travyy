@@ -1,24 +1,472 @@
 {
-  "city":"Jaipur",
-  "hotels":[
-    {"name":"Rambagh Palace","location":"Jaipur","price":18000,"rating":4.9,"description":"Luxury heritage palace"},
-    {"name":"Fairmont Jaipur","location":"Kukas","price":15000,"rating":4.8,"description":"Luxury hotel"},
-    {"name":"Trident Jaipur","location":"Amber Road","price":9000,"rating":4.6,"description":"Lake view hotel"},
-    {"name":"Hilton Jaipur","location":"Civil Lines","price":8500,"rating":4.5,"description":"Business hotel"},
-    {"name":"Lemon Tree Premier","location":"MI Road","price":6500,"rating":4.4,"description":"Budget hotel"}
+  "city": "Jaipur",
+  "state": "Rajasthan",
+  "country": "India",
+  "region": "North India",
+  "currency": "INR",
+
+  "destination_info": {
+    "best_time_to_visit": "October to March",
+    "ideal_duration_days": 3,
+    "minimum_duration_days": 2,
+    "maximum_recommended_days": 5,
+    "general_tips": [
+      "Start outdoor sightseeing early.",
+      "Group nearby attractions together to reduce travel time.",
+      "Carry water and comfortable walking shoes.",
+      "Keep extra time for exploring local markets.",
+      "Check attraction timings before visiting."
+    ]
+  },
+
+  "transport": {
+    "options": [
+      {
+        "type": "cab",
+        "name": "Cab / App Cab",
+        "average_cost_per_trip": 250,
+        "best_for": [
+          "families",
+          "groups",
+          "comfortable_travel",
+          "multiple_attractions"
+        ]
+      },
+      {
+        "type": "auto",
+        "name": "Auto Rickshaw",
+        "average_cost_per_trip": 120,
+        "best_for": [
+          "short_distance",
+          "local_travel"
+        ]
+      },
+      {
+        "type": "bike",
+        "name": "Bike / Scooter",
+        "average_cost_per_day": 500,
+        "best_for": [
+          "solo_travellers",
+          "couples",
+          "flexible_travel"
+        ]
+      },
+      {
+        "type": "walk",
+        "name": "Walking",
+        "average_cost": 0,
+        "best_for": [
+          "Pink City",
+          "markets",
+          "nearby_attractions"
+        ]
+      }
+    ]
+  },
+
+  "hotels": [
+    {
+      "id": "jaipur_hotel_001",
+      "type": "hotel",
+      "name": "Rambagh Palace",
+      "location": "Jaipur",
+      "price": 18000,
+      "price_per_night": 18000,
+      "rating": 4.9,
+      "category": "luxury",
+      "description": "Luxury heritage palace",
+      "best_for": [
+        "luxury",
+        "couples",
+        "heritage",
+        "family"
+      ],
+      "tags": [
+        "luxury",
+        "heritage",
+        "palace",
+        "romantic"
+      ],
+      "travel_tip": "Best suited for travellers looking for a premium heritage experience."
+    },
+    {
+      "id": "jaipur_hotel_002",
+      "type": "hotel",
+      "name": "Fairmont Jaipur",
+      "location": "Kukas",
+      "price": 15000,
+      "price_per_night": 15000,
+      "rating": 4.8,
+      "category": "luxury",
+      "description": "Luxury hotel",
+      "best_for": [
+        "luxury",
+        "couples",
+        "families"
+      ],
+      "tags": [
+        "luxury",
+        "resort",
+        "couples",
+        "family"
+      ],
+      "travel_tip": "Suitable for travellers who prefer a premium stay away from the busiest central areas."
+    },
+    {
+      "id": "jaipur_hotel_003",
+      "type": "hotel",
+      "name": "Trident Jaipur",
+      "location": "Amber Road",
+      "price": 9000,
+      "price_per_night": 9000,
+      "rating": 4.6,
+      "category": "premium",
+      "description": "Lake view hotel",
+      "best_for": [
+        "couples",
+        "families",
+        "relaxation",
+        "comfortable_travel"
+      ],
+      "tags": [
+        "lake_view",
+        "premium",
+        "family",
+        "couples"
+      ],
+      "travel_tip": "A suitable option when the itinerary focuses on the Amber area."
+    },
+    {
+      "id": "jaipur_hotel_004",
+      "type": "hotel",
+      "name": "Hilton Jaipur",
+      "location": "Civil Lines",
+      "price": 8500,
+      "price_per_night": 8500,
+      "rating": 4.5,
+      "category": "mid_range",
+      "description": "Business hotel",
+      "best_for": [
+        "business",
+        "families",
+        "comfortable_travel"
+      ],
+      "tags": [
+        "business",
+        "mid_range",
+        "family",
+        "comfortable"
+      ],
+      "travel_tip": "Good fit for travellers wanting a comfortable branded stay."
+    },
+    {
+      "id": "jaipur_hotel_005",
+      "type": "hotel",
+      "name": "Lemon Tree Premier",
+      "location": "MI Road",
+      "price": 6500,
+      "price_per_night": 6500,
+      "rating": 4.4,
+      "category": "budget",
+      "description": "Budget hotel",
+      "best_for": [
+        "budget",
+        "solo_travellers",
+        "students",
+        "short_trips"
+      ],
+      "tags": [
+        "budget",
+        "value",
+        "city_centre"
+      ],
+      "travel_tip": "Useful for travellers prioritising sightseeing while keeping accommodation costs moderate."
+    }
   ],
-  "restaurants":[
-    {"name":"1135 AD","location":"Amber Fort","rating":4.8,"description":"Royal Rajasthani"},
-    {"name":"Laxmi Mishthan Bhandar","location":"Johari Bazaar","rating":4.7,"description":"Traditional sweets"},
-    {"name":"Spice Court","location":"Civil Lines","rating":4.7,"description":"Rajasthani cuisine"},
-    {"name":"Tapri Central","location":"C Scheme","rating":4.6,"description":"Cafe"},
-    {"name":"Bar Palladio","location":"Narain Niwas","rating":4.6,"description":"Italian"}
+
+  "restaurants": [
+    {
+      "id": "jaipur_restaurant_001",
+      "type": "restaurant",
+      "name": "1135 AD",
+      "location": "Amber Fort",
+      "rating": 4.8,
+      "price": 0,
+      "price_per_person": 0,
+      "category": "fine_dining",
+      "description": "Royal Rajasthani",
+      "cuisine": [
+        "Rajasthani",
+        "Indian"
+      ],
+      "best_for": [
+        "royal_experience",
+        "couples",
+        "foodies",
+        "heritage"
+      ],
+      "tags": [
+        "royal",
+        "rajasthani",
+        "fine_dining",
+        "heritage"
+      ],
+      "travel_tip": "Convenient choice when visiting Amber Fort."
+    },
+    {
+      "id": "jaipur_restaurant_002",
+      "type": "restaurant",
+      "name": "Laxmi Mishthan Bhandar",
+      "location": "Johari Bazaar",
+      "rating": 4.7,
+      "price": 0,
+      "price_per_person": 0,
+      "category": "local_food",
+      "description": "Traditional sweets",
+      "cuisine": [
+        "Rajasthani",
+        "Indian",
+        "Sweets"
+      ],
+      "best_for": [
+        "foodies",
+        "budget",
+        "local_experience",
+        "street_food"
+      ],
+      "tags": [
+        "sweets",
+        "local",
+        "rajasthani",
+        "budget"
+      ],
+      "travel_tip": "Pairs well with a Pink City and Johari Bazaar itinerary."
+    },
+    {
+      "id": "jaipur_restaurant_003",
+      "type": "restaurant",
+      "name": "Spice Court",
+      "location": "Civil Lines",
+      "rating": 4.7,
+      "price": 0,
+      "price_per_person": 0,
+      "category": "mid_range",
+      "description": "Rajasthani cuisine",
+      "cuisine": [
+        "Rajasthani",
+        "Indian"
+      ],
+      "best_for": [
+        "foodies",
+        "families",
+        "local_experience"
+      ],
+      "tags": [
+        "rajasthani",
+        "indian",
+        "family",
+        "food"
+      ],
+      "travel_tip": "Good option for travellers specifically interested in Rajasthani cuisine."
+    },
+    {
+      "id": "jaipur_restaurant_004",
+      "type": "restaurant",
+      "name": "Tapri Central",
+      "location": "C Scheme",
+      "rating": 4.6,
+      "price": 0,
+      "price_per_person": 0,
+      "category": "cafe",
+      "description": "Cafe",
+      "cuisine": [
+        "Cafe",
+        "Indian"
+      ],
+      "best_for": [
+        "solo_travellers",
+        "couples",
+        "students",
+        "casual_dining"
+      ],
+      "tags": [
+        "cafe",
+        "tea",
+        "casual",
+        "social"
+      ],
+      "travel_tip": "Useful for a relaxed cafe stop between sightseeing activities."
+    },
+    {
+      "id": "jaipur_restaurant_005",
+      "type": "restaurant",
+      "name": "Bar Palladio",
+      "location": "Narain Niwas",
+      "rating": 4.6,
+      "price": 0,
+      "price_per_person": 0,
+      "category": "premium",
+      "description": "Italian",
+      "cuisine": [
+        "Italian"
+      ],
+      "best_for": [
+        "couples",
+        "premium_dining",
+        "photography"
+      ],
+      "tags": [
+        "italian",
+        "premium",
+        "romantic",
+        "ambience"
+      ],
+      "travel_tip": "Best suited to travellers looking for an atmospheric premium dining experience."
+    }
   ],
-  "attractions":[
-    {"name":"Amber Fort","location":"Amer","rating":4.8,"description":"Historic fort"},
-    {"name":"Hawa Mahal","location":"Pink City","rating":4.8,"description":"Palace"},
-    {"name":"City Palace","location":"Jaipur","rating":4.7,"description":"Royal palace"},
-    {"name":"Jal Mahal","location":"Man Sagar Lake","rating":4.7,"description":"Lake palace"},
-    {"name":"Nahargarh Fort","location":"Aravalli Hills","rating":4.7,"description":"Hill fort"}
-  ]
+
+  "attractions": [
+    {
+      "id": "jaipur_attraction_001",
+      "type": "attraction",
+      "name": "Amber Fort",
+      "location": "Amer",
+      "rating": 4.8,
+      "estimated_cost": 0,
+      "entry_fee": 0,
+      "category": "fort",
+      "description": "Historic fort",
+      "best_for": [
+        "history",
+        "heritage",
+        "families",
+        "photography"
+      ],
+      "tags": [
+        "fort",
+        "heritage",
+        "history",
+        "architecture"
+      ],
+      "nearby": [
+        "1135 AD"
+      ],
+      "best_time": "morning",
+      "travel_tip": "Start early to make the most of the Amber area."
+    },
+    {
+      "id": "jaipur_attraction_002",
+      "type": "attraction",
+      "name": "Hawa Mahal",
+      "location": "Pink City",
+      "rating": 4.8,
+      "estimated_cost": 0,
+      "entry_fee": 0,
+      "category": "palace",
+      "description": "Palace",
+      "best_for": [
+        "history",
+        "photography",
+        "architecture",
+        "families"
+      ],
+      "tags": [
+        "palace",
+        "pink_city",
+        "architecture",
+        "photography"
+      ],
+      "nearby": [
+        "Johari Bazaar"
+      ],
+      "best_time": "morning",
+      "travel_tip": "Combine with nearby Pink City markets and heritage attractions."
+    },
+    {
+      "id": "jaipur_attraction_003",
+      "type": "attraction",
+      "name": "City Palace",
+      "location": "Jaipur",
+      "rating": 4.7,
+      "estimated_cost": 0,
+      "entry_fee": 0,
+      "category": "palace",
+      "description": "Royal palace",
+      "best_for": [
+        "history",
+        "heritage",
+        "architecture",
+        "photography"
+      ],
+      "tags": [
+        "palace",
+        "royal",
+        "heritage",
+        "architecture"
+      ],
+      "nearby": [
+        "Hawa Mahal",
+        "Pink City",
+        "Johari Bazaar"
+      ],
+      "best_time": "morning",
+      "travel_tip": "Combine with other central Jaipur heritage attractions."
+    },
+    {
+      "id": "jaipur_attraction_004",
+      "type": "attraction",
+      "name": "Jal Mahal",
+      "location": "Man Sagar Lake",
+      "rating": 4.7,
+      "estimated_cost": 0,
+      "entry_fee": 0,
+      "category": "lake_palace",
+      "description": "Lake palace",
+      "best_for": [
+        "photography",
+        "couples",
+        "sightseeing",
+        "relaxation"
+      ],
+      "tags": [
+        "lake",
+        "palace",
+        "photography",
+        "sunset"
+      ],
+      "best_time": "evening",
+      "travel_tip": "Works well as a scenic stop while travelling between central Jaipur and the Amber area."
+    },
+    {
+      "id": "jaipur_attraction_005",
+      "type": "attraction",
+      "name": "Nahargarh Fort",
+      "location": "Aravalli Hills",
+      "rating": 4.7,
+      "estimated_cost": 0,
+      "entry_fee": 0,
+      "category": "fort",
+      "description": "Hill fort",
+      "best_for": [
+        "photography",
+        "sunset",
+        "couples",
+        "history"
+      ],
+      "tags": [
+        "fort",
+        "hills",
+        "sunset",
+        "viewpoint"
+      ],
+      "best_time": "evening",
+      "travel_tip": "Best positioned later in the day when the itinerary allows time for the hill route."
+    }
+  ],
+
+  "activities": [],
+
+  "travel_routes": [],
+
+  "sample_itineraries": []
 }

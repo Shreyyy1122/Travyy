@@ -2,14 +2,11 @@ from app.rag.vector_store import collection
 
 
 # ============================================================
-# SAFE TYPE HELPERS
+# SAFE HELPERS
 # ============================================================
 
 def safe_string(value) -> str:
-    """
-    Safely convert a value into a lowercase string.
-    """
-
+    """Safely convert a value to lowercase string."""
     if value is None:
         return ""
 
@@ -17,10 +14,7 @@ def safe_string(value) -> str:
 
 
 def safe_number(value, default=0):
-    """
-    Safely convert a value into a number.
-    """
-
+    """Safely convert a value to float."""
     try:
         return float(value)
     except (TypeError, ValueError):
@@ -28,7 +22,417 @@ def safe_number(value, default=0):
 
 
 # ============================================================
-# SCORE ITEM
+# INTEREST ALIASES
+# ============================================================
+
+INTEREST_ALIASES = {
+    "beach": [
+        "beach",
+        "sea",
+        "coast",
+        "shore",
+        "waterfront",
+        "swimming",
+        "sunset",
+    ],
+
+    "beaches": [
+        "beach",
+        "sea",
+        "coast",
+        "shore",
+        "waterfront",
+        "swimming",
+        "sunset",
+    ],
+
+    "nature": [
+        "nature",
+        "waterfall",
+        "forest",
+        "wildlife",
+        "garden",
+        "lake",
+        "river",
+        "mountain",
+    ],
+
+    "adventure": [
+        "adventure",
+        "trek",
+        "trekking",
+        "hiking",
+        "rafting",
+        "water sports",
+        "scuba",
+        "paragliding",
+        "camping",
+    ],
+
+    "sightseeing": [
+        "sightseeing",
+        "attraction",
+        "tourist",
+        "landmark",
+        "fort",
+        "monument",
+        "heritage",
+        "museum",
+        "temple",
+        "church",
+    ],
+
+    "heritage": [
+        "heritage",
+        "historic",
+        "historical",
+        "fort",
+        "palace",
+        "monument",
+        "museum",
+        "architecture",
+    ],
+
+    "food": [
+        "food",
+        "restaurant",
+        "cuisine",
+        "dining",
+        "cafe",
+        "seafood",
+        "local food",
+    ],
+
+    "nightlife": [
+        "nightlife",
+        "club",
+        "party",
+        "bar",
+        "pub",
+        "music",
+    ],
+
+    "shopping": [
+        "shopping",
+        "market",
+        "bazaar",
+        "mall",
+        "handicraft",
+        "souvenir",
+    ],
+
+    "religious": [
+        "religious",
+        "temple",
+        "church",
+        "mosque",
+        "shrine",
+        "pilgrimage",
+    ],
+
+    "spiritual": [
+        "spiritual",
+        "temple",
+        "ashram",
+        "meditation",
+        "yoga",
+        "peaceful",
+    ],
+
+    "romantic": [
+        "romantic",
+        "couple",
+        "sunset",
+        "view",
+        "luxury",
+        "cafe",
+        "beach",
+        "resort",
+    ],
+}
+
+
+# ============================================================
+# INTEREST MATCHING
+# ============================================================
+
+def interest_match_score(item, interests=None):
+    """
+    Calculate how strongly a place matches
+    the user's requested interests.
+    """
+
+    if not interests:
+        return 0, 0
+
+    if isinstance(interests, str):
+        interests = [interests]
+
+    if not isinstance(interests, list):
+        return 0, 0
+
+    name = safe_string(item.get("name"))
+    category = safe_string(item.get("category"))
+    item_type = safe_string(item.get("type"))
+    tags = safe_string(item.get("tags"))
+    best_for = safe_string(item.get("best_for"))
+    item_interests = safe_string(item.get("interests"))
+    activities = safe_string(item.get("activities"))
+    description = safe_string(item.get("description"))
+
+    searchable = " ".join(
+        [
+            name,
+            category,
+            item_type,
+            tags,
+            best_for,
+            item_interests,
+            activities,
+            description,
+        ]
+    )
+
+    score = 0
+    matched_interests = 0
+
+    for interest in interests:
+
+        interest_text = safe_string(interest)
+
+        if not interest_text:
+            continue
+
+        # ----------------------------------------------------
+        # Exact structured metadata match
+        # ----------------------------------------------------
+
+        structured_fields = [
+            category,
+            tags,
+            best_for,
+            item_interests,
+            activities,
+        ]
+
+        exact_match = False
+
+        for field in structured_fields:
+
+            if not field:
+                continue
+
+            normalized_field = (
+                field
+                .replace(",", " ")
+                .replace("|", " ")
+                .replace("/", " ")
+            )
+
+            if interest_text in normalized_field:
+                exact_match = True
+                break
+
+        if exact_match:
+            score += 80
+            matched_interests += 1
+            continue
+
+        # ----------------------------------------------------
+        # Name match
+        # ----------------------------------------------------
+
+        if interest_text in name:
+            score += 70
+            matched_interests += 1
+            continue
+
+        # ----------------------------------------------------
+        # Alias match
+        # ----------------------------------------------------
+
+        aliases = INTEREST_ALIASES.get(
+            interest_text,
+            [],
+        )
+
+        alias_matches = 0
+
+        for alias in aliases:
+            if alias in searchable:
+                alias_matches += 1
+
+        if alias_matches > 0:
+
+            score += min(
+                45,
+                alias_matches * 10,
+            )
+
+            matched_interests += 1
+
+    # --------------------------------------------------------
+    # Multiple-interest bonus
+    # --------------------------------------------------------
+
+    if matched_interests >= 3:
+        score += 40
+
+    elif matched_interests >= 2:
+        score += 25
+
+    return score, matched_interests
+
+
+# ============================================================
+# TRAVELLER PROFILE MATCHING
+# ============================================================
+
+def traveller_profile_score(item, travellers=None):
+    """
+    Match places against traveller type.
+
+    Supported:
+    - family
+    - couple
+    - solo
+    """
+
+    if not isinstance(travellers, str):
+        return 0
+
+    traveller = safe_string(travellers)
+
+    searchable = " ".join(
+        [
+            safe_string(item.get("name")),
+            safe_string(item.get("description")),
+            safe_string(item.get("category")),
+            safe_string(item.get("tags")),
+            safe_string(item.get("best_for")),
+            safe_string(item.get("activities")),
+        ]
+    )
+
+    score = 0
+
+    # --------------------------------------------------------
+    # FAMILY
+    # --------------------------------------------------------
+
+    if traveller == "family":
+
+        keywords = [
+            "family",
+            "kids",
+            "children",
+            "park",
+            "beach",
+            "safe",
+            "resort",
+            "museum",
+            "sightseeing",
+        ]
+
+        for keyword in keywords:
+
+            if keyword in searchable:
+                score += 10
+
+    # --------------------------------------------------------
+    # COUPLE
+    # --------------------------------------------------------
+
+    elif traveller == "couple":
+
+        keywords = [
+            "romantic",
+            "sunset",
+            "luxury",
+            "view",
+            "cafe",
+            "beach",
+            "resort",
+        ]
+
+        for keyword in keywords:
+
+            if keyword in searchable:
+                score += 10
+
+    # --------------------------------------------------------
+    # SOLO
+    # --------------------------------------------------------
+
+    elif traveller == "solo":
+
+        keywords = [
+            "hostel",
+            "adventure",
+            "trek",
+            "backpacker",
+            "cafe",
+            "beach",
+            "market",
+        ]
+
+        for keyword in keywords:
+
+            if keyword in searchable:
+                score += 10
+
+    return score
+
+
+# ============================================================
+# BUILD RAG QUERY
+# ============================================================
+
+def build_interest_query(interests=None):
+    """
+    Expand user interests into semantic search terms.
+    """
+
+    if not interests:
+        return "", ""
+
+    if isinstance(interests, str):
+        interests = [interests]
+
+    if not isinstance(interests, list):
+        return "", ""
+
+    direct_terms = []
+    expanded_terms = []
+
+    for interest in interests:
+
+        interest_text = safe_string(interest)
+
+        if not interest_text:
+            continue
+
+        direct_terms.append(interest_text)
+
+        aliases = INTEREST_ALIASES.get(
+            interest_text,
+            [],
+        )
+
+        expanded_terms.extend(aliases)
+
+    expanded_terms = list(
+        dict.fromkeys(expanded_terms)
+    )
+
+    return (
+        " ".join(direct_terms),
+        " ".join(expanded_terms),
+    )
+
+
+# ============================================================
+# FINAL ITEM SCORE
 # ============================================================
 
 def score_item(
@@ -38,28 +442,47 @@ def score_item(
     semantic_distance=None,
 ):
     """
-    Score hotels, restaurants and attractions.
+    Final ranking score.
 
-    Combines:
-    - semantic relevance from ChromaDB
-    - rating
-    - interest matching
-    - traveller profile matching
+    User preferences are given more weight than
+    generic rating.
     """
 
     # --------------------------------------------------------
-    # BASE RATING SCORE
+    # Rating
     # --------------------------------------------------------
 
     rating = safe_number(
-        item.get("rating", 0),
+        item.get("rating"),
         default=0,
     )
 
-    score = rating * 10
+    score = rating * 5
 
     # --------------------------------------------------------
-    # SEMANTIC RELEVANCE
+    # User interests
+    # --------------------------------------------------------
+
+    interest_score, matched_interests = (
+        interest_match_score(
+            item,
+            interests,
+        )
+    )
+
+    score += interest_score
+
+    # --------------------------------------------------------
+    # Traveller type
+    # --------------------------------------------------------
+
+    score += traveller_profile_score(
+        item,
+        travellers,
+    )
+
+    # --------------------------------------------------------
+    # Semantic similarity
     # --------------------------------------------------------
 
     if semantic_distance is not None:
@@ -69,138 +492,53 @@ def score_item(
             default=1,
         )
 
-        # Chroma distance is better when it is smaller.
-        # Convert it into a relevance score.
         semantic_score = max(
             0,
-            (1 - distance) * 100
+            (1 - distance) * 35,
         )
 
         score += semantic_score
 
     # --------------------------------------------------------
-    # BUILD SEARCHABLE DESCRIPTION
+    # Multiple preference bonus
     # --------------------------------------------------------
 
-    description_parts = [
-        safe_string(item.get("description")),
-        safe_string(item.get("category")),
-        safe_string(item.get("name")),
-        safe_string(item.get("location")),
-        safe_string(item.get("cuisine")),
-    ]
-
-    description = " ".join(description_parts)
-
-    # ========================================================
-    # INTEREST MATCHING
-    # ========================================================
-
-    if interests:
-
-        if isinstance(interests, str):
-            interests = [interests]
-
-        if isinstance(interests, list):
-
-            for interest in interests:
-
-                interest_text = safe_string(
-                    interest
-                )
-
-                if (
-                    interest_text
-                    and interest_text in description
-                ):
-                    score += 30
-
-    # ========================================================
-    # TRAVELLER PROFILE MATCHING
-    # ========================================================
-
-    if isinstance(travellers, str):
-
-        traveller = safe_string(
-            travellers
-        )
-
-        # ----------------------------------------------------
-        # FAMILY
-        # ----------------------------------------------------
-
-        if traveller == "family":
-
-            for word in [
-                "family",
-                "kids",
-                "park",
-                "beach",
-                "safe",
-                "resort",
-            ]:
-
-                if word in description:
-                    score += 10
-
-        # ----------------------------------------------------
-        # COUPLE
-        # ----------------------------------------------------
-
-        elif traveller == "couple":
-
-            for word in [
-                "romantic",
-                "sunset",
-                "luxury",
-                "view",
-                "cafe",
-            ]:
-
-                if word in description:
-                    score += 10
-
-        # ----------------------------------------------------
-        # SOLO
-        # ----------------------------------------------------
-
-        elif traveller == "solo":
-
-            for word in [
-                "hostel",
-                "adventure",
-                "trek",
-                "backpacker",
-                "cafe",
-            ]:
-
-                if word in description:
-                    score += 10
-
-    # ========================================================
-    # NUMERIC TRAVELLER COUNT
-    # ========================================================
-
-    elif isinstance(
-        travellers,
-        (int, float),
-    ):
-
-        traveller_count = int(
-            safe_number(
-                travellers,
-                default=1,
-            )
-        )
-
-        # Reserved for future group-size-aware scoring.
-        _ = traveller_count
+    if matched_interests >= 2:
+        score += 15
 
     return score
 
 
 # ============================================================
-# SEARCH DESTINATION
+# RELEVANCE FILTER
+# ============================================================
+
+def filter_relevant_items(
+    items,
+    minimum_score,
+):
+    """
+    Remove weak results before the planner
+    receives them.
+    """
+
+    filtered = []
+
+    for item in items:
+
+        score = safe_number(
+            item.get("score"),
+            default=0,
+        )
+
+        if score >= minimum_score:
+            filtered.append(item)
+
+    return filtered
+
+
+# ============================================================
+# MAIN RAG SEARCH
 # ============================================================
 
 def search_destination(
@@ -209,9 +547,19 @@ def search_destination(
     travellers=None,
     budget=None,
 ):
+    """
+    Search ChromaDB for a destination and
+    rerank the results according to:
+
+    1. User interests
+    2. Traveller profile
+    3. Semantic relevance
+    4. Rating
+    5. Budget
+    """
 
     # ========================================================
-    # NORMALIZE DESTINATION
+    # NORMALIZE INPUT
     # ========================================================
 
     destination = safe_string(
@@ -226,26 +574,53 @@ def search_destination(
             "attractions": [],
         }
 
-    # ========================================================
-    # NORMALIZE BUDGET
-    # ========================================================
-
     budget_value = safe_number(
         budget,
         default=0,
     )
 
     # ========================================================
-    # QUERY CHROMADB
+    # BUILD INTEREST QUERY
+    # ========================================================
+
+    direct_interests, expanded_interests = (
+        build_interest_query(
+            interests
+        )
+    )
+
+    # ========================================================
+    # RAG QUERY
+    # ========================================================
+
+    query_text = f"""
+    {destination}
+
+    User interests:
+    {direct_interests}
+
+    Related travel concepts:
+    {expanded_interests}
+
+    travel attractions hotels restaurants
+    tourism sightseeing accommodation food
+    """
+
+    print("\n" + "=" * 80)
+    print("RAG QUERY")
+    print("=" * 80)
+
+    print(query_text)
+
+    print("=" * 80)
+
+    # ========================================================
+    # CHROMADB SEARCH
     # ========================================================
 
     results = collection.query(
         query_texts=[
-            f"""
-            {destination}
-            travel attractions hotels restaurants
-            tourism sightseeing accommodation food
-            """
+            query_text
         ],
         n_results=200,
         include=[
@@ -256,29 +631,7 @@ def search_destination(
     )
 
     # ========================================================
-    # OUTPUT LISTS
-    # ========================================================
-
-    hotels = []
-    restaurants = []
-    attractions = []
-
-    # ========================================================
-    # DUPLICATE TRACKING
-    # ========================================================
-
-    seen = set()
-
-    # ========================================================
-    # DEBUG
-    # ========================================================
-
-    print("\n" + "=" * 80)
-    print("RAW CHROMADB RESULTS")
-    print("=" * 80)
-
-    # ========================================================
-    # DEFENSIVE RESULT EXTRACTION
+    # EXTRACT RESULTS
     # ========================================================
 
     metadata_groups = results.get(
@@ -303,73 +656,90 @@ def search_destination(
             "attractions": [],
         }
 
-    metadata_list = metadata_groups[0] or []
+    metadata_list = (
+        metadata_groups[0]
+        or []
+    )
 
     distance_list = []
 
     if distance_groups:
-        distance_list = distance_groups[0] or []
+
+        distance_list = (
+            distance_groups[0]
+            or []
+        )
+
+    print("\n" + "=" * 80)
+    print("RAW CHROMADB RESULTS")
+    print("=" * 80)
 
     print(
-        f"Returned Documents : {len(metadata_list)}"
+        "Returned Documents :",
+        len(metadata_list),
     )
 
     # ========================================================
-    # PROCESS RESULTS
+    # RESULT COLLECTIONS
+    # ========================================================
+
+    hotels = []
+    restaurants = []
+    attractions = []
+
+    seen = set()
+
+    # ========================================================
+    # PROCESS EACH RESULT
     # ========================================================
 
     for index, metadata in enumerate(
         metadata_list
     ):
 
-        # ----------------------------------------------------
-        # SKIP INVALID METADATA
-        # ----------------------------------------------------
-
         if not metadata:
             continue
 
         # ----------------------------------------------------
-        # GET SEMANTIC DISTANCE
+        # Distance
         # ----------------------------------------------------
 
         semantic_distance = None
 
         if index < len(distance_list):
 
-            semantic_distance = distance_list[index]
+            semantic_distance = (
+                distance_list[index]
+            )
 
         # ----------------------------------------------------
-        # CONVERT METADATA SAFELY
+        # Copy metadata
         # ----------------------------------------------------
 
         item = dict(metadata)
 
-        # ====================================================
-        # NORMALIZE CITY
-        # ====================================================
+        # ----------------------------------------------------
+        # Destination filter
+        # ----------------------------------------------------
 
         city = safe_string(
             item.get("city")
         )
 
-        # Only use places belonging to
-        # the requested destination.
-
         if city != destination:
             continue
 
-        # ====================================================
-        # NORMALIZE ITEM TYPE
-        # ====================================================
+        # ----------------------------------------------------
+        # Type
+        # ----------------------------------------------------
 
         item_type = safe_string(
             item.get("type")
         )
 
-        # ====================================================
-        # NORMALIZE NAME
-        # ====================================================
+        # ----------------------------------------------------
+        # Name
+        # ----------------------------------------------------
 
         item_name = safe_string(
             item.get("name")
@@ -378,9 +748,9 @@ def search_destination(
         if not item_type or not item_name:
             continue
 
-        # ====================================================
-        # DUPLICATE KEY
-        # ====================================================
+        # ----------------------------------------------------
+        # Duplicate protection
+        # ----------------------------------------------------
 
         key = (
             item_type,
@@ -392,14 +762,18 @@ def search_destination(
 
         seen.add(key)
 
-        # ====================================================
-        # NORMALIZE NUMERIC FIELDS
-        # ====================================================
+        # ----------------------------------------------------
+        # Normalize rating
+        # ----------------------------------------------------
 
         item["rating"] = safe_number(
             item.get("rating"),
             default=0,
         )
+
+        # ----------------------------------------------------
+        # Normalize price
+        # ----------------------------------------------------
 
         if item.get("price") is not None:
 
@@ -410,9 +784,9 @@ def search_destination(
                 )
             )
 
-        # ====================================================
-        # STORE SEMANTIC DISTANCE
-        # ====================================================
+        # ----------------------------------------------------
+        # Semantic distance
+        # ----------------------------------------------------
 
         if semantic_distance is not None:
 
@@ -420,9 +794,9 @@ def search_destination(
                 semantic_distance
             )
 
-        # ====================================================
-        # SCORE ITEM
-        # ====================================================
+        # ----------------------------------------------------
+        # Final RAG score
+        # ----------------------------------------------------
 
         item["score"] = score_item(
             item=item,
@@ -442,31 +816,23 @@ def search_destination(
                 default=999999,
             )
 
-            # ------------------------------------------------
+            # -----------------------------------------------
             # Budget filtering
-            # ------------------------------------------------
+            # -----------------------------------------------
 
             if budget_value > 0:
 
-                # Low budget trip
-
+                # Low total budget
                 if budget_value <= 15000:
 
                     if hotel_price > 5000:
                         continue
 
-                # Medium budget trip
-
+                # Medium total budget
                 elif budget_value <= 40000:
 
                     if hotel_price > 15000:
                         continue
-
-                # High budget trips
-                # are not restricted here.
-                #
-                # The planner will make
-                # the final hotel decision.
 
             hotels.append(item)
 
@@ -487,7 +853,26 @@ def search_destination(
             attractions.append(item)
 
     # ========================================================
-    # SORT RESULTS
+    # RELEVANCE FILTERING
+    # ========================================================
+
+    hotels = filter_relevant_items(
+        hotels,
+        minimum_score=25,
+    )
+
+    restaurants = filter_relevant_items(
+        restaurants,
+        minimum_score=25,
+    )
+
+    attractions = filter_relevant_items(
+        attractions,
+        minimum_score=40,
+    )
+
+    # ========================================================
+    # SORT HOTELS
     # ========================================================
 
     hotels.sort(
@@ -504,6 +889,10 @@ def search_destination(
         reverse=True,
     )
 
+    # ========================================================
+    # SORT RESTAURANTS
+    # ========================================================
+
     restaurants.sort(
         key=lambda x: (
             safe_number(
@@ -517,6 +906,10 @@ def search_destination(
         ),
         reverse=True,
     )
+
+    # ========================================================
+    # SORT ATTRACTIONS
+    # ========================================================
 
     attractions.sort(
         key=lambda x: (
@@ -533,11 +926,11 @@ def search_destination(
     )
 
     # ========================================================
-    # DEBUG RESULTS
+    # DEBUG OUTPUT
     # ========================================================
 
     print("\n" + "=" * 80)
-    print("FILTERED RESULTS")
+    print("FILTERED + RELEVANCE-RANKED RESULTS")
     print("=" * 80)
 
     print(
@@ -557,6 +950,10 @@ def search_destination(
 
     print("=" * 80)
 
+    # ========================================================
+    # TOP HOTEL
+    # ========================================================
+
     if hotels:
 
         print("\nTop Hotel:")
@@ -564,10 +961,22 @@ def search_destination(
         print(
             hotels[0].get("name"),
             "| score:",
-            hotels[0].get("score"),
+            round(
+                safe_number(
+                    hotels[0].get("score"),
+                    0,
+                ),
+                2,
+            ),
             "| distance:",
-            hotels[0].get("semantic_distance"),
+            hotels[0].get(
+                "semantic_distance"
+            ),
         )
+
+    # ========================================================
+    # TOP RESTAURANT
+    # ========================================================
 
     if restaurants:
 
@@ -576,10 +985,22 @@ def search_destination(
         print(
             restaurants[0].get("name"),
             "| score:",
-            restaurants[0].get("score"),
+            round(
+                safe_number(
+                    restaurants[0].get("score"),
+                    0,
+                ),
+                2,
+            ),
             "| distance:",
-            restaurants[0].get("semantic_distance"),
+            restaurants[0].get(
+                "semantic_distance"
+            ),
         )
+
+    # ========================================================
+    # TOP ATTRACTION
+    # ========================================================
 
     if attractions:
 
@@ -588,13 +1009,21 @@ def search_destination(
         print(
             attractions[0].get("name"),
             "| score:",
-            attractions[0].get("score"),
+            round(
+                safe_number(
+                    attractions[0].get("score"),
+                    0,
+                ),
+                2,
+            ),
             "| distance:",
-            attractions[0].get("semantic_distance"),
+            attractions[0].get(
+                "semantic_distance"
+            ),
         )
 
     # ========================================================
-    # RETURN RAG RESULTS
+    # FINAL RESULT
     # ========================================================
 
     return {

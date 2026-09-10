@@ -1,107 +1,486 @@
 {
   "city": "Mumbai",
+  "state": "Maharashtra",
+  "country": "India",
+  "region": "West India",
+  "currency": "INR",
+
+  "destination_info": {
+    "best_time_to_visit": "October to February",
+    "ideal_duration_days": 4,
+    "minimum_duration_days": 2,
+    "maximum_recommended_days": 6,
+    "general_tips": [
+      "Use local trains and metro services where convenient to avoid road traffic.",
+      "Group South Mumbai attractions together to reduce travel time.",
+      "Keep additional time for Mumbai traffic during peak hours.",
+      "Carry comfortable footwear for walking around heritage and market areas.",
+      "Plan beach visits around suitable weather and daylight hours."
+    ]
+  },
+
+  "transport": {
+    "options": [
+      {
+        "type": "train",
+        "name": "Mumbai Local Train",
+        "average_cost": 30,
+        "best_for": [
+          "budget_travel",
+          "solo_travellers",
+          "city_travel",
+          "avoiding_traffic"
+        ]
+      },
+      {
+        "type": "metro",
+        "name": "Mumbai Metro",
+        "average_cost": 40,
+        "best_for": [
+          "city_travel",
+          "avoiding_traffic",
+          "solo_travellers"
+        ]
+      },
+      {
+        "type": "cab",
+        "name": "Cab / App Cab",
+        "average_cost_per_trip": 300,
+        "best_for": [
+          "families",
+          "groups",
+          "comfortable_travel"
+        ]
+      },
+      {
+        "type": "auto",
+        "name": "Auto Rickshaw",
+        "average_cost_per_trip": 150,
+        "best_for": [
+          "short_distance",
+          "local_travel"
+        ]
+      },
+      {
+        "type": "bus",
+        "name": "BEST Bus",
+        "average_cost": 30,
+        "best_for": [
+          "budget_travel",
+          "local_travel"
+        ]
+      }
+    ]
+  },
 
   "hotels": [
     {
+      "id": "mumbai_hotel_001",
+      "type": "hotel",
       "name": "The Taj Mahal Palace",
       "location": "Colaba",
       "price": 17000,
+      "price_per_night": 17000,
       "rating": 4.9,
-      "description": "Luxury heritage hotel"
+      "category": "luxury",
+      "description": "Luxury heritage hotel",
+      "best_for": [
+        "luxury",
+        "couples",
+        "families",
+        "heritage"
+      ],
+      "tags": [
+        "luxury",
+        "heritage",
+        "colaba",
+        "sea_view"
+      ],
+      "travel_tip": "Excellent fit for a premium South Mumbai itinerary."
     },
     {
+      "id": "mumbai_hotel_002",
+      "type": "hotel",
       "name": "Trident Nariman Point",
       "location": "Nariman Point",
       "price": 15000,
+      "price_per_night": 15000,
       "rating": 4.8,
-      "description": "Luxury sea-facing hotel"
+      "category": "luxury",
+      "description": "Luxury sea-facing hotel",
+      "best_for": [
+        "luxury",
+        "business",
+        "couples",
+        "families"
+      ],
+      "tags": [
+        "luxury",
+        "sea_facing",
+        "nariman_point",
+        "business"
+      ],
+      "travel_tip": "Convenient for Marine Drive and central South Mumbai sightseeing."
     },
     {
+      "id": "mumbai_hotel_003",
+      "type": "hotel",
       "name": "JW Marriott Juhu",
       "location": "Juhu",
       "price": 16000,
+      "price_per_night": 16000,
       "rating": 4.8,
-      "description": "Luxury beach hotel"
+      "category": "luxury",
+      "description": "Luxury beach hotel",
+      "best_for": [
+        "luxury",
+        "couples",
+        "families",
+        "beach"
+      ],
+      "tags": [
+        "luxury",
+        "juhu",
+        "beach",
+        "resort"
+      ],
+      "travel_tip": "Better suited to itineraries focused on western Mumbai."
     },
     {
+      "id": "mumbai_hotel_004",
+      "type": "hotel",
       "name": "ITC Maratha",
       "location": "Andheri",
       "price": 12000,
+      "price_per_night": 12000,
       "rating": 4.7,
-      "description": "Luxury business hotel"
+      "category": "luxury",
+      "description": "Luxury business hotel",
+      "best_for": [
+        "business",
+        "families",
+        "luxury",
+        "comfortable_travel"
+      ],
+      "tags": [
+        "business",
+        "luxury",
+        "andheri",
+        "airport"
+      ],
+      "travel_tip": "Useful for travellers who need convenient access to the airport and western suburbs."
     },
     {
+      "id": "mumbai_hotel_005",
+      "type": "hotel",
       "name": "Sofitel Mumbai BKC",
       "location": "BKC",
       "price": 11000,
+      "price_per_night": 11000,
       "rating": 4.7,
-      "description": "Premium city hotel"
+      "category": "premium",
+      "description": "Premium city hotel",
+      "best_for": [
+        "business",
+        "families",
+        "couples",
+        "comfortable_travel"
+      ],
+      "tags": [
+        "premium",
+        "bkc",
+        "business",
+        "city"
+      ],
+      "travel_tip": "A practical premium option for travellers staying around BKC."
     }
   ],
 
   "restaurants": [
     {
+      "id": "mumbai_restaurant_001",
+      "type": "restaurant",
       "name": "Leopold Cafe",
       "location": "Colaba",
       "rating": 4.6,
-      "description": "Historic cafe"
+      "price": 0,
+      "price_per_person": 0,
+      "category": "cafe",
+      "description": "Historic cafe",
+      "cuisine": [
+        "Indian",
+        "Continental",
+        "Cafe"
+      ],
+      "best_for": [
+        "solo_travellers",
+        "couples",
+        "tourists",
+        "casual_dining"
+      ],
+      "tags": [
+        "historic",
+        "cafe",
+        "colaba",
+        "casual"
+      ],
+      "travel_tip": "Convenient to combine with a Colaba and Gateway of India itinerary."
     },
     {
+      "id": "mumbai_restaurant_002",
+      "type": "restaurant",
       "name": "Trishna",
       "location": "Fort",
       "rating": 4.8,
-      "description": "Seafood restaurant"
+      "price": 0,
+      "price_per_person": 0,
+      "category": "seafood",
+      "description": "Seafood restaurant",
+      "cuisine": [
+        "Seafood",
+        "Indian"
+      ],
+      "best_for": [
+        "foodies",
+        "seafood",
+        "couples",
+        "premium_dining"
+      ],
+      "tags": [
+        "seafood",
+        "fort",
+        "indian",
+        "food"
+      ],
+      "travel_tip": "Strong fit for food-focused South Mumbai itineraries."
     },
     {
+      "id": "mumbai_restaurant_003",
+      "type": "restaurant",
       "name": "Britannia & Co.",
       "location": "Ballard Estate",
       "rating": 4.7,
-      "description": "Parsi cuisine"
+      "price": 0,
+      "price_per_person": 0,
+      "category": "local_food",
+      "description": "Parsi cuisine",
+      "cuisine": [
+        "Parsi",
+        "Indian"
+      ],
+      "best_for": [
+        "foodies",
+        "heritage",
+        "local_experience",
+        "history"
+      ],
+      "tags": [
+        "parsi",
+        "heritage",
+        "local",
+        "ballard_estate"
+      ],
+      "travel_tip": "Works well with a heritage-focused Fort and Ballard Estate route."
     },
     {
+      "id": "mumbai_restaurant_004",
+      "type": "restaurant",
       "name": "Pizza By The Bay",
       "location": "Marine Drive",
       "rating": 4.6,
-      "description": "Italian"
+      "price": 0,
+      "price_per_person": 0,
+      "category": "casual_dining",
+      "description": "Italian",
+      "cuisine": [
+        "Italian",
+        "Continental"
+      ],
+      "best_for": [
+        "couples",
+        "families",
+        "casual_dining",
+        "sea_view"
+      ],
+      "tags": [
+        "italian",
+        "marine_drive",
+        "casual",
+        "sea_view"
+      ],
+      "travel_tip": "Convenient for combining dining with a Marine Drive evening."
     },
     {
+      "id": "mumbai_restaurant_005",
+      "type": "restaurant",
       "name": "Bastian",
       "location": "Bandra",
       "rating": 4.7,
-      "description": "Modern seafood"
+      "price": 0,
+      "price_per_person": 0,
+      "category": "premium",
+      "description": "Modern seafood",
+      "cuisine": [
+        "Seafood",
+        "Modern"
+      ],
+      "best_for": [
+        "foodies",
+        "couples",
+        "premium_dining",
+        "groups"
+      ],
+      "tags": [
+        "seafood",
+        "modern",
+        "premium",
+        "bandra"
+      ],
+      "travel_tip": "Best included in a Bandra and western Mumbai itinerary."
     }
   ],
 
   "attractions": [
     {
+      "id": "mumbai_attraction_001",
+      "type": "attraction",
       "name": "Gateway of India",
       "location": "Colaba",
       "rating": 4.8,
-      "description": "Historic monument"
+      "estimated_cost": 0,
+      "entry_fee": 0,
+      "category": "monument",
+      "description": "Historic monument",
+      "best_for": [
+        "history",
+        "photography",
+        "families",
+        "heritage"
+      ],
+      "tags": [
+        "monument",
+        "heritage",
+        "colaba",
+        "photography"
+      ],
+      "nearby": [
+        "The Taj Mahal Palace",
+        "Leopold Cafe"
+      ],
+      "best_time": "morning",
+      "travel_tip": "Combine with nearby Colaba sightseeing for an efficient route."
     },
     {
+      "id": "mumbai_attraction_002",
+      "type": "attraction",
       "name": "Marine Drive",
       "location": "South Mumbai",
       "rating": 4.9,
-      "description": "Sea promenade"
+      "estimated_cost": 0,
+      "entry_fee": 0,
+      "category": "promenade",
+      "description": "Sea promenade",
+      "best_for": [
+        "couples",
+        "photography",
+        "relaxation",
+        "families"
+      ],
+      "tags": [
+        "sea",
+        "promenade",
+        "sunset",
+        "photography"
+      ],
+      "nearby": [
+        "Pizza By The Bay"
+      ],
+      "best_time": "evening",
+      "travel_tip": "Ideal as an evening stop after daytime South Mumbai sightseeing."
     },
     {
+      "id": "mumbai_attraction_003",
+      "type": "attraction",
       "name": "Elephanta Caves",
       "location": "Elephanta Island",
       "rating": 4.7,
-      "description": "UNESCO heritage site"
+      "estimated_cost": 0,
+      "entry_fee": 0,
+      "category": "heritage",
+      "description": "UNESCO heritage site",
+      "best_for": [
+        "history",
+        "heritage",
+        "culture",
+        "photography"
+      ],
+      "tags": [
+        "unesco",
+        "caves",
+        "heritage",
+        "island"
+      ],
+      "best_time": "morning",
+      "travel_tip": "Allocate a substantial part of the day because the attraction requires travel beyond central Mumbai."
     },
     {
+      "id": "mumbai_attraction_004",
+      "type": "attraction",
       "name": "Juhu Beach",
       "location": "Juhu",
       "rating": 4.6,
-      "description": "Popular beach"
+      "estimated_cost": 0,
+      "entry_fee": 0,
+      "category": "beach",
+      "description": "Popular beach",
+      "best_for": [
+        "families",
+        "couples",
+        "relaxation",
+        "photography"
+      ],
+      "tags": [
+        "beach",
+        "juhu",
+        "sunset",
+        "relaxation"
+      ],
+      "nearby": [
+        "JW Marriott Juhu"
+      ],
+      "best_time": "evening",
+      "travel_tip": "Works naturally with a western Mumbai itinerary."
     },
     {
+      "id": "mumbai_attraction_005",
+      "type": "attraction",
       "name": "Siddhivinayak Temple",
       "location": "Prabhadevi",
       "rating": 4.8,
-      "description": "Famous temple"
+      "estimated_cost": 0,
+      "entry_fee": 0,
+      "category": "temple",
+      "description": "Famous temple",
+      "best_for": [
+        "spirituality",
+        "culture",
+        "families",
+        "sightseeing"
+      ],
+      "tags": [
+        "temple",
+        "spiritual",
+        "prabhadevi",
+        "culture"
+      ],
+      "best_time": "morning",
+      "travel_tip": "Check current temple timings and visitor procedures before planning a visit."
     }
-  ]
+  ],
+
+  "activities": [],
+
+  "travel_routes": [],
+
+  "sample_itineraries": []
 }

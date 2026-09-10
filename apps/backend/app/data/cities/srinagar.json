@@ -1,0 +1,475 @@
+{
+  "city": "Srinagar",
+  "state": "Jammu and Kashmir",
+  "country": "India",
+  "region": "North India",
+  "currency": "INR",
+
+  "destination_info": {
+    "best_time_to_visit": "April to October",
+    "ideal_duration_days": 4,
+    "minimum_duration_days": 2,
+    "maximum_recommended_days": 7,
+    "general_tips": [
+      "Plan Dal Lake and Mughal Garden sightseeing together.",
+      "Carry warm clothing during cooler months.",
+      "Keep extra time for traffic and weather conditions.",
+      "A Shikara ride is a popular way to experience Dal Lake.",
+      "Check local weather and road conditions before planning excursions outside Srinagar."
+    ]
+  },
+
+  "transport": {
+    "options": [
+      {
+        "type": "cab",
+        "name": "Private Cab",
+        "average_cost_per_day": 2500,
+        "best_for": [
+          "families",
+          "groups",
+          "comfortable_travel",
+          "sightseeing"
+        ]
+      },
+      {
+        "type": "auto",
+        "name": "Auto Rickshaw",
+        "average_cost_per_trip": 150,
+        "best_for": [
+          "short_distance",
+          "budget_travel",
+          "local_travel"
+        ]
+      },
+      {
+        "type": "bike",
+        "name": "Scooter / Bike",
+        "average_cost_per_day": 700,
+        "best_for": [
+          "solo_travellers",
+          "couples",
+          "flexible_travel"
+        ]
+      },
+      {
+        "type": "shikara",
+        "name": "Shikara",
+        "average_cost_per_trip": 800,
+        "best_for": [
+          "couples",
+          "families",
+          "photography",
+          "relaxation"
+        ]
+      }
+    ]
+  },
+
+  "hotels": [
+    {
+      "id": "srinagar_hotel_001",
+      "type": "hotel",
+      "name": "The Lalit Grand Palace Srinagar",
+      "location": "Gupkar Road",
+      "price": 14000,
+      "price_per_night": 14000,
+      "rating": 4.7,
+      "category": "luxury",
+      "description": "Luxury heritage hotel surrounded by landscaped gardens",
+      "best_for": [
+        "luxury",
+        "couples",
+        "families",
+        "heritage"
+      ],
+      "tags": [
+        "luxury",
+        "heritage",
+        "gupkar",
+        "gardens"
+      ],
+      "travel_tip": "Good choice for travellers seeking a premium heritage experience."
+    },
+    {
+      "id": "srinagar_hotel_002",
+      "type": "hotel",
+      "name": "Vivanta Dal View",
+      "location": "Kralsangri",
+      "price": 13000,
+      "price_per_night": 13000,
+      "rating": 4.7,
+      "category": "luxury",
+      "description": "Premium hotel overlooking Dal Lake and surrounding mountains",
+      "best_for": [
+        "luxury",
+        "couples",
+        "honeymoon",
+        "photography"
+      ],
+      "tags": [
+        "luxury",
+        "dal_lake",
+        "mountain_view",
+        "romantic"
+      ],
+      "travel_tip": "Particularly suitable for scenic and romantic itineraries."
+    },
+    {
+      "id": "srinagar_hotel_003",
+      "type": "hotel",
+      "name": "Four Points by Sheraton Srinagar",
+      "location": "Sonwar Bagh",
+      "price": 8500,
+      "price_per_night": 8500,
+      "rating": 4.5,
+      "category": "premium",
+      "description": "Modern premium hotel suitable for leisure and business travellers",
+      "best_for": [
+        "families",
+        "couples",
+        "business",
+        "comfortable_travel"
+      ],
+      "tags": [
+        "premium",
+        "modern",
+        "sonwar",
+        "family"
+      ],
+      "travel_tip": "Useful for travellers wanting modern facilities and comfortable accommodation."
+    },
+    {
+      "id": "srinagar_hotel_004",
+      "type": "hotel",
+      "name": "Hotel Broadway",
+      "location": "Residency Road",
+      "price": 6000,
+      "price_per_night": 6000,
+      "rating": 4.2,
+      "category": "mid_range",
+      "description": "Comfortable city hotel suitable for sightseeing trips",
+      "best_for": [
+        "families",
+        "budget",
+        "solo_travellers",
+        "comfortable_travel"
+      ],
+      "tags": [
+        "mid_range",
+        "city",
+        "budget",
+        "comfortable"
+      ],
+      "travel_tip": "Suitable for travellers balancing location, comfort and budget."
+    },
+    {
+      "id": "srinagar_hotel_005",
+      "type": "hotel",
+      "name": "Hotel New Park",
+      "location": "Boulevard Road",
+      "price": 4500,
+      "price_per_night": 4500,
+      "rating": 4.1,
+      "category": "budget",
+      "description": "Budget-friendly accommodation near Dal Lake",
+      "best_for": [
+        "budget",
+        "solo_travellers",
+        "backpackers",
+        "couples"
+      ],
+      "tags": [
+        "budget",
+        "dal_lake",
+        "boulevard",
+        "backpacker"
+      ],
+      "travel_tip": "Useful for travellers keeping accommodation costs under control."
+    }
+  ],
+
+  "restaurants": [
+    {
+      "id": "srinagar_restaurant_001",
+      "type": "restaurant",
+      "name": "Mughal Darbar",
+      "location": "Residency Road",
+      "rating": 4.5,
+      "price": 700,
+      "price_per_person": 700,
+      "category": "kashmiri",
+      "description": "Popular restaurant serving Kashmiri and North Indian dishes",
+      "cuisine": [
+        "Kashmiri",
+        "North Indian"
+      ],
+      "best_for": [
+        "foodies",
+        "families",
+        "local_food",
+        "groups"
+      ],
+      "tags": [
+        "kashmiri",
+        "wazwan",
+        "local_food",
+        "family"
+      ],
+      "travel_tip": "Good option for travellers wanting to experience Kashmiri cuisine."
+    },
+    {
+      "id": "srinagar_restaurant_002",
+      "type": "restaurant",
+      "name": "Ahdoos",
+      "location": "Residency Road",
+      "rating": 4.5,
+      "price": 650,
+      "price_per_person": 650,
+      "category": "kashmiri",
+      "description": "Historic restaurant known for traditional Kashmiri food",
+      "cuisine": [
+        "Kashmiri",
+        "North Indian"
+      ],
+      "best_for": [
+        "foodies",
+        "heritage",
+        "local_food",
+        "families"
+      ],
+      "tags": [
+        "historic",
+        "kashmiri",
+        "traditional",
+        "local"
+      ],
+      "travel_tip": "A strong choice for travellers interested in traditional local cuisine."
+    },
+    {
+      "id": "srinagar_restaurant_003",
+      "type": "restaurant",
+      "name": "Stream Restaurant",
+      "location": "Rajbagh",
+      "rating": 4.4,
+      "price": 800,
+      "price_per_person": 800,
+      "category": "multi_cuisine",
+      "description": "Comfortable restaurant offering Indian and international dishes",
+      "cuisine": [
+        "Indian",
+        "Continental",
+        "Chinese"
+      ],
+      "best_for": [
+        "families",
+        "groups",
+        "couples",
+        "comfortable_dining"
+      ],
+      "tags": [
+        "multi_cuisine",
+        "family",
+        "comfortable",
+        "dining"
+      ],
+      "travel_tip": "Suitable for groups with varied food preferences."
+    },
+    {
+      "id": "srinagar_restaurant_004",
+      "type": "restaurant",
+      "name": "Winterfell Cafe",
+      "location": "Rajbagh",
+      "rating": 4.3,
+      "price": 500,
+      "price_per_person": 500,
+      "category": "cafe",
+      "description": "Casual cafe suitable for snacks, beverages and light meals",
+      "cuisine": [
+        "Cafe",
+        "Continental",
+        "Indian"
+      ],
+      "best_for": [
+        "solo_travellers",
+        "couples",
+        "casual_dining",
+        "budget"
+      ],
+      "tags": [
+        "cafe",
+        "casual",
+        "budget",
+        "snacks"
+      ],
+      "travel_tip": "Good for a casual break between sightseeing stops."
+    },
+    {
+      "id": "srinagar_restaurant_005",
+      "type": "restaurant",
+      "name": "Lhasa Restaurant",
+      "location": "Residency Road",
+      "rating": 4.3,
+      "price": 600,
+      "price_per_person": 600,
+      "category": "asian",
+      "description": "Casual restaurant offering Tibetan and Asian-inspired dishes",
+      "cuisine": [
+        "Tibetan",
+        "Chinese",
+        "Asian"
+      ],
+      "best_for": [
+        "foodies",
+        "solo_travellers",
+        "couples",
+        "casual_dining"
+      ],
+      "tags": [
+        "tibetan",
+        "asian",
+        "casual",
+        "food"
+      ],
+      "travel_tip": "Useful when travellers want variety beyond Kashmiri cuisine."
+    }
+  ],
+
+  "attractions": [
+    {
+      "id": "srinagar_attraction_001",
+      "type": "attraction",
+      "name": "Dal Lake",
+      "location": "Srinagar",
+      "rating": 4.8,
+      "estimated_cost": 800,
+      "entry_fee": 0,
+      "category": "lake",
+      "description": "Iconic lake known for Shikara rides, houseboats and mountain views",
+      "best_for": [
+        "couples",
+        "families",
+        "photography",
+        "relaxation"
+      ],
+      "tags": [
+        "dal_lake",
+        "shikara",
+        "houseboat",
+        "photography"
+      ],
+      "nearby": [
+        "Vivanta Dal View",
+        "Hotel New Park"
+      ],
+      "best_time": "morning",
+      "travel_tip": "A Shikara ride can be incorporated into the lake experience."
+    },
+    {
+      "id": "srinagar_attraction_002",
+      "type": "attraction",
+      "name": "Mughal Gardens",
+      "location": "Srinagar",
+      "rating": 4.7,
+      "estimated_cost": 50,
+      "entry_fee": 50,
+      "category": "garden",
+      "description": "Historic Mughal-style gardens with landscaped terraces and scenic views",
+      "best_for": [
+        "families",
+        "couples",
+        "photography",
+        "heritage"
+      ],
+      "tags": [
+        "mughal",
+        "garden",
+        "heritage",
+        "photography"
+      ],
+      "best_time": "morning",
+      "travel_tip": "Combine multiple garden visits into the same sightseeing route."
+    },
+    {
+      "id": "srinagar_attraction_003",
+      "type": "attraction",
+      "name": "Shankaracharya Temple",
+      "location": "Shankaracharya Hill",
+      "rating": 4.7,
+      "estimated_cost": 0,
+      "entry_fee": 0,
+      "category": "temple",
+      "description": "Historic hilltop temple offering panoramic views over Srinagar",
+      "best_for": [
+        "spirituality",
+        "photography",
+        "culture",
+        "families"
+      ],
+      "tags": [
+        "temple",
+        "hilltop",
+        "spiritual",
+        "viewpoint"
+      ],
+      "best_time": "morning",
+      "travel_tip": "Allow time for the climb and follow local security and visitor requirements."
+    },
+    {
+      "id": "srinagar_attraction_004",
+      "type": "attraction",
+      "name": "Pari Mahal",
+      "location": "Zabarwan Range",
+      "rating": 4.6,
+      "estimated_cost": 50,
+      "entry_fee": 50,
+      "category": "heritage",
+      "description": "Historic terraced garden overlooking Srinagar and Dal Lake",
+      "best_for": [
+        "photography",
+        "couples",
+        "heritage",
+        "sunset"
+      ],
+      "tags": [
+        "heritage",
+        "garden",
+        "viewpoint",
+        "sunset"
+      ],
+      "best_time": "evening",
+      "travel_tip": "A good evening stop for panoramic views of the city."
+    },
+    {
+      "id": "srinagar_attraction_005",
+      "type": "attraction",
+      "name": "Hazratbal Shrine",
+      "location": "Hazratbal",
+      "rating": 4.7,
+      "estimated_cost": 0,
+      "entry_fee": 0,
+      "category": "spiritual",
+      "description": "Important Islamic shrine situated near the northern shore of Dal Lake",
+      "best_for": [
+        "spirituality",
+        "culture",
+        "heritage",
+        "photography"
+      ],
+      "tags": [
+        "shrine",
+        "spiritual",
+        "dal_lake",
+        "culture"
+      ],
+      "best_time": "morning",
+      "travel_tip": "Dress respectfully and follow local visitor guidelines."
+    }
+  ],
+
+  "activities": [],
+
+  "travel_routes": [],
+
+  "sample_itineraries": []
+}

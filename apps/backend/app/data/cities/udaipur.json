@@ -1,0 +1,485 @@
+{
+  "city": "Udaipur",
+  "state": "Rajasthan",
+  "country": "India",
+  "region": "West India",
+  "currency": "INR",
+
+  "destination_info": {
+    "best_time_to_visit": "October to March",
+    "ideal_duration_days": 3,
+    "minimum_duration_days": 2,
+    "maximum_recommended_days": 5,
+    "general_tips": [
+      "Plan lake and palace sightseeing together to reduce travel time.",
+      "Evenings are ideal for lake views and cultural experiences.",
+      "Carry comfortable footwear for walking around palace complexes and old-city areas.",
+      "Consider a boat ride on Lake Pichola as part of the itinerary.",
+      "Book premium heritage stays in advance during peak travel periods."
+    ]
+  },
+
+  "transport": {
+    "options": [
+      {
+        "type": "auto",
+        "name": "Auto Rickshaw",
+        "average_cost_per_trip": 150,
+        "best_for": [
+          "short_distance",
+          "budget_travel",
+          "local_travel"
+        ]
+      },
+      {
+        "type": "cab",
+        "name": "Cab / App Cab",
+        "average_cost_per_trip": 400,
+        "best_for": [
+          "families",
+          "groups",
+          "comfortable_travel",
+          "sightseeing"
+        ]
+      },
+      {
+        "type": "bike",
+        "name": "Scooter / Bike",
+        "average_cost_per_day": 500,
+        "best_for": [
+          "solo_travellers",
+          "couples",
+          "flexible_travel"
+        ]
+      },
+      {
+        "type": "e_rickshaw",
+        "name": "E-Rickshaw",
+        "average_cost_per_trip": 100,
+        "best_for": [
+          "budget_travel",
+          "short_distance",
+          "local_travel"
+        ]
+      }
+    ]
+  },
+
+  "hotels": [
+    {
+      "id": "udaipur_hotel_001",
+      "type": "hotel",
+      "name": "The Oberoi Udaivilas",
+      "location": "Haridasji Ki Magri",
+      "price": 30000,
+      "price_per_night": 30000,
+      "rating": 4.9,
+      "category": "luxury",
+      "description": "Luxury heritage-style resort overlooking Lake Pichola",
+      "best_for": [
+        "luxury",
+        "couples",
+        "honeymoon",
+        "families"
+      ],
+      "tags": [
+        "luxury",
+        "lake_view",
+        "heritage",
+        "romantic"
+      ],
+      "travel_tip": "Best suited for premium travellers seeking a luxury Udaipur experience."
+    },
+    {
+      "id": "udaipur_hotel_002",
+      "type": "hotel",
+      "name": "Taj Lake Palace",
+      "location": "Lake Pichola",
+      "price": 25000,
+      "price_per_night": 25000,
+      "rating": 4.9,
+      "category": "luxury",
+      "description": "Iconic luxury heritage hotel located on Lake Pichola",
+      "best_for": [
+        "luxury",
+        "couples",
+        "honeymoon",
+        "heritage"
+      ],
+      "tags": [
+        "luxury",
+        "lake_pichola",
+        "heritage",
+        "romantic"
+      ],
+      "travel_tip": "Ideal for a premium heritage-focused itinerary."
+    },
+    {
+      "id": "udaipur_hotel_003",
+      "type": "hotel",
+      "name": "Trident Udaipur",
+      "location": "Haridasji Ki Magri",
+      "price": 10000,
+      "price_per_night": 10000,
+      "rating": 4.7,
+      "category": "premium",
+      "description": "Premium hotel with landscaped surroundings near Lake Pichola",
+      "best_for": [
+        "families",
+        "couples",
+        "comfortable_travel",
+        "luxury"
+      ],
+      "tags": [
+        "premium",
+        "lake",
+        "family",
+        "comfortable"
+      ],
+      "travel_tip": "Good balance between premium accommodation and sightseeing access."
+    },
+    {
+      "id": "udaipur_hotel_004",
+      "type": "hotel",
+      "name": "Ramada Encore by Wyndham Udaipur",
+      "location": "Udaipur",
+      "price": 6500,
+      "price_per_night": 6500,
+      "rating": 4.4,
+      "category": "mid_range",
+      "description": "Modern comfortable hotel suitable for city sightseeing",
+      "best_for": [
+        "families",
+        "couples",
+        "budget",
+        "comfortable_travel"
+      ],
+      "tags": [
+        "mid_range",
+        "modern",
+        "family",
+        "comfortable"
+      ],
+      "travel_tip": "Suitable for travellers balancing accommodation cost and comfort."
+    },
+    {
+      "id": "udaipur_hotel_005",
+      "type": "hotel",
+      "name": "Hotel Lakend",
+      "location": "Lake Fateh Sagar",
+      "price": 5500,
+      "price_per_night": 5500,
+      "rating": 4.3,
+      "category": "mid_range",
+      "description": "Comfortable lakeside hotel near Fateh Sagar Lake",
+      "best_for": [
+        "budget",
+        "couples",
+        "families",
+        "lake_view"
+      ],
+      "tags": [
+        "lake_view",
+        "mid_range",
+        "budget",
+        "fateh_sagar"
+      ],
+      "travel_tip": "Useful for travellers looking for a scenic stay at a moderate price."
+    }
+  ],
+
+  "restaurants": [
+    {
+      "id": "udaipur_restaurant_001",
+      "type": "restaurant",
+      "name": "Ambrai",
+      "location": "Ambamata",
+      "rating": 4.6,
+      "price": 1200,
+      "price_per_person": 1200,
+      "category": "fine_dining",
+      "description": "Rooftop dining with views of Lake Pichola and the City Palace area",
+      "cuisine": [
+        "Indian",
+        "Rajasthani",
+        "Continental"
+      ],
+      "best_for": [
+        "couples",
+        "foodies",
+        "romantic",
+        "fine_dining"
+      ],
+      "tags": [
+        "rooftop",
+        "lake_view",
+        "romantic",
+        "indian"
+      ],
+      "travel_tip": "A strong evening dining option for couples and premium itineraries."
+    },
+    {
+      "id": "udaipur_restaurant_002",
+      "type": "restaurant",
+      "name": "Kesar Da Dhaba Udaipur",
+      "location": "Udaipur",
+      "rating": 4.4,
+      "price": 500,
+      "price_per_person": 500,
+      "category": "local_food",
+      "description": "Casual restaurant serving North Indian and traditional dishes",
+      "cuisine": [
+        "North Indian",
+        "Rajasthani"
+      ],
+      "best_for": [
+        "families",
+        "budget",
+        "local_food",
+        "groups"
+      ],
+      "tags": [
+        "north_indian",
+        "rajasthani",
+        "budget",
+        "local"
+      ],
+      "travel_tip": "Good for travellers seeking a relatively budget-friendly Indian meal."
+    },
+    {
+      "id": "udaipur_restaurant_003",
+      "type": "restaurant",
+      "name": "1559 AD",
+      "location": "Shobhagpura",
+      "rating": 4.5,
+      "price": 900,
+      "price_per_person": 900,
+      "category": "rajasthani",
+      "description": "Restaurant offering Rajasthani and North Indian cuisine",
+      "cuisine": [
+        "Rajasthani",
+        "North Indian",
+        "Indian"
+      ],
+      "best_for": [
+        "foodies",
+        "families",
+        "local_food",
+        "groups"
+      ],
+      "tags": [
+        "rajasthani",
+        "traditional",
+        "indian",
+        "family"
+      ],
+      "travel_tip": "Good choice for travellers interested in regional cuisine."
+    },
+    {
+      "id": "udaipur_restaurant_004",
+      "type": "restaurant",
+      "name": "Jheel's Ginger Coffee Bar & Bakery",
+      "location": "Lal Ghat",
+      "rating": 4.5,
+      "price": 500,
+      "price_per_person": 500,
+      "category": "cafe",
+      "description": "Casual cafe with lake-facing views and light meals",
+      "cuisine": [
+        "Cafe",
+        "Continental",
+        "Indian"
+      ],
+      "best_for": [
+        "solo_travellers",
+        "couples",
+        "breakfast",
+        "casual_dining"
+      ],
+      "tags": [
+        "cafe",
+        "lake_view",
+        "breakfast",
+        "lal_ghat"
+      ],
+      "travel_tip": "Useful for a relaxed breakfast or coffee stop near the old city."
+    },
+    {
+      "id": "udaipur_restaurant_005",
+      "type": "restaurant",
+      "name": "Upre by 1559 AD",
+      "location": "Chandpole",
+      "rating": 4.5,
+      "price": 1000,
+      "price_per_person": 1000,
+      "category": "rooftop",
+      "description": "Rooftop restaurant with panoramic views of Udaipur",
+      "cuisine": [
+        "Rajasthani",
+        "North Indian",
+        "Continental"
+      ],
+      "best_for": [
+        "couples",
+        "foodies",
+        "sunset",
+        "fine_dining"
+      ],
+      "tags": [
+        "rooftop",
+        "view",
+        "sunset",
+        "rajasthani"
+      ],
+      "travel_tip": "Strong option for an evening meal with city and lake views."
+    }
+  ],
+
+  "attractions": [
+    {
+      "id": "udaipur_attraction_001",
+      "type": "attraction",
+      "name": "City Palace",
+      "location": "Udaipur",
+      "rating": 4.8,
+      "estimated_cost": 400,
+      "entry_fee": 400,
+      "category": "heritage",
+      "description": "Grand palace complex overlooking Lake Pichola",
+      "best_for": [
+        "history",
+        "heritage",
+        "architecture",
+        "photography",
+        "families"
+      ],
+      "tags": [
+        "palace",
+        "heritage",
+        "lake_pichola",
+        "architecture"
+      ],
+      "nearby": [
+        "Ambrai",
+        "Upre by 1559 AD"
+      ],
+      "best_time": "morning",
+      "travel_tip": "Allocate several hours to explore the palace complex properly."
+    },
+    {
+      "id": "udaipur_attraction_002",
+      "type": "attraction",
+      "name": "Lake Pichola",
+      "location": "Udaipur",
+      "rating": 4.8,
+      "estimated_cost": 500,
+      "entry_fee": 0,
+      "category": "lake",
+      "description": "Historic artificial lake surrounded by palaces and hills",
+      "best_for": [
+        "couples",
+        "photography",
+        "relaxation",
+        "families"
+      ],
+      "tags": [
+        "lake",
+        "boat_ride",
+        "sunset",
+        "photography"
+      ],
+      "nearby": [
+        "City Palace",
+        "Taj Lake Palace",
+        "Ambrai"
+      ],
+      "best_time": "evening",
+      "travel_tip": "Consider a boat experience around sunset for scenic views."
+    },
+    {
+      "id": "udaipur_attraction_003",
+      "type": "attraction",
+      "name": "Sajjangarh Monsoon Palace",
+      "location": "Bansdara Mountain",
+      "rating": 4.7,
+      "estimated_cost": 100,
+      "entry_fee": 100,
+      "category": "palace",
+      "description": "Hilltop palace offering panoramic views of Udaipur and surrounding landscapes",
+      "best_for": [
+        "photography",
+        "couples",
+        "heritage",
+        "sunset"
+      ],
+      "tags": [
+        "palace",
+        "hilltop",
+        "sunset",
+        "viewpoint"
+      ],
+      "best_time": "evening",
+      "travel_tip": "A strong choice for sunset and panoramic city views."
+    },
+    {
+      "id": "udaipur_attraction_004",
+      "type": "attraction",
+      "name": "Jagdish Temple",
+      "location": "Old City",
+      "rating": 4.7,
+      "estimated_cost": 0,
+      "entry_fee": 0,
+      "category": "temple",
+      "description": "Historic Hindu temple in the heart of Udaipur's old city",
+      "best_for": [
+        "spirituality",
+        "culture",
+        "history",
+        "architecture"
+      ],
+      "tags": [
+        "temple",
+        "old_city",
+        "culture",
+        "heritage"
+      ],
+      "nearby": [
+        "City Palace",
+        "Jheel's Ginger Coffee Bar & Bakery"
+      ],
+      "best_time": "morning",
+      "travel_tip": "Combine with City Palace and old-city sightseeing."
+    },
+    {
+      "id": "udaipur_attraction_005",
+      "type": "attraction",
+      "name": "Saheliyon Ki Bari",
+      "location": "Udaipur",
+      "rating": 4.5,
+      "estimated_cost": 50,
+      "entry_fee": 50,
+      "category": "garden",
+      "description": "Historic garden known for fountains, greenery and ornamental features",
+      "best_for": [
+        "families",
+        "photography",
+        "relaxation",
+        "heritage"
+      ],
+      "tags": [
+        "garden",
+        "fountains",
+        "heritage",
+        "relaxation"
+      ],
+      "best_time": "morning",
+      "travel_tip": "Combine with Fateh Sagar Lake for a northern Udaipur sightseeing route."
+    }
+  ],
+
+  "activities": [],
+
+  "travel_routes": [],
+
+  "sample_itineraries": []
+}

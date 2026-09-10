@@ -1,0 +1,481 @@
+{
+  "city": "Amritsar",
+  "state": "Punjab",
+  "country": "India",
+  "region": "North India",
+  "currency": "INR",
+
+  "destination_info": {
+    "best_time_to_visit": "October to March",
+    "ideal_duration_days": 3,
+    "minimum_duration_days": 2,
+    "maximum_recommended_days": 5,
+    "general_tips": [
+      "Visit the Golden Temple early in the morning or during the evening.",
+      "Dress respectfully when visiting religious sites.",
+      "Keep comfortable footwear for walking around heritage areas.",
+      "Plan the Wagah Border visit separately because it is outside central Amritsar.",
+      "Try traditional Punjabi food during the trip."
+    ]
+  },
+
+  "transport": {
+    "options": [
+      {
+        "type": "auto",
+        "name": "Auto Rickshaw",
+        "average_cost_per_trip": 120,
+        "best_for": [
+          "short_distance",
+          "budget_travel",
+          "local_travel"
+        ]
+      },
+      {
+        "type": "cab",
+        "name": "Cab / App Cab",
+        "average_cost_per_trip": 400,
+        "best_for": [
+          "families",
+          "groups",
+          "comfortable_travel",
+          "sightseeing"
+        ]
+      },
+      {
+        "type": "e_rickshaw",
+        "name": "E-Rickshaw",
+        "average_cost_per_trip": 80,
+        "best_for": [
+          "budget_travel",
+          "short_distance",
+          "local_travel"
+        ]
+      },
+      {
+        "type": "bike",
+        "name": "Scooter / Bike",
+        "average_cost_per_day": 500,
+        "best_for": [
+          "solo_travellers",
+          "couples",
+          "flexible_travel"
+        ]
+      }
+    ]
+  },
+
+  "hotels": [
+    {
+      "id": "amritsar_hotel_001",
+      "type": "hotel",
+      "name": "Taj Swarna",
+      "location": "Ranjit Avenue",
+      "price": 10000,
+      "price_per_night": 10000,
+      "rating": 4.7,
+      "category": "luxury",
+      "description": "Luxury hotel offering modern facilities and comfortable accommodation",
+      "best_for": [
+        "luxury",
+        "families",
+        "couples",
+        "business"
+      ],
+      "tags": [
+        "luxury",
+        "premium",
+        "ranjit_avenue",
+        "comfortable"
+      ],
+      "travel_tip": "Good choice for travellers looking for a premium stay away from the busiest heritage area."
+    },
+    {
+      "id": "amritsar_hotel_002",
+      "type": "hotel",
+      "name": "Hyatt Regency Amritsar",
+      "location": "GT Road",
+      "price": 9000,
+      "price_per_night": 9000,
+      "rating": 4.6,
+      "category": "premium",
+      "description": "Premium hotel with modern amenities and convenient city access",
+      "best_for": [
+        "families",
+        "couples",
+        "business",
+        "comfortable_travel"
+      ],
+      "tags": [
+        "premium",
+        "modern",
+        "family",
+        "city"
+      ],
+      "travel_tip": "Suitable for travellers prioritising hotel facilities and comfort."
+    },
+    {
+      "id": "amritsar_hotel_003",
+      "type": "hotel",
+      "name": "Radisson Blu Hotel Amritsar",
+      "location": "Airport Road",
+      "price": 7500,
+      "price_per_night": 7500,
+      "rating": 4.5,
+      "category": "premium",
+      "description": "Modern premium hotel convenient for airport access",
+      "best_for": [
+        "business",
+        "families",
+        "comfortable_travel",
+        "groups"
+      ],
+      "tags": [
+        "premium",
+        "airport",
+        "modern",
+        "business"
+      ],
+      "travel_tip": "Useful for travellers combining Amritsar with an airport transfer."
+    },
+    {
+      "id": "amritsar_hotel_004",
+      "type": "hotel",
+      "name": "Ramada by Wyndham Amritsar",
+      "location": "Golden Temple Road",
+      "price": 6500,
+      "price_per_night": 6500,
+      "rating": 4.4,
+      "category": "mid_range",
+      "description": "Comfortable hotel close to major heritage attractions",
+      "best_for": [
+        "families",
+        "couples",
+        "sightseeing",
+        "comfortable_travel"
+      ],
+      "tags": [
+        "mid_range",
+        "golden_temple",
+        "city_center",
+        "family"
+      ],
+      "travel_tip": "A practical option for travellers prioritising central sightseeing access."
+    },
+    {
+      "id": "amritsar_hotel_005",
+      "type": "hotel",
+      "name": "Hotel City Park",
+      "location": "Near Golden Temple",
+      "price": 3500,
+      "price_per_night": 3500,
+      "rating": 4.2,
+      "category": "budget",
+      "description": "Budget-friendly accommodation near the heritage area",
+      "best_for": [
+        "budget",
+        "solo_travellers",
+        "backpackers",
+        "couples"
+      ],
+      "tags": [
+        "budget",
+        "golden_temple",
+        "central",
+        "backpacker"
+      ],
+      "travel_tip": "Useful for budget-focused itineraries where accommodation cost needs to remain low."
+    }
+  ],
+
+  "restaurants": [
+    {
+      "id": "amritsar_restaurant_001",
+      "type": "restaurant",
+      "name": "Kesar Da Dhaba",
+      "location": "Old Amritsar",
+      "rating": 4.7,
+      "price": 500,
+      "price_per_person": 500,
+      "category": "punjabi",
+      "description": "Historic restaurant known for traditional Punjabi cuisine",
+      "cuisine": [
+        "Punjabi",
+        "North Indian"
+      ],
+      "best_for": [
+        "foodies",
+        "local_food",
+        "families",
+        "heritage"
+      ],
+      "tags": [
+        "punjabi",
+        "traditional",
+        "historic",
+        "local_food"
+      ],
+      "travel_tip": "Excellent fit for travellers interested in traditional Amritsari food."
+    },
+    {
+      "id": "amritsar_restaurant_002",
+      "type": "restaurant",
+      "name": "Bharawan Da Dhaba",
+      "location": "Near Golden Temple",
+      "rating": 4.6,
+      "price": 450,
+      "price_per_person": 450,
+      "category": "punjabi",
+      "description": "Popular vegetarian restaurant serving Punjabi food",
+      "cuisine": [
+        "Punjabi",
+        "North Indian",
+        "Vegetarian"
+      ],
+      "best_for": [
+        "families",
+        "vegetarian",
+        "budget",
+        "local_food"
+      ],
+      "tags": [
+        "vegetarian",
+        "punjabi",
+        "budget",
+        "golden_temple"
+      ],
+      "travel_tip": "Convenient to combine with Golden Temple sightseeing."
+    },
+    {
+      "id": "amritsar_restaurant_003",
+      "type": "restaurant",
+      "name": "Makhan Fish and Chicken Corner",
+      "location": "Majitha Road",
+      "rating": 4.5,
+      "price": 700,
+      "price_per_person": 700,
+      "category": "punjabi",
+      "description": "Popular restaurant serving Punjabi-style fish and chicken",
+      "cuisine": [
+        "Punjabi",
+        "North Indian",
+        "Non-Vegetarian"
+      ],
+      "best_for": [
+        "foodies",
+        "non_vegetarian",
+        "groups",
+        "local_food"
+      ],
+      "tags": [
+        "punjabi",
+        "fish",
+        "chicken",
+        "local_food"
+      ],
+      "travel_tip": "Good option for travellers specifically looking for Punjabi non-vegetarian food."
+    },
+    {
+      "id": "amritsar_restaurant_004",
+      "type": "restaurant",
+      "name": "Kanha Sweets",
+      "location": "Lawrence Road",
+      "rating": 4.4,
+      "price": 300,
+      "price_per_person": 300,
+      "category": "local_food",
+      "description": "Casual local food and sweets destination",
+      "cuisine": [
+        "Punjabi",
+        "North Indian",
+        "Sweets"
+      ],
+      "best_for": [
+        "budget",
+        "families",
+        "local_food",
+        "vegetarian"
+      ],
+      "tags": [
+        "sweets",
+        "punjabi",
+        "budget",
+        "local"
+      ],
+      "travel_tip": "Useful for a quick and budget-friendly local food stop."
+    },
+    {
+      "id": "amritsar_restaurant_005",
+      "type": "restaurant",
+      "name": "Crystal Restaurant",
+      "location": "Queens Road",
+      "rating": 4.4,
+      "price": 800,
+      "price_per_person": 800,
+      "category": "fine_dining",
+      "description": "Multi-cuisine restaurant with a comfortable dining environment",
+      "cuisine": [
+        "North Indian",
+        "Continental",
+        "Chinese"
+      ],
+      "best_for": [
+        "families",
+        "groups",
+        "couples",
+        "comfortable_dining"
+      ],
+      "tags": [
+        "multi_cuisine",
+        "family",
+        "premium",
+        "dining"
+      ],
+      "travel_tip": "Suitable when travellers want a more conventional sit-down dining experience."
+    }
+  ],
+
+  "attractions": [
+    {
+      "id": "amritsar_attraction_001",
+      "type": "attraction",
+      "name": "Golden Temple",
+      "location": "Amritsar",
+      "rating": 4.9,
+      "estimated_cost": 0,
+      "entry_fee": 0,
+      "category": "spiritual",
+      "description": "Iconic Sikh spiritual and cultural landmark",
+      "best_for": [
+        "spirituality",
+        "culture",
+        "history",
+        "photography",
+        "families"
+      ],
+      "tags": [
+        "golden_temple",
+        "sikhism",
+        "spiritual",
+        "heritage"
+      ],
+      "nearby": [
+        "Bharawan Da Dhaba",
+        "Ramada by Wyndham Amritsar",
+        "Jallianwala Bagh"
+      ],
+      "best_time": "early_morning",
+      "travel_tip": "Dress respectfully and allow sufficient time for the complete visit."
+    },
+    {
+      "id": "amritsar_attraction_002",
+      "type": "attraction",
+      "name": "Jallianwala Bagh",
+      "location": "Near Golden Temple",
+      "rating": 4.7,
+      "estimated_cost": 0,
+      "entry_fee": 0,
+      "category": "historical",
+      "description": "Historic memorial associated with an important event in India's freedom struggle",
+      "best_for": [
+        "history",
+        "heritage",
+        "education",
+        "families"
+      ],
+      "tags": [
+        "history",
+        "memorial",
+        "heritage",
+        "freedom_struggle"
+      ],
+      "nearby": [
+        "Golden Temple",
+        "Bharawan Da Dhaba"
+      ],
+      "best_time": "morning",
+      "travel_tip": "Combine with Golden Temple and nearby heritage attractions."
+    },
+    {
+      "id": "amritsar_attraction_003",
+      "type": "attraction",
+      "name": "Wagah Border",
+      "location": "Attari",
+      "rating": 4.7,
+      "estimated_cost": 0,
+      "entry_fee": 0,
+      "category": "cultural",
+      "description": "Popular border ceremony destination near Amritsar",
+      "best_for": [
+        "culture",
+        "families",
+        "groups",
+        "photography"
+      ],
+      "tags": [
+        "border",
+        "ceremony",
+        "culture",
+        "day_trip"
+      ],
+      "best_time": "afternoon",
+      "travel_tip": "Plan this as a separate excursion and check current ceremony timings before visiting."
+    },
+    {
+      "id": "amritsar_attraction_004",
+      "type": "attraction",
+      "name": "Partition Museum",
+      "location": "Town Hall",
+      "rating": 4.6,
+      "estimated_cost": 10,
+      "entry_fee": 10,
+      "category": "museum",
+      "description": "Museum documenting stories and history associated with the Partition of India",
+      "best_for": [
+        "history",
+        "education",
+        "culture",
+        "heritage"
+      ],
+      "tags": [
+        "museum",
+        "partition",
+        "history",
+        "education"
+      ],
+      "best_time": "morning",
+      "travel_tip": "Good addition for travellers interested in modern Indian history."
+    },
+    {
+      "id": "amritsar_attraction_005",
+      "type": "attraction",
+      "name": "Gobindgarh Fort",
+      "location": "Old Cantt Road",
+      "rating": 4.5,
+      "estimated_cost": 100,
+      "entry_fee": 100,
+      "category": "fort",
+      "description": "Historic fort complex featuring cultural and heritage experiences",
+      "best_for": [
+        "history",
+        "heritage",
+        "families",
+        "culture"
+      ],
+      "tags": [
+        "fort",
+        "heritage",
+        "culture",
+        "history"
+      ],
+      "best_time": "afternoon",
+      "travel_tip": "Allow several hours if you want to explore the fort complex and its activities."
+    }
+  ],
+
+  "activities": [],
+
+  "travel_routes": [],
+
+  "sample_itineraries": []
+}

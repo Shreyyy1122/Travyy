@@ -1,0 +1,474 @@
+{
+  "city": "Agra",
+  "state": "Uttar Pradesh",
+  "country": "India",
+  "region": "North India",
+  "currency": "INR",
+
+  "destination_info": {
+    "best_time_to_visit": "October to March",
+    "ideal_duration_days": 2,
+    "minimum_duration_days": 1,
+    "maximum_recommended_days": 4,
+    "general_tips": [
+      "Start major sightseeing early to avoid crowds.",
+      "Group nearby heritage attractions together.",
+      "Keep comfortable footwear for walking around monuments.",
+      "Carry water during outdoor sightseeing.",
+      "Check monument timings before planning the day's route."
+    ]
+  },
+
+  "transport": {
+    "options": [
+      {
+        "type": "auto",
+        "name": "Auto Rickshaw",
+        "average_cost_per_trip": 150,
+        "best_for": [
+          "short_distance",
+          "budget_travel",
+          "local_travel"
+        ]
+      },
+      {
+        "type": "cab",
+        "name": "Cab / App Cab",
+        "average_cost_per_trip": 400,
+        "best_for": [
+          "families",
+          "groups",
+          "comfortable_travel",
+          "sightseeing"
+        ]
+      },
+      {
+        "type": "e_rickshaw",
+        "name": "E-Rickshaw",
+        "average_cost_per_trip": 80,
+        "best_for": [
+          "budget_travel",
+          "short_distance",
+          "local_travel"
+        ]
+      },
+      {
+        "type": "bike",
+        "name": "Scooter / Bike",
+        "average_cost_per_day": 500,
+        "best_for": [
+          "solo_travellers",
+          "couples",
+          "flexible_travel"
+        ]
+      }
+    ]
+  },
+
+  "hotels": [
+    {
+      "id": "agra_hotel_001",
+      "type": "hotel",
+      "name": "The Oberoi Amarvilas",
+      "location": "Taj East Gate Road",
+      "price": 30000,
+      "price_per_night": 30000,
+      "rating": 4.9,
+      "category": "luxury",
+      "description": "Luxury hotel known for views towards the Taj Mahal",
+      "best_for": [
+        "luxury",
+        "couples",
+        "honeymoon",
+        "families"
+      ],
+      "tags": [
+        "luxury",
+        "taj_mahal",
+        "premium",
+        "heritage"
+      ],
+      "travel_tip": "Best suited for premium travellers prioritising the Taj Mahal experience."
+    },
+    {
+      "id": "agra_hotel_002",
+      "type": "hotel",
+      "name": "ITC Mughal",
+      "location": "Taj Ganj",
+      "price": 12000,
+      "price_per_night": 12000,
+      "rating": 4.7,
+      "category": "luxury",
+      "description": "Luxury Mughal-inspired hotel",
+      "best_for": [
+        "luxury",
+        "families",
+        "couples",
+        "heritage"
+      ],
+      "tags": [
+        "luxury",
+        "mughal",
+        "taj_ganj",
+        "heritage"
+      ],
+      "travel_tip": "Convenient for travellers focusing on Agra's major heritage attractions."
+    },
+    {
+      "id": "agra_hotel_003",
+      "type": "hotel",
+      "name": "Trident Agra",
+      "location": "Taj East Gate Road",
+      "price": 9000,
+      "price_per_night": 9000,
+      "rating": 4.6,
+      "category": "premium",
+      "description": "Premium hotel near the Taj Mahal area",
+      "best_for": [
+        "families",
+        "couples",
+        "comfortable_travel",
+        "sightseeing"
+      ],
+      "tags": [
+        "premium",
+        "taj_mahal",
+        "family",
+        "comfortable"
+      ],
+      "travel_tip": "Good balance between comfort and access to major sightseeing areas."
+    },
+    {
+      "id": "agra_hotel_004",
+      "type": "hotel",
+      "name": "Courtyard by Marriott Agra",
+      "location": "Fatehabad Road",
+      "price": 7500,
+      "price_per_night": 7500,
+      "rating": 4.5,
+      "category": "premium",
+      "description": "Modern city hotel",
+      "best_for": [
+        "families",
+        "business",
+        "couples",
+        "comfortable_travel"
+      ],
+      "tags": [
+        "modern",
+        "premium",
+        "fatehabad_road",
+        "family"
+      ],
+      "travel_tip": "Suitable for travellers looking for modern facilities."
+    },
+    {
+      "id": "agra_hotel_005",
+      "type": "hotel",
+      "name": "Hotel Atulyaa Taj",
+      "location": "Taj East Gate Road",
+      "price": 4500,
+      "price_per_night": 4500,
+      "rating": 4.2,
+      "category": "mid_range",
+      "description": "Comfortable hotel near the Taj Mahal area",
+      "best_for": [
+        "budget",
+        "solo_travellers",
+        "couples",
+        "families"
+      ],
+      "tags": [
+        "mid_range",
+        "budget",
+        "taj_mahal",
+        "comfortable"
+      ],
+      "travel_tip": "Useful for travellers who want to control accommodation costs."
+    }
+  ],
+
+  "restaurants": [
+    {
+      "id": "agra_restaurant_001",
+      "type": "restaurant",
+      "name": "Pinch of Spice",
+      "location": "Fatehabad Road",
+      "rating": 4.5,
+      "price": 700,
+      "price_per_person": 700,
+      "category": "indian",
+      "description": "Popular Indian and Mughlai restaurant",
+      "cuisine": [
+        "North Indian",
+        "Mughlai"
+      ],
+      "best_for": [
+        "families",
+        "foodies",
+        "groups",
+        "local_food"
+      ],
+      "tags": [
+        "indian",
+        "mughlai",
+        "family",
+        "food"
+      ],
+      "travel_tip": "Good option for a traditional North Indian meal."
+    },
+    {
+      "id": "agra_restaurant_002",
+      "type": "restaurant",
+      "name": "Esphahan",
+      "location": "Taj East Gate Road",
+      "rating": 4.6,
+      "price": 2500,
+      "price_per_person": 2500,
+      "category": "fine_dining",
+      "description": "Premium Indian dining experience",
+      "cuisine": [
+        "Indian",
+        "Mughlai"
+      ],
+      "best_for": [
+        "luxury",
+        "couples",
+        "foodies",
+        "fine_dining"
+      ],
+      "tags": [
+        "fine_dining",
+        "indian",
+        "mughlai",
+        "premium"
+      ],
+      "travel_tip": "Best suited for premium dining experiences."
+    },
+    {
+      "id": "agra_restaurant_003",
+      "type": "restaurant",
+      "name": "Dasaprakash",
+      "location": "Fatehabad Road",
+      "rating": 4.4,
+      "price": 500,
+      "price_per_person": 500,
+      "category": "vegetarian",
+      "description": "Vegetarian restaurant with Indian and South Indian dishes",
+      "cuisine": [
+        "South Indian",
+        "North Indian",
+        "Vegetarian"
+      ],
+      "best_for": [
+        "families",
+        "vegetarian",
+        "budget",
+        "solo_travellers"
+      ],
+      "tags": [
+        "vegetarian",
+        "south_indian",
+        "family",
+        "budget"
+      ],
+      "travel_tip": "Useful for vegetarian-friendly itinerary planning."
+    },
+    {
+      "id": "agra_restaurant_004",
+      "type": "restaurant",
+      "name": "Joney's Place",
+      "location": "Taj Ganj",
+      "rating": 4.3,
+      "price": 400,
+      "price_per_person": 400,
+      "category": "local_food",
+      "description": "Casual local restaurant near the Taj Mahal area",
+      "cuisine": [
+        "Indian",
+        "Continental"
+      ],
+      "best_for": [
+        "budget",
+        "solo_travellers",
+        "backpackers",
+        "casual_dining"
+      ],
+      "tags": [
+        "budget",
+        "local",
+        "taj_ganj",
+        "casual"
+      ],
+      "travel_tip": "Suitable for budget-conscious travellers staying near Taj Ganj."
+    },
+    {
+      "id": "agra_restaurant_005",
+      "type": "restaurant",
+      "name": "Mughal Room",
+      "location": "Taj Ganj",
+      "rating": 4.3,
+      "price": 800,
+      "price_per_person": 800,
+      "category": "mughlai",
+      "description": "Restaurant serving Mughlai and North Indian food",
+      "cuisine": [
+        "Mughlai",
+        "North Indian"
+      ],
+      "best_for": [
+        "foodies",
+        "families",
+        "groups",
+        "local_food"
+      ],
+      "tags": [
+        "mughlai",
+        "north_indian",
+        "local",
+        "food"
+      ],
+      "travel_tip": "Works well for travellers interested in Mughlai cuisine."
+    }
+  ],
+
+  "attractions": [
+    {
+      "id": "agra_attraction_001",
+      "type": "attraction",
+      "name": "Taj Mahal",
+      "location": "Agra",
+      "rating": 4.9,
+      "estimated_cost": 50,
+      "entry_fee": 50,
+      "category": "heritage",
+      "description": "Iconic Mughal-era monument and UNESCO World Heritage Site",
+      "best_for": [
+        "heritage",
+        "history",
+        "photography",
+        "couples",
+        "families"
+      ],
+      "tags": [
+        "unesco",
+        "mughal",
+        "heritage",
+        "photography"
+      ],
+      "nearby": [
+        "The Oberoi Amarvilas",
+        "Trident Agra",
+        "Hotel Atulyaa Taj"
+      ],
+      "best_time": "early_morning",
+      "travel_tip": "Plan an early visit to avoid peak crowds and heat."
+    },
+    {
+      "id": "agra_attraction_002",
+      "type": "attraction",
+      "name": "Agra Fort",
+      "location": "Agra",
+      "rating": 4.8,
+      "estimated_cost": 50,
+      "entry_fee": 50,
+      "category": "fort",
+      "description": "Historic Mughal fort and UNESCO World Heritage Site",
+      "best_for": [
+        "history",
+        "heritage",
+        "architecture",
+        "photography"
+      ],
+      "tags": [
+        "fort",
+        "unesco",
+        "mughal",
+        "architecture"
+      ],
+      "best_time": "morning",
+      "travel_tip": "Combine with the Taj Mahal on the same sightseeing day."
+    },
+    {
+      "id": "agra_attraction_003",
+      "type": "attraction",
+      "name": "Mehtab Bagh",
+      "location": "Yamuna River",
+      "rating": 4.5,
+      "estimated_cost": 30,
+      "entry_fee": 30,
+      "category": "garden",
+      "description": "Historic garden offering views towards the Taj Mahal",
+      "best_for": [
+        "photography",
+        "couples",
+        "relaxation",
+        "heritage"
+      ],
+      "tags": [
+        "garden",
+        "taj_mahal",
+        "sunset",
+        "photography"
+      ],
+      "best_time": "evening",
+      "travel_tip": "A good option for an evening Taj Mahal viewpoint."
+    },
+    {
+      "id": "agra_attraction_004",
+      "type": "attraction",
+      "name": "Itmad-ud-Daulah's Tomb",
+      "location": "Agra",
+      "rating": 4.5,
+      "estimated_cost": 30,
+      "entry_fee": 30,
+      "category": "heritage",
+      "description": "Mughal-era tomb known for detailed architectural decoration",
+      "best_for": [
+        "history",
+        "architecture",
+        "heritage",
+        "photography"
+      ],
+      "tags": [
+        "mughal",
+        "tomb",
+        "heritage",
+        "architecture"
+      ],
+      "best_time": "morning",
+      "travel_tip": "Pair with other heritage attractions along the Yamuna side."
+    },
+    {
+      "id": "agra_attraction_005",
+      "type": "attraction",
+      "name": "Fatehpur Sikri",
+      "location": "Fatehpur Sikri",
+      "rating": 4.7,
+      "estimated_cost": 50,
+      "entry_fee": 50,
+      "category": "heritage",
+      "description": "Historic Mughal city and UNESCO World Heritage Site",
+      "best_for": [
+        "history",
+        "heritage",
+        "architecture",
+        "photography"
+      ],
+      "tags": [
+        "unesco",
+        "mughal",
+        "heritage",
+        "day_trip"
+      ],
+      "best_time": "morning",
+      "travel_tip": "Treat this as a separate excursion because it is outside central Agra."
+    }
+  ],
+
+  "activities": [],
+
+  "travel_routes": [],
+
+  "sample_itineraries": []
+}

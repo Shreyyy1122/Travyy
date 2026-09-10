@@ -1,0 +1,472 @@
+{
+  "city": "Kochi",
+  "state": "Kerala",
+  "country": "India",
+  "region": "South India",
+  "currency": "INR",
+
+  "destination_info": {
+    "best_time_to_visit": "October to March",
+    "ideal_duration_days": 3,
+    "minimum_duration_days": 2,
+    "maximum_recommended_days": 5,
+    "general_tips": [
+      "Explore Fort Kochi and Mattancherry together.",
+      "Carry light cotton clothing and comfortable walking shoes.",
+      "Use ferries to experience Kochi's waterways and islands.",
+      "Try traditional Kerala cuisine and seafood.",
+      "Plan outdoor sightseeing during morning or late afternoon."
+    ]
+  },
+
+  "transport": {
+    "options": [
+      {
+        "type": "cab",
+        "name": "Private Cab",
+        "average_cost_per_day": 2200,
+        "best_for": [
+          "families",
+          "groups",
+          "comfortable_travel",
+          "sightseeing"
+        ]
+      },
+      {
+        "type": "auto",
+        "name": "Auto Rickshaw",
+        "average_cost_per_trip": 150,
+        "best_for": [
+          "short_distance",
+          "budget_travel",
+          "local_travel"
+        ]
+      },
+      {
+        "type": "metro",
+        "name": "Kochi Metro",
+        "average_cost_per_trip": 40,
+        "best_for": [
+          "budget_travel",
+          "local_travel",
+          "avoiding_traffic"
+        ]
+      },
+      {
+        "type": "ferry",
+        "name": "Kochi Water Metro / Ferry",
+        "average_cost_per_trip": 50,
+        "best_for": [
+          "island_travel",
+          "local_travel",
+          "scenic_travel",
+          "budget"
+        ]
+      }
+    ]
+  },
+
+  "hotels": [
+    {
+      "id": "kochi_hotel_001",
+      "type": "hotel",
+      "name": "Taj Malabar Resort & Spa",
+      "location": "Willingdon Island",
+      "price": 12000,
+      "price_per_night": 12000,
+      "rating": 4.7,
+      "category": "luxury",
+      "description": "Luxury waterfront resort with views of Kochi Harbour",
+      "best_for": [
+        "luxury",
+        "couples",
+        "families",
+        "relaxation"
+      ],
+      "tags": [
+        "luxury",
+        "waterfront",
+        "resort",
+        "willingdon_island"
+      ],
+      "travel_tip": "Good choice for travellers looking for a relaxed waterfront stay."
+    },
+    {
+      "id": "kochi_hotel_002",
+      "type": "hotel",
+      "name": "Grand Hyatt Kochi Bolgatty",
+      "location": "Bolgatty Island",
+      "price": 14000,
+      "price_per_night": 14000,
+      "rating": 4.8,
+      "category": "luxury",
+      "description": "Large luxury hotel on Bolgatty Island with extensive leisure facilities",
+      "best_for": [
+        "luxury",
+        "families",
+        "couples",
+        "business"
+      ],
+      "tags": [
+        "luxury",
+        "bolgatty",
+        "waterfront",
+        "family"
+      ],
+      "travel_tip": "Suitable for premium stays and travellers wanting resort-style facilities."
+    },
+    {
+      "id": "kochi_hotel_003",
+      "type": "hotel",
+      "name": "Forte Kochi",
+      "location": "Fort Kochi",
+      "price": 8500,
+      "price_per_night": 8500,
+      "rating": 4.6,
+      "category": "premium",
+      "description": "Heritage-style boutique hotel located in the historic Fort Kochi area",
+      "best_for": [
+        "couples",
+        "heritage",
+        "culture",
+        "families"
+      ],
+      "tags": [
+        "boutique",
+        "heritage",
+        "fort_kochi",
+        "historic"
+      ],
+      "travel_tip": "Ideal for travellers who want to stay close to Fort Kochi attractions."
+    },
+    {
+      "id": "kochi_hotel_004",
+      "type": "hotel",
+      "name": "Holiday Inn Cochin",
+      "location": "Kakkanad",
+      "price": 6500,
+      "price_per_night": 6500,
+      "rating": 4.4,
+      "category": "mid_range",
+      "description": "Modern full-service hotel suitable for families and business travellers",
+      "best_for": [
+        "families",
+        "business",
+        "comfortable_travel",
+        "groups"
+      ],
+      "tags": [
+        "mid_range",
+        "modern",
+        "family",
+        "business"
+      ],
+      "travel_tip": "Good option for travellers prioritizing modern facilities."
+    },
+    {
+      "id": "kochi_hotel_005",
+      "type": "hotel",
+      "name": "Hotel Abad Plaza",
+      "location": "MG Road",
+      "price": 4000,
+      "price_per_night": 4000,
+      "rating": 4.1,
+      "category": "budget",
+      "description": "Budget-friendly city hotel with convenient access to central Kochi",
+      "best_for": [
+        "budget",
+        "solo_travellers",
+        "families",
+        "business"
+      ],
+      "tags": [
+        "budget",
+        "city_center",
+        "mg_road",
+        "comfortable"
+      ],
+      "travel_tip": "Useful for travellers looking for an affordable central base."
+    }
+  ],
+
+  "restaurants": [
+    {
+      "id": "kochi_restaurant_001",
+      "type": "restaurant",
+      "name": "Kadaloram Seafood Restaurant",
+      "location": "Fort Kochi",
+      "rating": 4.5,
+      "price": 700,
+      "price_per_person": 700,
+      "category": "seafood",
+      "description": "Casual restaurant focused on Kerala-style seafood and local dishes",
+      "cuisine": [
+        "Kerala",
+        "Seafood",
+        "South Indian"
+      ],
+      "best_for": [
+        "foodies",
+        "seafood",
+        "local_food",
+        "families"
+      ],
+      "tags": [
+        "seafood",
+        "kerala",
+        "local",
+        "fort_kochi"
+      ],
+      "travel_tip": "Good option for trying Kerala-style seafood."
+    },
+    {
+      "id": "kochi_restaurant_002",
+      "type": "restaurant",
+      "name": "Kashi Art Cafe",
+      "location": "Fort Kochi",
+      "rating": 4.4,
+      "price": 600,
+      "price_per_person": 600,
+      "category": "cafe",
+      "description": "Popular art cafe offering light meals, coffee and contemporary dishes",
+      "cuisine": [
+        "Cafe",
+        "Continental",
+        "Indian"
+      ],
+      "best_for": [
+        "couples",
+        "solo_travellers",
+        "art_lovers",
+        "casual_dining"
+      ],
+      "tags": [
+        "cafe",
+        "art",
+        "fort_kochi",
+        "casual"
+      ],
+      "travel_tip": "A relaxed stop during a Fort Kochi walking itinerary."
+    },
+    {
+      "id": "kochi_restaurant_003",
+      "type": "restaurant",
+      "name": "Paragon Restaurant",
+      "location": "Edappally",
+      "rating": 4.5,
+      "price": 700,
+      "price_per_person": 700,
+      "category": "kerala",
+      "description": "Popular restaurant serving Kerala, Malabar and Indian dishes",
+      "cuisine": [
+        "Kerala",
+        "Malabar",
+        "Indian"
+      ],
+      "best_for": [
+        "families",
+        "foodies",
+        "groups",
+        "local_food"
+      ],
+      "tags": [
+        "malabar",
+        "kerala",
+        "family",
+        "popular"
+      ],
+      "travel_tip": "Suitable for travellers interested in Malabar-style food."
+    },
+    {
+      "id": "kochi_restaurant_004",
+      "type": "restaurant",
+      "name": "Dal Roti",
+      "location": "Fort Kochi",
+      "rating": 4.5,
+      "price": 500,
+      "price_per_person": 500,
+      "category": "north_indian",
+      "description": "Casual restaurant serving North Indian comfort food",
+      "cuisine": [
+        "North Indian",
+        "Indian"
+      ],
+      "best_for": [
+        "budget",
+        "families",
+        "solo_travellers",
+        "vegetarian"
+      ],
+      "tags": [
+        "north_indian",
+        "budget",
+        "casual",
+        "vegetarian"
+      ],
+      "travel_tip": "Useful for travellers wanting a break from South Indian cuisine."
+    },
+    {
+      "id": "kochi_restaurant_005",
+      "type": "restaurant",
+      "name": "Fort House Restaurant",
+      "location": "Fort Kochi",
+      "rating": 4.4,
+      "price": 800,
+      "price_per_person": 800,
+      "category": "seafood",
+      "description": "Waterfront dining option serving seafood and Kerala-inspired dishes",
+      "cuisine": [
+        "Seafood",
+        "Kerala",
+        "Indian"
+      ],
+      "best_for": [
+        "couples",
+        "seafood",
+        "families",
+        "waterfront_dining"
+      ],
+      "tags": [
+        "waterfront",
+        "seafood",
+        "kerala",
+        "romantic"
+      ],
+      "travel_tip": "Good evening option for a relaxed waterfront meal."
+    }
+  ],
+
+  "attractions": [
+    {
+      "id": "kochi_attraction_001",
+      "type": "attraction",
+      "name": "Fort Kochi",
+      "location": "Fort Kochi",
+      "rating": 4.8,
+      "estimated_cost": 0,
+      "entry_fee": 0,
+      "category": "heritage",
+      "description": "Historic waterfront neighbourhood known for colonial architecture, cafes and cultural landmarks",
+      "best_for": [
+        "heritage",
+        "culture",
+        "walking",
+        "photography"
+      ],
+      "tags": [
+        "fort_kochi",
+        "heritage",
+        "colonial",
+        "walking"
+      ],
+      "best_time": "morning",
+      "travel_tip": "Explore the area on foot and combine several nearby landmarks."
+    },
+    {
+      "id": "kochi_attraction_002",
+      "type": "attraction",
+      "name": "Chinese Fishing Nets",
+      "location": "Fort Kochi",
+      "rating": 4.6,
+      "estimated_cost": 50,
+      "entry_fee": 0,
+      "category": "landmark",
+      "description": "Iconic shore-based fishing structures and one of Kochi's best-known waterfront sights",
+      "best_for": [
+        "photography",
+        "culture",
+        "sunset",
+        "families"
+      ],
+      "tags": [
+        "fishing_nets",
+        "fort_kochi",
+        "waterfront",
+        "photography"
+      ],
+      "best_time": "evening",
+      "travel_tip": "Visit around sunset for a scenic waterfront experience."
+    },
+    {
+      "id": "kochi_attraction_003",
+      "type": "attraction",
+      "name": "Mattancherry Palace",
+      "location": "Mattancherry",
+      "rating": 4.6,
+      "estimated_cost": 20,
+      "entry_fee": 20,
+      "category": "heritage",
+      "description": "Historic palace museum known for Kerala murals and royal heritage",
+      "best_for": [
+        "heritage",
+        "history",
+        "culture",
+        "photography"
+      ],
+      "tags": [
+        "palace",
+        "museum",
+        "heritage",
+        "mattancherry"
+      ],
+      "best_time": "morning",
+      "travel_tip": "Combine the palace with nearby Jew Town during the same visit."
+    },
+    {
+      "id": "kochi_attraction_004",
+      "type": "attraction",
+      "name": "Paradesi Synagogue",
+      "location": "Jew Town, Mattancherry",
+      "rating": 4.5,
+      "estimated_cost": 10,
+      "entry_fee": 10,
+      "category": "heritage",
+      "description": "Historic synagogue in the heritage area of Mattancherry",
+      "best_for": [
+        "history",
+        "heritage",
+        "culture",
+        "architecture"
+      ],
+      "tags": [
+        "synagogue",
+        "jew_town",
+        "heritage",
+        "mattancherry"
+      ],
+      "best_time": "morning",
+      "travel_tip": "Check local visiting hours before planning the stop."
+    },
+    {
+      "id": "kochi_attraction_005",
+      "type": "attraction",
+      "name": "Marine Drive Kochi",
+      "location": "Ernakulam",
+      "rating": 4.5,
+      "estimated_cost": 0,
+      "entry_fee": 0,
+      "category": "waterfront",
+      "description": "Popular urban waterfront promenade overlooking Kochi's backwaters",
+      "best_for": [
+        "families",
+        "couples",
+        "walking",
+        "sunset"
+      ],
+      "tags": [
+        "marine_drive",
+        "waterfront",
+        "sunset",
+        "walking"
+      ],
+      "best_time": "evening",
+      "travel_tip": "Best suited for a relaxed evening walk."
+    }
+  ],
+
+  "activities": [],
+
+  "travel_routes": [],
+
+  "sample_itineraries": []
+}

@@ -1,107 +1,472 @@
 {
   "city": "Ladakh",
+  "state": "Ladakh",
+  "country": "India",
+  "region": "North India",
+  "currency": "INR",
+
+  "destination_info": {
+    "best_time_to_visit": "May to September",
+    "ideal_duration_days": 6,
+    "minimum_duration_days": 4,
+    "maximum_recommended_days": 10,
+    "general_tips": [
+      "Keep the first day relatively relaxed after arriving in Leh.",
+      "Allow extra travel time for mountain roads and high-altitude routes.",
+      "Carry warm layers because temperatures can change quickly.",
+      "Start long-distance sightseeing early in the day.",
+      "Check road and weather conditions before travelling to remote areas.",
+      "Plan buffer time because mountain routes can be affected by weather or road conditions."
+    ]
+  },
+
+  "transport": {
+    "options": [
+      {
+        "type": "cab",
+        "name": "Private Cab",
+        "average_cost_per_day": 3500,
+        "best_for": [
+          "families",
+          "groups",
+          "comfortable_travel",
+          "multi_day_trips"
+        ]
+      },
+      {
+        "type": "bike",
+        "name": "Motorbike",
+        "average_cost_per_day": 1500,
+        "best_for": [
+          "solo_travellers",
+          "couples",
+          "adventure",
+          "flexible_travel"
+        ]
+      },
+      {
+        "type": "taxi",
+        "name": "Local Taxi",
+        "average_cost_per_trip": 500,
+        "best_for": [
+          "local_sightseeing",
+          "short_distance",
+          "groups"
+        ]
+      },
+      {
+        "type": "bus",
+        "name": "Local / Intercity Bus",
+        "average_cost": 300,
+        "best_for": [
+          "budget_travel",
+          "solo_travellers"
+        ]
+      }
+    ]
+  },
 
   "hotels": [
     {
+      "id": "ladakh_hotel_001",
+      "type": "hotel",
       "name": "The Grand Dragon",
       "location": "Leh",
       "price": 12000,
+      "price_per_night": 12000,
       "rating": 4.8,
-      "description": "Luxury hotel in Leh"
+      "category": "luxury",
+      "description": "Luxury hotel in Leh",
+      "best_for": [
+        "luxury",
+        "families",
+        "couples",
+        "comfortable_travel"
+      ],
+      "tags": [
+        "luxury",
+        "leh",
+        "premium",
+        "comfortable"
+      ],
+      "travel_tip": "A premium option for travellers using Leh as their main base."
     },
     {
+      "id": "ladakh_hotel_002",
+      "type": "hotel",
       "name": "The Zen Ladakh",
       "location": "Leh",
       "price": 10000,
+      "price_per_night": 10000,
       "rating": 4.7,
-      "description": "Mountain view luxury hotel"
+      "category": "luxury",
+      "description": "Mountain view luxury hotel",
+      "best_for": [
+        "luxury",
+        "couples",
+        "families",
+        "mountain_views"
+      ],
+      "tags": [
+        "luxury",
+        "mountain_view",
+        "leh",
+        "couples"
+      ],
+      "travel_tip": "Suitable for travellers prioritising a comfortable mountain stay."
     },
     {
+      "id": "ladakh_hotel_003",
+      "type": "hotel",
       "name": "Hotel Singge Palace",
       "location": "Leh",
       "price": 8500,
+      "price_per_night": 8500,
       "rating": 4.6,
-      "description": "Comfortable premium hotel"
+      "category": "premium",
+      "description": "Comfortable premium hotel",
+      "best_for": [
+        "families",
+        "couples",
+        "comfortable_travel",
+        "premium"
+      ],
+      "tags": [
+        "premium",
+        "leh",
+        "family",
+        "comfortable"
+      ],
+      "travel_tip": "Good middle-ground option between luxury and budget accommodation."
     },
     {
+      "id": "ladakh_hotel_004",
+      "type": "hotel",
       "name": "Ladakh Sarai Resort",
       "location": "Saboo",
       "price": 9500,
+      "price_per_night": 9500,
       "rating": 4.6,
-      "description": "Luxury Himalayan cottages"
+      "category": "premium",
+      "description": "Luxury Himalayan cottages",
+      "best_for": [
+        "couples",
+        "nature",
+        "relaxation",
+        "premium"
+      ],
+      "tags": [
+        "cottages",
+        "himalayan",
+        "nature",
+        "resort"
+      ],
+      "travel_tip": "Better suited to travellers looking for a quieter stay outside central Leh."
     },
     {
+      "id": "ladakh_hotel_005",
+      "type": "hotel",
       "name": "Hotel Lingzi",
       "location": "Leh Market",
       "price": 6000,
+      "price_per_night": 6000,
       "rating": 4.4,
-      "description": "Budget-friendly stay"
+      "category": "budget",
+      "description": "Budget-friendly stay",
+      "best_for": [
+        "budget",
+        "solo_travellers",
+        "students",
+        "short_trips"
+      ],
+      "tags": [
+        "budget",
+        "leh_market",
+        "value",
+        "city_centre"
+      ],
+      "travel_tip": "Useful for travellers who want to keep accommodation costs lower while staying around Leh."
     }
   ],
 
   "restaurants": [
     {
+      "id": "ladakh_restaurant_001",
+      "type": "restaurant",
       "name": "Bon Appetit",
       "location": "Leh",
       "rating": 4.8,
-      "description": "European & Ladakhi cuisine"
+      "price": 0,
+      "price_per_person": 0,
+      "category": "multi_cuisine",
+      "description": "European & Ladakhi cuisine",
+      "cuisine": [
+        "European",
+        "Ladakhi",
+        "Indian"
+      ],
+      "best_for": [
+        "foodies",
+        "couples",
+        "local_experience",
+        "casual_dining"
+      ],
+      "tags": [
+        "european",
+        "ladakhi",
+        "leh",
+        "food"
+      ],
+      "travel_tip": "A useful dining option when exploring central Leh."
     },
     {
+      "id": "ladakh_restaurant_002",
+      "type": "restaurant",
       "name": "Gesmo Restaurant",
       "location": "Leh Market",
       "rating": 4.7,
-      "description": "Indian & Tibetan food"
+      "price": 0,
+      "price_per_person": 0,
+      "category": "local_food",
+      "description": "Indian & Tibetan food",
+      "cuisine": [
+        "Indian",
+        "Tibetan",
+        "Ladakhi"
+      ],
+      "best_for": [
+        "foodies",
+        "budget",
+        "local_experience",
+        "solo_travellers"
+      ],
+      "tags": [
+        "tibetan",
+        "indian",
+        "ladakhi",
+        "budget"
+      ],
+      "travel_tip": "Convenient choice when exploring the Leh Market area."
     },
     {
+      "id": "ladakh_restaurant_003",
+      "type": "restaurant",
       "name": "The Tibetan Kitchen",
       "location": "Leh",
       "rating": 4.7,
-      "description": "Authentic Tibetan cuisine"
+      "price": 0,
+      "price_per_person": 0,
+      "category": "local_food",
+      "description": "Authentic Tibetan cuisine",
+      "cuisine": [
+        "Tibetan",
+        "Ladakhi"
+      ],
+      "best_for": [
+        "foodies",
+        "local_experience",
+        "culture",
+        "budget"
+      ],
+      "tags": [
+        "tibetan",
+        "traditional",
+        "local",
+        "ladakhi"
+      ],
+      "travel_tip": "Good fit for travellers interested in regional Himalayan cuisine."
     },
     {
+      "id": "ladakh_restaurant_004",
+      "type": "restaurant",
       "name": "Summer Harvest",
       "location": "Leh",
       "rating": 4.6,
-      "description": "Multi-cuisine restaurant"
+      "price": 0,
+      "price_per_person": 0,
+      "category": "multi_cuisine",
+      "description": "Multi-cuisine restaurant",
+      "cuisine": [
+        "Indian",
+        "Chinese",
+        "Continental"
+      ],
+      "best_for": [
+        "families",
+        "groups",
+        "foodies",
+        "casual_dining"
+      ],
+      "tags": [
+        "multi_cuisine",
+        "leh",
+        "family",
+        "food"
+      ],
+      "travel_tip": "Suitable for groups with different food preferences."
     },
     {
+      "id": "ladakh_restaurant_005",
+      "type": "restaurant",
       "name": "Lamayuru Restaurant",
       "location": "Leh",
       "rating": 4.5,
-      "description": "Traditional Ladakhi food"
+      "price": 0,
+      "price_per_person": 0,
+      "category": "local_food",
+      "description": "Traditional Ladakhi food",
+      "cuisine": [
+        "Ladakhi",
+        "Tibetan",
+        "Indian"
+      ],
+      "best_for": [
+        "local_experience",
+        "foodies",
+        "culture",
+        "budget"
+      ],
+      "tags": [
+        "ladakhi",
+        "traditional",
+        "local",
+        "himalayan"
+      ],
+      "travel_tip": "Useful for travellers wanting to include traditional Ladakhi food in their itinerary."
     }
   ],
 
   "attractions": [
     {
+      "id": "ladakh_attraction_001",
+      "type": "attraction",
       "name": "Pangong Lake",
       "location": "Ladakh",
       "rating": 4.9,
-      "description": "High-altitude lake"
+      "estimated_cost": 0,
+      "entry_fee": 0,
+      "category": "lake",
+      "description": "High-altitude lake",
+      "best_for": [
+        "nature",
+        "photography",
+        "couples",
+        "adventure"
+      ],
+      "tags": [
+        "lake",
+        "high_altitude",
+        "photography",
+        "nature"
+      ],
+      "best_time": "morning",
+      "travel_tip": "Treat Pangong as a major travel leg and allow substantial road time in the itinerary."
     },
     {
+      "id": "ladakh_attraction_002",
+      "type": "attraction",
       "name": "Nubra Valley",
       "location": "Ladakh",
       "rating": 4.9,
-      "description": "Cold desert valley"
+      "estimated_cost": 0,
+      "entry_fee": 0,
+      "category": "valley",
+      "description": "Cold desert valley",
+      "best_for": [
+        "nature",
+        "adventure",
+        "photography",
+        "road_trips"
+      ],
+      "tags": [
+        "valley",
+        "cold_desert",
+        "mountains",
+        "adventure"
+      ],
+      "best_time": "morning",
+      "travel_tip": "Reserve enough time for the journey because Nubra is not a short local excursion from Leh."
     },
     {
+      "id": "ladakh_attraction_003",
+      "type": "attraction",
       "name": "Khardung La Pass",
       "location": "Leh",
       "rating": 4.8,
-      "description": "Mountain pass"
+      "estimated_cost": 0,
+      "entry_fee": 0,
+      "category": "mountain_pass",
+      "description": "Mountain pass",
+      "best_for": [
+        "adventure",
+        "photography",
+        "road_trips",
+        "mountains"
+      ],
+      "tags": [
+        "mountain_pass",
+        "road_trip",
+        "adventure",
+        "photography"
+      ],
+      "best_time": "morning",
+      "travel_tip": "Combine with a Nubra Valley route rather than treating it as a separate distant city attraction."
     },
     {
+      "id": "ladakh_attraction_004",
+      "type": "attraction",
       "name": "Shanti Stupa",
       "location": "Leh",
       "rating": 4.8,
-      "description": "Buddhist monument"
+      "estimated_cost": 0,
+      "entry_fee": 0,
+      "category": "monument",
+      "description": "Buddhist monument",
+      "best_for": [
+        "culture",
+        "spirituality",
+        "photography",
+        "sightseeing"
+      ],
+      "tags": [
+        "buddhist",
+        "monument",
+        "leh",
+        "viewpoint"
+      ],
+      "best_time": "evening",
+      "travel_tip": "Works well with other Leh-based sightseeing on a lighter itinerary day."
     },
     {
+      "id": "ladakh_attraction_005",
+      "type": "attraction",
       "name": "Magnetic Hill",
       "location": "Leh",
       "rating": 4.7,
-      "description": "Gravity hill"
+      "estimated_cost": 0,
+      "entry_fee": 0,
+      "category": "scenic_spot",
+      "description": "Gravity hill",
+      "best_for": [
+        "sightseeing",
+        "photography",
+        "road_trips",
+        "families"
+      ],
+      "tags": [
+        "scenic",
+        "road_trip",
+        "photography",
+        "leh"
+      ],
+      "best_time": "morning",
+      "travel_tip": "Best included as part of a longer route from Leh rather than as a standalone destination."
     }
-  ]
+  ],
+
+  "activities": [],
+
+  "travel_routes": [],
+
+  "sample_itineraries": []
 }
